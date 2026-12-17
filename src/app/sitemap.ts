@@ -1,0 +1,36 @@
+import type { MetadataRoute } from "next";
+import { CITY_STATES } from "@/lib/city/adba-city";
+import { SEO_PAGES } from "@/lib/runtime/seo-factory";
+
+const BASE_URL = "https://www.adbadiseno.com";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date();
+
+  const stateUrls: MetadataRoute.Sitemap = Object.keys(CITY_STATES).map(
+    (id) => ({
+      url: `${BASE_URL}/estados/${id}`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: id === "web" ? 0.95 : 0.9,
+    })
+  );
+
+  const seoUrls: MetadataRoute.Sitemap = SEO_PAGES.map((p) => ({
+    url: `${BASE_URL}/servicios/${p.slug}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.85,
+  }));
+
+  return [
+    {
+      url: BASE_URL,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 1,
+    },
+    ...stateUrls,
+    ...seoUrls,
+  ];
+}

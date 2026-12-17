@@ -1,0 +1,99 @@
+"use client";
+
+import React, { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Mail, MapPin, Phone } from "lucide-react";
+
+/* ============================================================
+   APPLE DARK GLASS FOOTER — LIMPIO SIN WHATSAPP
+   Última línea: "Diseñado por: ADBA Diseño 2026  Todos los derechos reservados."
+   ============================================================ */
+
+export function LeadFooter() {
+  const [mapOpen, setMapOpen] = useState(false);
+
+  return (
+    <footer
+      id="faq-map"
+      className="relative border-t border-white/[0.09] bg-black/55 text-[#f5f5f7] backdrop-blur-2xl"
+    >
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+            <img
+              src="/images/adba-logo.png"
+              alt="ADBA ad"
+              className="h-9 w-auto self-start object-contain sm:self-auto"
+            />
+            <div>
+              <p className="font-display text-base font-semibold text-white">
+                Arte Digital Impresión Digital y Pre-prensa
+              </p>
+              <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-white/60">
+                <MapPin className="h-3.5 w-3.5 text-[#56b4e9]" />
+                <span>
+                  José T. Cuellar 79A Local H, Col. Obrera, 06800, CDMX · Lun a
+                  Sáb 09:00–19:00
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setMapOpen((v) => !v)}
+                  className="ml-1 font-semibold text-[#56b4e9] hover:underline"
+                >
+                  {mapOpen ? "Ocultar mapa" : "Ver mapa ›"}
+                </button>
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <a
+              href="tel:+525583938608"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/18 bg-white/[0.08] px-4 py-2 text-xs font-medium text-white backdrop-blur-md transition hover:bg-white/16"
+            >
+              <Phone className="h-3.5 w-3.5 text-[#56b4e9]" />
+              <span>55 8393 8608</span>
+            </a>
+
+            <a
+              href="mailto:arturdbh@gmail.com"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/18 bg-white/[0.08] px-4 py-2 text-xs font-medium text-white backdrop-blur-md transition hover:bg-white/16"
+            >
+              <Mail className="h-3.5 w-3.5 text-[#f7c624]" />
+              <span>arturdbh@gmail.com</span>
+            </a>
+          </div>
+        </div>
+
+        {/* Expandable Col. Obrera Map */}
+        <AnimatePresence>
+          {mapOpen ? (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              className="apple-glass mt-6 overflow-hidden rounded-2xl p-2"
+            >
+              <iframe
+                title="Mapa de Arte Digital Impresión Digital y Pre-prensa Col. Obrera CDMX"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.9402728005994!2d-99.14186252611522!3d19.414986441245766!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1fedc7308c605%3A0x110c50c43fb7f163!2sArte%20Digital%20Impresi%C3%B3n%20Digital%20y%20Pre-prensa!5e0!3m2!1ses!2smx!4v1787556134761!5m2!1ses!2smx"
+                width="100%"
+                height="320"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                className="rounded-xl"
+              />
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
+
+        {/* Bottom Copyright Line */}
+        <div className="mt-8 border-t border-white/[0.08] pt-6 text-center text-xs text-white/60">
+          Diseñado por: ADBA Diseño 2026 &nbsp;Todos los derechos reservados.
+        </div>
+      </div>
+    </footer>
+  );
+}
