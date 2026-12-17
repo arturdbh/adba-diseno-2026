@@ -131,6 +131,16 @@ export function AdbaAssistant() {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, open]);
 
+  // Close dialog cleanly on Escape key (WCAG keyboard accessibility)
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   const smartWhatsAppText = useMemo(
     () =>
       buildSmartWhatsAppMessage({
@@ -190,12 +200,13 @@ export function AdbaAssistant() {
 
   return (
     <>
-      {/* Floating Dock Trigger */}
+      {/* Floating Dock Trigger — WCAG 2.5.3 matching visible label */}
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        aria-label="Abrir Asesor de Proyectos"
-        className="adba-glass-strong adba-accent-ring fixed bottom-6 right-5 z-40 flex items-center gap-2.5 rounded-2xl px-4 py-3 text-xs font-semibold text-white shadow-2xl transition hover:scale-[1.03]"
+        aria-expanded={open}
+        aria-controls="adba-assistant-dialog"
+        className="adba-glass-strong adba-accent-ring fixed bottom-4 right-4 z-40 flex items-center gap-2.5 rounded-2xl px-4 py-2.5 text-xs font-semibold text-white shadow-2xl transition hover:scale-[1.03] sm:bottom-6 sm:right-5 sm:py-3"
       >
         <span
           className="flex h-8 w-8 items-center justify-center rounded-xl text-[#050508]"
@@ -205,22 +216,26 @@ export function AdbaAssistant() {
         </span>
         <div className="text-left">
           <span className="block leading-none">
-            {assistantConfig.assistantName}
+            {open ? "Cerrar asesor" : assistantConfig.assistantName}
           </span>
-          <span className="mt-0.5 block text-[10px] font-normal text-slate-400">
-            Precios y cotizaciones
+          <span className="mt-0.5 block text-[10px] font-normal text-slate-300">
+            {open ? "Ocultar ventana" : "Precios y cotizaciones"}
           </span>
         </div>
       </button>
 
-      {/* Expandable Assistant Drawer */}
+      {/* Expandable Assistant Drawer — responsive height for short viewports (iPhone SE / tablets) */}
       <AnimatePresence>
         {open ? (
           <motion.div
+            id="adba-assistant-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="adba-assistant-title"
             initial={{ opacity: 0, y: 20, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
-            className="adba-glass-strong fixed bottom-24 right-4 z-40 flex h-[540px] w-[calc(100vw-2rem)] max-w-md flex-col overflow-hidden rounded-3xl shadow-2xl sm:right-6"
+            className="adba-glass-strong fixed bottom-20 right-4 z-40 flex h-[min(520px,calc(100dvh-6rem))] max-h-[calc(100dvh-6rem)] w-[calc(100vw-2rem)] max-w-md flex-col overflow-hidden rounded-3xl shadow-2xl sm:bottom-24 sm:right-6"
           >
             {/* Header */}
             <div className="border-b border-white/10 p-4">
@@ -231,7 +246,10 @@ export function AdbaAssistant() {
                     style={{ color: "var(--adba-accent)" }}
                   />
                   <div>
-                    <p className="font-display text-sm font-semibold text-white">
+                    <p
+                      id="adba-assistant-title"
+                      className="font-display text-sm font-semibold text-white"
+                    >
                       {assistantConfig.assistantName}
                     </p>
                     <p className="text-[10px] text-slate-400">
@@ -330,15 +348,19 @@ export function AdbaAssistant() {
                   </p>
 
                   <div>
-                    <label className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                    <label
+                      htmlFor="adba-wa-qty-hint"
+                      className="text-[11px] font-semibold uppercase tracking-wider text-slate-300"
+                    >
                       Cantidad o detalle (opcional)
                     </label>
                     <input
+                      id="adba-wa-qty-hint"
                       type="text"
                       value={qtyHint}
                       onChange={(e) => setQtyHint(e.target.value)}
                       placeholder="Ej. 30 termos DTF UV o paquete web"
-                      className="mt-1.5 w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none"
+                      className="mt-1.5 w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2 text-xs text-white placeholder:text-slate-400 focus:outline-none"
                     />
                   </div>
 
@@ -349,7 +371,7 @@ export function AdbaAssistant() {
                   <button
                     type="button"
                     onClick={handleLaunchWhatsApp}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 text-xs font-bold text-white transition hover:brightness-110"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 text-xs font-bold text-[#042411] transition hover:brightness-110"
                   >
                     <MessageCircle className="h-4 w-4" />
                     <span>Enviar por WhatsApp</span>
@@ -416,7 +438,12 @@ export function AdbaAssistant() {
                   )}
                 </div>
                 <form onSubmit={handleChatSubmit} className="flex gap-2">
+                  <label htmlFor="adba-chat-input" className="sr-only">
+                    Escribe tu pregunta sobre precios o cantidades
+                  </label>
                   <input
+                    id="adba-chat-input"
+                    aria-label="Escribe tu pregunta sobre precios o cantidades"
                     type="text"
                     value={input}
                     onChange={(e) => setInput(e.target.value)}

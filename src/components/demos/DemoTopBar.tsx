@@ -40,7 +40,7 @@ export function DemoTopBar({
           href={`https://wa.me/525583938608?text=${encodeURIComponent(waMsg)}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366] px-4 py-1.5 text-xs font-bold text-white shadow-md transition hover:brightness-110"
+          className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366] px-4 py-1.5 text-xs font-bold text-[#042411] shadow-md transition hover:brightness-110"
         >
           <MessageCircle className="h-3.5 w-3.5" />
           <span>Quiero una web así</span>

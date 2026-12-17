@@ -673,7 +673,7 @@ export function DtfTextilUploaderStudio({
               <button
                 type="button"
                 onClick={handleQuoteWhatsApp}
-                className="inline-flex flex-[1.4] items-center justify-center gap-2 rounded-full bg-[#25D366] py-3 text-xs font-bold text-white shadow-[0_12px_28px_-6px_rgba(37,211,102,0.55)] transition hover:brightness-110"
+                className="inline-flex flex-[1.4] items-center justify-center gap-2 rounded-full bg-[#25D366] py-3 text-xs font-bold text-[#042411] shadow-[0_12px_28px_-6px_rgba(37,211,102,0.55)] transition hover:brightness-110"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>Cotizar {garment.label}</span>

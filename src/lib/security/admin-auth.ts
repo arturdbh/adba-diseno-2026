@@ -4,18 +4,19 @@ import path from "node:path";
 import { NextRequest } from "next/server";
 
 /* ============================================================
-   ADMIN SESSION AUTHENTICATION — HMAC-SHA256 + SCRYPT PASSWORD
-   - Contraseña inicial: process.env.ADBA_ADMIN_PASSWORD || "Adba2026"
-   - Permite cambiar contraseña desde /admin guardando hash salted
-     (scrypt) en data/admin-auth.json (ideal para Hostinger Node.js).
-   - Al cambiar contraseña rota el secreto de firma e invalida
-     sesiones anteriores automáticamente.
+   ADMIN SESSION AUTHENTICATION — ZERO HARDCODED SECRETS
+   - Fail-closed: NEVER falls back to a hardcoded password.
+   - Requires ADBA_ADMIN_PASSWORD env var OR data/admin-auth.json.
+   - Independent random HMAC secret stored in ADBA_SESSION_SECRET
+     or data/session-secret.key (NEVER derived from password).
+   - Accepts ONLY signed session tokens (never cleartext password).
    ============================================================ */
 
 export const ADMIN_COOKIE_NAME = "adba_admin_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
-const DEFAULT_INITIAL_PASSWORD = "Adba2026";
-const AUTH_DATA_FILE = path.join(process.cwd(), "data", "admin-auth.json");
+const DATA_DIR = path.join(process.cwd(), "data");
+const AUTH_DATA_FILE = path.join(DATA_DIR, "admin-auth.json");
+const SECRET_KEY_FILE = path.join(DATA_DIR, "session-secret.key");
 
 interface StoredAdminAuth {
   salt: string;
@@ -25,6 +26,13 @@ interface StoredAdminAuth {
 }
 
 let memoryAuthCache: StoredAdminAuth | null = null;
+let memoryRandomSecret: string | null = null;
+
+function ensureDataDir(): void {
+  if (!fs.existsSync(DATA_DIR)) {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+  }
+}
 
 function readStoredAuth(): StoredAdminAuth | null {
   try {
@@ -42,7 +50,7 @@ function readStoredAuth(): StoredAdminAuth | null {
       }
     }
   } catch {
-    // Fall back to memory cache or default password
+    // fallback to cache
   }
   return memoryAuthCache;
 }
@@ -50,11 +58,9 @@ function readStoredAuth(): StoredAdminAuth | null {
 function writeStoredAuth(record: StoredAdminAuth): boolean {
   memoryAuthCache = record;
   try {
-    const dir = path.dirname(AUTH_DATA_FILE);
-    if (!fs.existsSync(dir)) {
-      fs.mkdirSync(dir, { recursive: true });
-    }
+    ensureDataDir();
     fs.writeFileSync(AUTH_DATA_FILE, JSON.stringify(record, null, 2), "utf8");
+    fs.writeFileSync(SECRET_KEY_FILE, record.sessionSecret, "utf8");
     return true;
   } catch {
     return false;
@@ -65,10 +71,10 @@ function hashPasswordScrypt(password: string, salt: string): string {
   return crypto.scryptSync(password, salt, 64).toString("hex");
 }
 
-function getFallbackPassword(): string {
+function getEnvPassword(): string | null {
   const envPass = process.env.ADBA_ADMIN_PASSWORD?.trim();
-  if (envPass && envPass.length >= 6) return envPass;
-  return DEFAULT_INITIAL_PASSWORD;
+  if (envPass && envPass.length >= 8) return envPass;
+  return null;
 }
 
 export function getAdminPasswordStatus(): {
@@ -77,8 +83,9 @@ export function getAdminPasswordStatus(): {
   updatedAt: string | null;
 } {
   const stored = readStoredAuth();
+  const configured = Boolean(stored || getEnvPassword());
   return {
-    configured: true,
+    configured,
     isCustomPassword: Boolean(stored),
     updatedAt: stored?.updatedAt ?? null,
   };
@@ -87,10 +94,30 @@ export function getAdminPasswordStatus(): {
 function getSigningSecret(): string {
   const stored = readStoredAuth();
   if (stored?.sessionSecret) {
-    return `adba-hmac-v2:${stored.sessionSecret}`;
+    return `adba-hmac-v3:${stored.sessionSecret}`;
   }
-  const secret = process.env.ADBA_SESSION_SECRET?.trim() || getFallbackPassword();
-  return `adba-hmac-v1:${secret}`;
+  const envSecret = process.env.ADBA_SESSION_SECRET?.trim();
+  if (envSecret && envSecret.length >= 16) {
+    return `adba-hmac-v3:${envSecret}`;
+  }
+  try {
+    if (fs.existsSync(SECRET_KEY_FILE)) {
+      const fileSecret = fs.readFileSync(SECRET_KEY_FILE, "utf8").trim();
+      if (fileSecret.length >= 32) {
+        return `adba-hmac-v3:${fileSecret}`;
+      }
+    }
+    ensureDataDir();
+    const generated = crypto.randomBytes(32).toString("hex");
+    fs.writeFileSync(SECRET_KEY_FILE, generated, "utf8");
+    memoryRandomSecret = generated;
+    return `adba-hmac-v3:${generated}`;
+  } catch {
+    if (!memoryRandomSecret) {
+      memoryRandomSecret = crypto.randomBytes(32).toString("hex");
+    }
+    return `adba-hmac-v3:${memoryRandomSecret}`;
+  }
 }
 
 function safeEqual(a: string, b: string): boolean {
@@ -101,13 +128,17 @@ function safeEqual(a: string, b: string): boolean {
 }
 
 export function verifyAdminPassword(candidate: string): boolean {
-  if (!candidate) return false;
+  if (!candidate || candidate.length > 128) return false;
   const stored = readStoredAuth();
   if (stored) {
     const candidateHash = hashPasswordScrypt(candidate, stored.salt);
     return safeEqual(candidateHash, stored.hash);
   }
-  return safeEqual(candidate, getFallbackPassword());
+  const envPass = getEnvPassword();
+  if (envPass) {
+    return safeEqual(candidate, envPass);
+  }
+  return false;
 }
 
 export function changeAdminPassword(
@@ -123,10 +154,10 @@ export function changeAdminPassword(
     return { ok: false, error: "La contraseña actual es incorrecta." };
   }
   const trimmed = newPassword.trim();
-  if (trimmed.length < 6) {
+  if (trimmed.length < 8) {
     return {
       ok: false,
-      error: "La nueva contraseña debe tener al menos 6 caracteres.",
+      error: "La nueva contraseña debe tener al menos 8 caracteres.",
     };
   }
   if (trimmed.length > 128) {
@@ -154,7 +185,7 @@ export function changeAdminPassword(
 export function createAdminSessionToken(): string {
   const secret = getSigningSecret();
   const expiresAt = Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS;
-  const nonce = crypto.randomBytes(12).toString("hex");
+  const nonce = crypto.randomBytes(16).toString("hex");
   const payload = `${expiresAt}.${nonce}`;
   const sig = crypto
     .createHmac("sha256", secret)
@@ -172,7 +203,11 @@ export function verifyAdminSessionToken(token: string | undefined): boolean {
 
   const [expStr, nonce, providedSig] = parts;
   const exp = Number(expStr);
-  if (!Number.isFinite(exp) || exp < Math.floor(Date.now() / 1000)) {
+  if (
+    !Number.isFinite(exp) ||
+    exp < Math.floor(Date.now() / 1000) ||
+    nonce.length < 16
+  ) {
     return false;
   }
 
@@ -186,8 +221,8 @@ export function verifyAdminSessionToken(token: string | undefined): boolean {
 }
 
 /**
- * Checks whether an incoming API request carries a valid signed admin cookie
- * OR a valid Authorization: Bearer <password> header.
+ * Checks whether an incoming API request carries a valid signed session token
+ * (cookie or Bearer session token). Never accepts cleartext password.
  */
 export function isAdminRequest(req: NextRequest): boolean {
   const cookieToken = req.cookies.get(ADMIN_COOKIE_NAME)?.value;
@@ -196,7 +231,7 @@ export function isAdminRequest(req: NextRequest): boolean {
   const authHeader = req.headers.get("authorization");
   if (authHeader?.startsWith("Bearer ")) {
     const bearer = authHeader.slice(7).trim();
-    if (verifyAdminPassword(bearer)) return true;
+    if (verifyAdminSessionToken(bearer)) return true;
   }
 
   return false;

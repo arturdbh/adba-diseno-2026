@@ -5,10 +5,12 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.adbadiseno.com"),
-  title:
-    "ADBA ad | Diseño, Impresión Konica Minolta, DTF UV, DTF Textil, Promos, Soporte PC & Páginas Web CDMX",
+  title: "ADBA Diseño CDMX | Web, Impresión Konica, DTF y Promos",
   description:
-    "ADBA ad - Estudio Creativo en Col. Obrera, CDMX. Diseño Gráfico, Impresión Digital Konica Minolta 33 a 120 cm, DTF UV, DTF Textil, Artículos Promocionales, Soporte PC y Páginas Web. WhatsApp 5583938608.",
+    "Estudio en Col. Obrera, CDMX: Diseño Gráfico, Páginas Web, Impresión Konica Minolta 33–120 cm, DTF UV 3D, DTF Textil, Promocionales y Soporte PC.",
+  alternates: {
+    canonical: "https://www.adbadiseno.com/",
+  },
   icons: {
     icon: "/images/adba-logo.png",
     shortcut: "/images/adba-logo.png",
@@ -16,23 +18,37 @@ export const metadata: Metadata = {
   },
   keywords: [
     "paginas web mexico",
-    "dtf",
+    "impresion digital konica minolta cdmx",
     "dtf uv",
     "dtf textil",
-    "diseno grafico",
-    "imprenta cdmx",
+    "diseno grafico cdmx",
     "articulos promocionales",
     "termos personalizados",
-    "soporte pc",
-    "maquila dtf",
-    "programas de diseno",
-    "publicidad cdmx",
+    "soporte pc cdmx",
   ],
   openGraph: {
-    title: "ADBA ad - DTF UV, DTF Textil, Promocionales, Diseño & Páginas Web CDMX",
+    title: "ADBA Diseño CDMX | Web, Impresión Konica, DTF y Promos",
     description:
-      "DTF UV en termos y rígidos, DTF Textil en ropa, Artículos Promocionales, Diseño Gráfico, Páginas Web en México y Soporte PC en Col. Obrera, CDMX. WhatsApp 5583938608.",
+      "Diseño Gráfico, Páginas Web MX, Impresión Konica Minolta 33–120 cm, DTF UV 3D, DTF Textil, Promocionales y Soporte PC en Col. Obrera, CDMX.",
+    url: "https://www.adbadiseno.com/",
+    siteName: "ADBA Diseño",
+    locale: "es_MX",
     type: "website",
+    images: [
+      {
+        url: "/images/rel-web-1.jpg",
+        width: 1200,
+        height: 675,
+        alt: "ADBA Diseño — Estudio Creativo, Web, Impresión Konica y DTF CDMX",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "ADBA Diseño CDMX | Web, Impresión Konica, DTF y Promos",
+    description:
+      "Diseño Gráfico, Páginas Web MX, Impresión Konica Minolta, DTF UV 3D, DTF Textil y Promocionales en CDMX.",
+    images: ["/images/rel-web-1.jpg"],
   },
 };
 
@@ -91,16 +107,6 @@ export default function RootLayout({
   return (
     <html lang="es" className="dark scroll-smooth">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

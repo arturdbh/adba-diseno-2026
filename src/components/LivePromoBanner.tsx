@@ -128,7 +128,7 @@ export function LivePromoBanner() {
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mr-5 shrink-0 rounded-full bg-[#25D366] px-3 py-1 text-[11px] font-bold text-white"
+                className="mr-5 inline-flex min-h-[28px] shrink-0 items-center rounded-full bg-[#25D366] px-3 py-1 text-xs font-bold text-[#042411]"
               >
                 {ctaText}
               </a>
@@ -149,7 +149,7 @@ export function LivePromoBanner() {
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#25D366] px-4 py-1.5 text-[11px] font-bold text-white transition hover:brightness-110"
+                className="mt-3 inline-flex min-h-[32px] items-center gap-1.5 rounded-full bg-[#25D366] px-4 py-1.5 text-xs font-bold text-[#042411] transition hover:brightness-110"
               >
                 <MessageCircle className="h-3.5 w-3.5" />
                 <span>{ctaText}</span>
@@ -197,7 +197,7 @@ export function LivePromoBanner() {
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full bg-[#25D366] px-3.5 py-1 text-[11px] font-bold text-white transition hover:brightness-110"
+              className="inline-flex min-h-[28px] items-center rounded-full bg-[#25D366] px-3.5 py-1 text-xs font-bold text-[#042411] transition hover:brightness-110"
             >
               {ctaText}
             </a>
@@ -236,7 +236,7 @@ export function LivePromoBanner() {
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-[#25D366] px-3 py-0.5 text-[11px] font-bold text-white"
+            className="inline-flex min-h-[28px] items-center rounded-full bg-[#25D366] px-3 py-1 text-xs font-bold text-[#042411]"
           >
             {ctaText}
           </a>
@@ -270,7 +270,7 @@ export function LivePromoBanner() {
           href={waHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-full bg-[#25D366] px-3 py-0.5 text-[11px] font-bold text-white transition hover:brightness-110"
+          className="inline-flex min-h-[28px] items-center rounded-full bg-[#25D366] px-3.5 py-1 text-xs font-bold text-[#042411] transition hover:brightness-110"
         >
           {ctaText}
         </a>

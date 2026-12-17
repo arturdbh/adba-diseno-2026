@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const stateUrls: MetadataRoute.Sitemap = Object.keys(CITY_STATES).map(
     (id) => ({
-      url: `${BASE_URL}/estados/${id}`,
+      url: `${BASE_URL}/estados/${id}/`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: id === "web" ? 0.95 : 0.9,
@@ -19,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   );
 
   const seoUrls: MetadataRoute.Sitemap = SEO_PAGES.map((p) => ({
-    url: `${BASE_URL}/servicios/${p.slug}`,
+    url: `${BASE_URL}/servicios/${p.slug}/`,
     lastModified: now,
     changeFrequency: "weekly",
     priority: 0.85,
@@ -27,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     {
-      url: BASE_URL,
+      url: `${BASE_URL}/`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 1,

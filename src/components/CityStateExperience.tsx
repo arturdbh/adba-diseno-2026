@@ -642,10 +642,10 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                     onClick={() =>
                       handleStateWhatsApp(`${pkg.name} (${pkg.price} ${pkg.currency})`)
                     }
-                    className={`mt-6 flex w-full items-center justify-center gap-2 rounded-full py-3 text-xs font-bold text-white transition hover:brightness-110 ${
+                    className={`mt-6 flex w-full items-center justify-center gap-2 rounded-full py-3 text-xs font-bold transition hover:brightness-110 ${
                       pkg.featured
-                        ? "adba-spectrum-btn"
-                        : "bg-[#25D366]"
+                        ? "adba-spectrum-btn text-white"
+                        : "bg-[#25D366] text-[#042411]"
                     }`}
                   >
                     <MessageCircle className="h-3.5 w-3.5" />

@@ -59,7 +59,7 @@ const GUARANTEES = [
 
 export function HomeProcessSection() {
   return (
-    <section id="proceso" className="relative py-16 text-[#f5f5f7]">
+    <section id="proceso" className="relative scroll-mt-24 py-16 text-[#f5f5f7]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold text-[#f58220]">

@@ -24,6 +24,10 @@
 }
 
 @layer base {
+  html {
+    scroll-padding-top: 84px;
+  }
+
   html,
   body {
     background-color: #000000;

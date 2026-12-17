@@ -32,6 +32,16 @@ export async function POST(req: NextRequest) {
   }
 
   try {
+    if (!getAdminPasswordStatus().configured) {
+      return NextResponse.json(
+        {
+          error:
+            "Contraseña de administrador no configurada (define ADBA_ADMIN_PASSWORD en el servidor).",
+        },
+        { status: 503 }
+      );
+    }
+
     const body = (await req.json()) as { password?: string };
     const password = typeof body.password === "string" ? body.password : "";
 

@@ -154,7 +154,7 @@ export function NavigationBar() {
             rel="noopener noreferrer"
             onClick={trackWhatsappClick}
             title="Atención inmediata con Agente WhatsApp ADBA (55 8393 8608)"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366] px-4 py-1.5 text-xs font-semibold text-white shadow-[0_8px_24px_-6px_rgba(37,211,102,0.55)] transition hover:brightness-110"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#25D366] px-4 py-1.5 text-xs font-bold text-[#042411] shadow-[0_8px_24px_-6px_rgba(37,211,102,0.55)] transition hover:brightness-110"
           >
             <MessageCircle className="h-3.5 w-3.5 shrink-0" />
             <span className="hidden sm:inline">{contextualWhatsApp.label}</span>
@@ -164,7 +164,9 @@ export function NavigationBar() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
-            aria-label="Abrir menú"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav-drawer"
+            aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
             className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white lg:hidden"
           >
             {mobileMenuOpen ? (
@@ -180,6 +182,8 @@ export function NavigationBar() {
       <AnimatePresence>
         {mobileMenuOpen ? (
           <motion.nav
+            id="mobile-nav-drawer"
+            aria-label="Navegación móvil"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}

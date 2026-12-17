@@ -221,7 +221,7 @@ export function WebPortfolioShowcase() {
               <button
                 type="button"
                 onClick={() => handleQuoteDemo(demo)}
-                className="inline-flex items-center justify-center gap-1 rounded-full bg-[#25D366] px-3.5 py-2.5 text-xs font-semibold text-white transition hover:brightness-110"
+                className="inline-flex items-center justify-center gap-1 rounded-full bg-[#25D366] px-3.5 py-2.5 text-xs font-bold text-[#042411] transition hover:brightness-110"
                 title="Cotizar un sitio como este"
               >
                 <MessageCircle className="h-3.5 w-3.5" />

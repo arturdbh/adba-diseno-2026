@@ -83,7 +83,7 @@ export default async function ProgrammaticSeoPage({
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-xs font-semibold text-white shadow-lg transition hover:brightness-110 sm:text-sm"
+              className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-xs font-bold text-[#042411] shadow-lg transition hover:brightness-110 sm:text-sm"
             >
               <MessageCircle className="h-4 w-4" />
               <span>Cotizar por WhatsApp</span>

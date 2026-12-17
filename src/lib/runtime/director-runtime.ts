@@ -151,7 +151,7 @@ export function resolveActiveOffer(
       targetHero: "web",
       minInterestScore: 6,
       ctaText: "Configurar mi Web",
-      ctaTarget: "#configurator",
+      ctaTarget: "#servicios-directos",
       startsAt: fallbackStart,
       endsAt: fallbackEnd,
     };
@@ -169,7 +169,7 @@ export function resolveActiveOffer(
       targetHero: "dtf_uv",
       minInterestScore: 7,
       ctaText: "Calcular con descuento",
-      ctaTarget: "#configurator",
+      ctaTarget: "#servicios-directos",
       startsAt: fallbackStart,
       endsAt: fallbackEnd,
     };

@@ -170,7 +170,7 @@ export function LivingHero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={trackWhatsappClick}
-                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-xs font-semibold text-white shadow-[0_12px_30px_-6px_rgba(37,211,102,0.6)] transition hover:brightness-110 sm:text-sm"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-xs font-bold text-[#042411] shadow-[0_12px_30px_-6px_rgba(37,211,102,0.6)] transition hover:brightness-110 sm:text-sm"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>Atención por WhatsApp</span>
@@ -188,7 +188,7 @@ export function LivingHero() {
         />
 
         {/* SYMMETRICAL 4x2 EQUAL-SIZED SERVICE CARDS */}
-        <div id="servicios-directos" className="mt-12">
+        <div id="servicios-directos" className="mt-12 scroll-mt-24">
           <p className="text-xs font-semibold text-[#56b4e9]">
             <LiveText
               id="home.services.eyebrow"
@@ -265,7 +265,7 @@ export function LivingHero() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={trackWhatsappClick}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/12 px-3 py-1.5 text-[11px] font-medium text-white backdrop-blur-md transition hover:border-[#25D366] hover:bg-[#25D366]"
+                    className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-white/15 bg-white/12 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-md transition hover:border-[#25D366] hover:bg-[#25D366] hover:text-[#042411]"
                   >
                     <MessageCircle className="h-3 w-3" />
                     <span>Cotizar</span>
@@ -273,7 +273,7 @@ export function LivingHero() {
 
                   <Link
                     href={svc.href}
-                    className="inline-flex items-center gap-0.5 text-xs font-semibold transition hover:brightness-125"
+                    className="inline-flex min-h-[32px] items-center gap-0.5 rounded-full px-2.5 py-1.5 text-xs font-semibold transition hover:bg-white/10 hover:brightness-125"
                     style={{ color: svc.accentHex }}
                   >
                     <span>Ver más</span>

@@ -62,8 +62,25 @@ export function FaqMapScene() {
   const [openId, setOpenId] = useState<string>(ADBA_FAQS[0].id);
   const [mapMode, setMapMode] = useState<"dark" | "satellite">("dark");
 
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: ADBA_FAQS.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+
   return (
-    <section id="faq" className="relative py-16 text-[#f5f5f7]">
+    <section id="faq" className="relative scroll-mt-24 py-16 text-[#f5f5f7]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* PREGUNTAS Y RESPUESTAS */}
         <div className="mx-auto max-w-4xl">
@@ -108,9 +125,11 @@ export function FaqMapScene() {
                   className="apple-glass overflow-hidden rounded-[22px] transition"
                 >
                   <button
+                    id={`btn-${item.id}`}
                     type="button"
                     onClick={() => setOpenId(isOpen ? "" : item.id)}
                     aria-expanded={isOpen}
+                    aria-controls={`panel-${item.id}`}
                     className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left"
                   >
                     <span className="text-sm font-semibold text-white">
@@ -126,16 +145,20 @@ export function FaqMapScene() {
                       }`}
                     />
                   </button>
-                  {isOpen ? (
-                    <div className="border-t border-white/12 px-6 pb-5 pt-3.5 text-xs leading-relaxed text-white/75 sm:text-sm">
-                      <LiveText
-                        id={`faq.${item.id}.a`}
-                        fallback={item.answer}
-                        multiline
-                        label={`Respuesta ${item.id}`}
-                      />
-                    </div>
-                  ) : null}
+                  <div
+                    id={`panel-${item.id}`}
+                    role="region"
+                    aria-labelledby={`btn-${item.id}`}
+                    hidden={!isOpen}
+                    className="border-t border-white/12 px-6 pb-5 pt-3.5 text-xs leading-relaxed text-white/75 sm:text-sm"
+                  >
+                    <LiveText
+                      id={`faq.${item.id}.a`}
+                      fallback={item.answer}
+                      multiline
+                      label={`Respuesta ${item.id}`}
+                    />
+                  </div>
                 </div>
               );
             })}
@@ -143,7 +166,7 @@ export function FaqMapScene() {
         </div>
 
         {/* UBICACIÓN GOOGLE MAPS TEMA OSCURO + 100% ANCHO EN MÓVIL */}
-        <div id="ubicacion" className="mx-auto mt-16 max-w-4xl">
+        <div id="ubicacion" className="mx-auto mt-16 max-w-4xl scroll-mt-24">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#56b4e9]">

@@ -44,7 +44,8 @@ export function LeadFooter() {
                 <button
                   type="button"
                   onClick={() => setMapOpen((v) => !v)}
-                  className="ml-1 font-semibold text-[#56b4e9] hover:underline"
+                  aria-expanded={mapOpen}
+                  className="ml-1 inline-flex min-h-[30px] items-center rounded-full px-2 py-1 font-semibold text-[#56b4e9] hover:bg-white/10 hover:underline"
                 >
                   {mapOpen ? "Ocultar mapa" : "Ver mapa ›"}
                 </button>

@@ -14,14 +14,15 @@ import {
 
 /* ============================================================
    ADMIN AUTH GATE — PROTECCIÓN CRIPTOGRÁFICA PARA /admin
-   - Contraseña inicial: Adba2026
+   - Sin contraseña por defecto (fail-closed).
    - Permite cambiar la contraseña directamente desde /admin
-     (se guarda con hash salted scrypt en data/admin-auth.json).
+     (se guarda encriptada en data/admin-auth.json).
    ============================================================ */
 
 export function AdminAuthGate({ children }: { children: React.ReactNode }) {
   const [checking, setChecking] = useState(true);
   const [authenticated, setAuthenticated] = useState(false);
+  const [configured, setConfigured] = useState(true);
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -36,10 +37,11 @@ export function AdminAuthGate({ children }: { children: React.ReactNode }) {
   const [pwSaving, setPwSaving] = useState(false);
 
   useEffect(() => {
-    fetch("/api/admin/auth")
+    fetch("/api/admin/auth", { cache: "no-store" })
       .then((r) => r.json())
-      .then((d: { authenticated?: boolean }) => {
+      .then((d: { authenticated?: boolean; configured?: boolean }) => {
         setAuthenticated(Boolean(d.authenticated));
+        setConfigured(d.configured !== false);
       })
       .catch(() => setAuthenticated(false))
       .finally(() => setChecking(false));
@@ -77,8 +79,8 @@ export function AdminAuthGate({ children }: { children: React.ReactNode }) {
     setPwError(null);
     setPwSuccess(null);
 
-    if (newPassword.trim().length < 6) {
-      setPwError("La nueva contraseña debe tener al menos 6 caracteres.");
+    if (newPassword.trim().length < 8) {
+      setPwError("La nueva contraseña debe tener al menos 8 caracteres.");
       return;
     }
     if (newPassword !== confirmPassword) {
@@ -156,9 +158,26 @@ export function AdminAuthGate({ children }: { children: React.ReactNode }) {
             Panel de Administración ADBA
           </h1>
           <p className="mt-1.5 text-xs leading-relaxed text-white/65">
-            Inicia sesión para editar tu lista de precios del Asesor y cambiar
-            tu contraseña cuando lo necesites.
+            Inicia sesión para editar tu lista de precios, el Asesor, el
+            cintillo y los textos del sitio en vivo.
           </p>
+
+          {!configured ? (
+            <div className="mt-4 rounded-2xl border border-amber-400/40 bg-amber-500/10 p-3.5 text-xs leading-relaxed text-amber-100">
+              <p className="font-semibold text-amber-300">
+                Configuración inicial de seguridad requerida
+              </p>
+              <p className="mt-1">
+                Por seguridad no existe contraseña por defecto. En Hostinger
+                (Administrador de Archivos), crea{" "}
+                <code className="font-mono text-white">
+                  public_html/data/set-password.txt
+                </code>{" "}
+                con tu contraseña privada (mínimo 8 caracteres) y recarga esta
+                página; se encriptará y borrará automáticamente.
+              </p>
+            </div>
+          ) : null}
 
           <div className="mt-5">
             <label
@@ -187,7 +206,7 @@ export function AdminAuthGate({ children }: { children: React.ReactNode }) {
 
           <button
             type="submit"
-            disabled={submitting}
+            disabled={submitting || !configured}
             className="adba-spectrum-btn mt-5 flex w-full items-center justify-center gap-2 rounded-full py-3 text-xs font-bold text-white transition hover:brightness-110 disabled:opacity-50"
           >
             <ShieldCheck className="h-4 w-4" />
@@ -293,21 +312,23 @@ export function AdminAuthGate({ children }: { children: React.ReactNode }) {
                 <input
                   type="password"
                   required
+                  autoComplete="current-password"
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
-                  placeholder="Ej. Adba2026"
+                  placeholder="Tu contraseña actual"
                   className="mt-1 w-full rounded-xl border border-white/18 bg-black/65 px-3.5 py-2.5 text-xs text-white placeholder:text-white/40 focus:border-[#56b4e9] focus:outline-none"
                 />
               </div>
 
               <div>
                 <label className="block text-[11px] font-medium text-white/80">
-                  Nueva contraseña (mínimo 6 caracteres)
+                  Nueva contraseña (mínimo 8 caracteres)
                 </label>
                 <input
                   type="password"
                   required
-                  minLength={6}
+                  minLength={8}
+                  autoComplete="new-password"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Nueva contraseña segura..."
@@ -322,7 +343,8 @@ export function AdminAuthGate({ children }: { children: React.ReactNode }) {
                 <input
                   type="password"
                   required
-                  minLength={6}
+                  minLength={8}
+                  autoComplete="new-password"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Repite la nueva contraseña..."

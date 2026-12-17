@@ -116,6 +116,7 @@ export type VisitorMood = z.infer<typeof VisitorMoodSchema>;
 export const PromotionTypeSchema = z.enum([
   "banner",
   "bug",
+  "card",
   "modal",
   "toast",
   "hero",
@@ -128,6 +129,8 @@ export const MonthlyOfferSchema = z.object({
   title: z.string().min(3),
   subtitle: z.string().optional(),
   type: PromotionTypeSchema,
+  position: z.enum(["top", "hero_inline", "floating_bottom"]).optional(),
+  accent: z.enum(["spectrum", "gold", "cyan", "magenta", "emerald"]).optional(),
   active: z.boolean(),
   priority: z.number().int().default(100),
   targetHero: HeroSchema.optional(),

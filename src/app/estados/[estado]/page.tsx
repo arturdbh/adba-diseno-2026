@@ -24,9 +24,31 @@ export async function generateMetadata({
   const { estado } = await params;
   const state = CITY_STATES[estado as CityStateId];
   if (!state) return { title: "ADBA City" };
+  const canonical = `https://www.adbadiseno.com/estados/${state.id}/`;
   return {
     title: state.seoTitle,
     description: state.seoDescription,
+    alternates: { canonical },
+    openGraph: {
+      title: state.seoTitle,
+      description: state.seoDescription,
+      url: canonical,
+      type: "website",
+      images: [
+        {
+          url: state.image,
+          width: 1200,
+          height: 675,
+          alt: `${state.name} — ADBA Diseño CDMX`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: state.seoTitle,
+      description: state.seoDescription,
+      images: [state.image],
+    },
   };
 }
 
