@@ -3,23 +3,26 @@ declare(strict_types=1);
 
 /* ============================================================
    ADBA ADMIN AUTH LIBRARY (HOSTINGER SHARED HOSTING PHP 8)
-   - Contraseña inicial: Adba2026
-   - Cambio de contraseña persistente con password_hash() en /data/admin-auth.json
-   - Cookie HttpOnly firmada con HMAC-SHA256
+   - ZERO contraseña por defecto en el código fuente (fail-closed).
+   - Secreto HMAC aleatorio independiente en data/session-secret.key
+     (nunca derivado de la contraseña).
+   - Rate limit persistente por IP en disco (data/rl-*.json).
+   - Soporta bootstrap seguro de un solo uso vía data/set-password.txt
+     (se encripta en data/admin-auth.json y se borra automáticamente).
    ============================================================ */
 
 const ADBA_COOKIE_NAME = 'adba_admin_session';
-const ADBA_DEFAULT_PASSWORD = 'Adba2026';
 const ADBA_SESSION_TTL = 60 * 60 * 24 * 7; // 7 días
 
 function adba_data_dir(): string {
     $dir = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'data';
     if (!is_dir($dir)) {
-        @mkdir($dir, 0755, true);
+        @mkdir($dir, 0750, true);
     }
     $ht = $dir . DIRECTORY_SEPARATOR . '.htaccess';
-    if (!file_exists($ht)) {
-        @file_put_contents($ht, "Require all denied\nDeny from all\n");
+    $htContent = "<IfModule mod_authz_core.c>\n  Require all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n  Order deny,allow\n  Deny from all\n</IfModule>\n";
+    if (!file_exists($ht) || @file_get_contents($ht) !== $htContent) {
+        @file_put_contents($ht, $htContent);
     }
     return $dir;
 }
@@ -28,7 +31,43 @@ function adba_auth_file(): string {
     return adba_data_dir() . DIRECTORY_SEPARATOR . 'admin-auth.json';
 }
 
+function adba_secret_file(): string {
+    return adba_data_dir() . DIRECTORY_SEPARATOR . 'session-secret.key';
+}
+
+/**
+ * One-time secure file bootstrap for Hostinger Shared Hosting:
+ * If the site owner places a strong password (>= 8 chars) in data/set-password.txt
+ * via Hostinger File Manager, hash it with password_hash(), rotate the session secret,
+ * persist to data/admin-auth.json, and immediately delete set-password.txt.
+ */
+function adba_consume_bootstrap_file(): void {
+    $bootstrap = adba_data_dir() . DIRECTORY_SEPARATOR . 'set-password.txt';
+    if (!file_exists($bootstrap)) {
+        return;
+    }
+    $raw = @file_get_contents($bootstrap);
+    @unlink($bootstrap);
+    if (!is_string($raw)) {
+        return;
+    }
+    $pw = trim($raw);
+    if (strlen($pw) < 8 || strlen($pw) > 128) {
+        return;
+    }
+    $record = [
+        'hash' => password_hash($pw, PASSWORD_DEFAULT),
+        'sessionSecret' => bin2hex(random_bytes(32)),
+        'updatedAt' => gmdate('c'),
+    ];
+    @file_put_contents(adba_auth_file(), json_encode($record, JSON_PRETTY_PRINT), LOCK_EX);
+    @chmod(adba_auth_file(), 0600);
+    @file_put_contents(adba_secret_file(), $record['sessionSecret'], LOCK_EX);
+    @chmod(adba_secret_file(), 0600);
+}
+
 function adba_read_auth(): ?array {
+    adba_consume_bootstrap_file();
     $file = adba_auth_file();
     if (!file_exists($file)) {
         return null;
@@ -44,35 +83,82 @@ function adba_read_auth(): ?array {
     return $decoded;
 }
 
-function adba_signing_secret(): string {
+function adba_env_admin_password(): ?string {
+    $env = getenv('ADBA_ADMIN_PASSWORD');
+    if (is_string($env)) {
+        $trimmed = trim($env);
+        if (strlen($trimmed) >= 8) {
+            return $trimmed;
+        }
+    }
+    return null;
+}
+
+function adba_is_configured(): bool {
+    return adba_read_auth() !== null || adba_env_admin_password() !== null;
+}
+
+/**
+ * Independent cryptographic HMAC secret (NEVER derived from password or hardcoded).
+ */
+function adba_signing_secret(): ?string {
     $stored = adba_read_auth();
     if ($stored && !empty($stored['sessionSecret'])) {
-        return 'adba-php-hmac-v2:' . $stored['sessionSecret'];
+        return 'adba-php-hmac-v3:' . $stored['sessionSecret'];
     }
-    return 'adba-php-hmac-v1:' . ADBA_DEFAULT_PASSWORD;
+    $envSecret = getenv('ADBA_SESSION_SECRET');
+    if (is_string($envSecret) && strlen(trim($envSecret)) >= 16) {
+        return 'adba-php-hmac-v3:' . trim($envSecret);
+    }
+    $secFile = adba_secret_file();
+    if (file_exists($secFile)) {
+        $raw = trim((string)@file_get_contents($secFile));
+        if (strlen($raw) >= 32) {
+            return 'adba-php-hmac-v3:' . $raw;
+        }
+    }
+    $generated = bin2hex(random_bytes(32));
+    if (@file_put_contents($secFile, $generated, LOCK_EX) !== false) {
+        @chmod($secFile, 0600);
+        return 'adba-php-hmac-v3:' . $generated;
+    }
+    return null;
 }
 
 function adba_verify_password(string $candidate): bool {
-    if ($candidate === '') {
+    if ($candidate === '' || strlen($candidate) > 128) {
         return false;
     }
     $stored = adba_read_auth();
     if ($stored) {
         return password_verify($candidate, (string)$stored['hash']);
     }
-    return hash_equals(ADBA_DEFAULT_PASSWORD, $candidate);
+    $envPw = adba_env_admin_password();
+    if ($envPw !== null) {
+        return hash_equals($envPw, $candidate);
+    }
+    // Fail closed: never allow a hardcoded default password
+    return false;
 }
 
-function adba_create_token(): string {
+function adba_create_token(): ?string {
+    $secret = adba_signing_secret();
+    if ($secret === null) {
+        return null;
+    }
     $exp = time() + ADBA_SESSION_TTL;
-    $nonce = bin2hex(random_bytes(12));
+    $nonce = bin2hex(random_bytes(16));
     $payload = $exp . '.' . $nonce;
-    $sig = hash_hmac('sha256', $payload, adba_signing_secret());
+    $sig = hash_hmac('sha256', $payload, $secret);
     return $payload . '.' . $sig;
 }
 
 function adba_verify_token(?string $token): bool {
     if (!$token) {
+        return false;
+    }
+    $secret = adba_signing_secret();
+    if ($secret === null) {
         return false;
     }
     $parts = explode('.', $token);
@@ -81,13 +167,17 @@ function adba_verify_token(?string $token): bool {
     }
     [$expStr, $nonce, $sig] = $parts;
     $exp = (int)$expStr;
-    if ($exp < time()) {
+    if ($exp < time() || strlen($nonce) < 16) {
         return false;
     }
-    $expected = hash_hmac('sha256', $expStr . '.' . $nonce, adba_signing_secret());
+    $expected = hash_hmac('sha256', $expStr . '.' . $nonce, $secret);
     return hash_equals($expected, $sig);
 }
 
+/**
+ * Accepts ONLY a valid signed session token (cookie or Bearer session token).
+ * Never accepts cleartext password in Authorization header.
+ */
 function adba_is_admin_request(): bool {
     $cookie = $_COOKIE[ADBA_COOKIE_NAME] ?? null;
     if (adba_verify_token(is_string($cookie) ? $cookie : null)) {
@@ -96,11 +186,59 @@ function adba_is_admin_request(): bool {
     $authHeader = $_SERVER['HTTP_AUTHORIZATION'] ?? '';
     if (str_starts_with($authHeader, 'Bearer ')) {
         $bearer = trim(substr($authHeader, 7));
-        if (adba_verify_password($bearer)) {
+        if (adba_verify_token($bearer)) {
             return true;
         }
     }
     return false;
+}
+
+function adba_client_ip(): string {
+    $fwd = $_SERVER['HTTP_X_FORWARDED_FOR'] ?? '';
+    if (is_string($fwd) && $fwd !== '') {
+        $parts = explode(',', $fwd);
+        $ip = trim($parts[0]);
+        if ($ip !== '') return $ip;
+    }
+    $remote = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+    return is_string($remote) && $remote !== '' ? $remote : 'unknown';
+}
+
+/**
+ * File-backed IP rate limiter (survives across PHP worker processes).
+ */
+function adba_check_rate_limit(string $scope, int $maxRequests, int $windowSeconds): array {
+    $key = hash('sha256', $scope . '|' . adba_client_ip());
+    $file = adba_data_dir() . DIRECTORY_SEPARATOR . 'rl-' . substr($key, 0, 24) . '.json';
+    $now = time();
+
+    $fp = @fopen($file, 'c+');
+    if (!$fp) {
+        return ['allowed' => true, 'retryAfter' => 0];
+    }
+    @flock($fp, LOCK_EX);
+    $raw = stream_get_contents($fp);
+    $data = is_string($raw) && $raw !== '' ? json_decode($raw, true) : null;
+    $timestamps = is_array($data['hits'] ?? null) ? $data['hits'] : [];
+    $cutoff = $now - $windowSeconds;
+    $timestamps = array_values(array_filter($timestamps, fn($t) => is_int($t) && $t > $cutoff));
+
+    if (count($timestamps) >= $maxRequests) {
+        $oldest = $timestamps[0] ?? $now;
+        $retryAfter = max(1, ($oldest + $windowSeconds) - $now);
+        @flock($fp, LOCK_UN);
+        @fclose($fp);
+        return ['allowed' => false, 'retryAfter' => $retryAfter];
+    }
+
+    $timestamps[] = $now;
+    ftruncate($fp, 0);
+    rewind($fp);
+    fwrite($fp, json_encode(['hits' => $timestamps]));
+    fflush($fp);
+    @flock($fp, LOCK_UN);
+    @fclose($fp);
+    return ['allowed' => true, 'retryAfter' => 0];
 }
 
 function adba_set_session_cookie(string $token): void {
@@ -132,9 +270,9 @@ function adba_json_response(array $data, int $status = 200): void {
     exit;
 }
 
-function adba_read_json_body(): array {
+function adba_read_json_body(int $maxBytes = 51200): array {
     $raw = file_get_contents('php://input');
-    if ($raw === false || strlen($raw) > 51200) {
+    if ($raw === false || strlen($raw) > $maxBytes) {
         return [];
     }
     $decoded = json_decode($raw, true);

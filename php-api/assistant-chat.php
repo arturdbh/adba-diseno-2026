@@ -6,10 +6,16 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
     adba_json_response(['error' => 'Use POST con { "message": "..." }'], 405);
 }
 
-$body = adba_read_json_body();
+$rate = adba_check_rate_limit('assistant-chat', 30, 60);
+if (!$rate['allowed']) {
+    header('Retry-After: ' . $rate['retryAfter']);
+    adba_json_response(['error' => 'Límite de consultas excedido. Intenta en unos segundos.'], 429);
+}
+
+$body = adba_read_json_body(4096);
 $message = trim((string)($body['message'] ?? ''));
-if ($message === '') {
-    adba_json_response(['error' => 'Mensaje vacío.'], 400);
+if ($message === '' || mb_strlen($message, 'UTF-8') > 500) {
+    adba_json_response(['error' => 'Mensaje vacío o demasiado largo (máximo 500 caracteres).'], 400);
 }
 
 $pricesFile = adba_data_dir() . DIRECTORY_SEPARATOR . 'adba-prices.json';
