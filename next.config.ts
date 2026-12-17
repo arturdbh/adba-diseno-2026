@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+const isHostingerStaticExport = process.env.HOSTINGER_EXPORT === "1";
+
 const SECURITY_HEADERS = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
@@ -20,23 +22,30 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
-  async headers() {
-    return [
-      {
-        source: "/images/:path*",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-      },
-      {
-        source: "/(.*)",
-        headers: SECURITY_HEADERS,
-      },
-    ];
-  },
+  ...(isHostingerStaticExport
+    ? {
+        output: "export" as const,
+        trailingSlash: true,
+      }
+    : {
+        async headers() {
+          return [
+            {
+              source: "/images/:path*",
+              headers: [
+                {
+                  key: "Cache-Control",
+                  value: "public, max-age=31536000, immutable",
+                },
+              ],
+            },
+            {
+              source: "/(.*)",
+              headers: SECURITY_HEADERS,
+            },
+          ];
+        },
+      }),
 };
 
 export default nextConfig;

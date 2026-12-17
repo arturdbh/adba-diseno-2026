@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { CITY_STATES } from "@/lib/city/adba-city";
 import { SEO_PAGES } from "@/lib/runtime/seo-factory";
 
+export const dynamic = "force-static";
+
 const BASE_URL = "https://www.adbadiseno.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
