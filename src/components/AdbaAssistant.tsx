@@ -1,36 +1,39 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  Calendar,
-  CheckCircle2,
   Compass,
-  Flame,
   MessageCircle,
-  PhoneCall,
   Send,
+  Sparkles,
   Upload,
   X,
 } from "lucide-react";
 import { useExperience } from "@/context/ExperienceProvider";
-import { experienceCommandBus } from "@/lib/command-bus/command-bus";
-import { generateAgentReply } from "@/lib/experience-os/agent-director";
 import {
-  buildSmartWhatsAppMessage,
-  qualifyLead,
-  queryKnowledgeBase,
-  validateArtworkFile,
-} from "@/lib/runtime/whatsapp-intelligence";
-import { captureCustomerQuestion } from "@/lib/runtime/knowledge-center";
+  AssistantConfig,
+  DEFAULT_ASSISTANT_CONFIG,
+  resolveSmartAssistantReply,
+} from "@/lib/runtime/assistant-config";
 import {
   DEFAULT_PRICE_CATALOG,
-  formatPriceReplyForAssistant,
   PriceItem,
-  searchPriceCatalog,
 } from "@/lib/runtime/price-catalog";
+import {
+  buildSmartWhatsAppMessage,
+  validateArtworkFile,
+} from "@/lib/runtime/whatsapp-intelligence";
 
-type AssistantTab = "chat" | "whatsapp" | "upload" | "call";
+/* ============================================================
+   ASESOR DE PROYECTOS ADBA — SIN LLAMADAS · CON CALCULADORA REAL
+   - 100% controlado desde /admin (/api/assistant-config + /api/prices).
+   - CERO promociones inventadas (solo muestra promo si Artur la escribe).
+   - Sabe responder precios, multiplicar cantidades, sumar conceptos,
+     calcular IVA 16% y anticipo 50%.
+   ============================================================ */
+
+type AssistantTab = "chat" | "whatsapp" | "upload";
 
 interface MiniMessage {
   id: string;
@@ -48,47 +51,25 @@ export function AdbaAssistant() {
     closeAgentModal,
     trackWhatsappClick,
     trackQuoteAction,
-    unlockDiscovery,
   } = useExperience();
 
   const [open, setOpen] = useState(false);
-
-  // Unify navbar "Asesoría" button with this single Assistant drawer
-  useEffect(() => {
-    if (agentOpen) {
-      setOpen(true);
-      closeAgentModal();
-    }
-  }, [agentOpen, closeAgentModal]);
   const [tab, setTab] = useState<AssistantTab>("chat");
   const [input, setInput] = useState("");
   const [qtyHint, setQtyHint] = useState("");
+
   const [priceCatalog, setPriceCatalog] = useState<PriceItem[]>(
     DEFAULT_PRICE_CATALOG
   );
-
-  const pricesLoadedRef = React.useRef(false);
-
-  useEffect(() => {
-    if (!open || pricesLoadedRef.current) return;
-    pricesLoadedRef.current = true;
-    fetch("/api/prices")
-      .then((r) => r.json())
-      .then((d: { items?: PriceItem[] }) => {
-        if (Array.isArray(d.items) && d.items.length > 0) {
-          setPriceCatalog(d.items);
-        }
-      })
-      .catch(() => {
-        // use default catalog
-      });
-  }, [open]);
+  const [assistantConfig, setAssistantConfig] = useState<AssistantConfig>(
+    DEFAULT_ASSISTANT_CONFIG
+  );
   const [messages, setMessages] = useState<MiniMessage[]>([
     {
       id: "init-1",
       sender: "assistant",
-      badge: "Asesor ADBA",
-      text: "Hola, soy el Asesor de ADBA ad. Te ayudo con precios de Páginas Web, Impresión Digital Konica Minolta (33–120 cm), DTF UV, DTF Textil, Diseño, Promocionales y Soporte PC. Si necesitas una cotización especial, te paso directo a nuestro WhatsApp con agente 24/7 y atención humana.",
+      badge: DEFAULT_ASSISTANT_CONFIG.assistantName,
+      text: DEFAULT_ASSISTANT_CONFIG.greeting,
     },
   ]);
 
@@ -98,22 +79,57 @@ export function AdbaAssistant() {
     message: string;
   } | null>(null);
 
-  const [callName, setCallName] = useState("");
-  const [callPhone, setCallPhone] = useState("");
-  const [callSlot, setCallSlot] = useState("Hoy por la tarde");
-  const [callRequested, setCallRequested] = useState(false);
+  const loadedRef = useRef(false);
+  const chatEndRef = useRef<HTMLDivElement | null>(null);
 
-  const qualification = useMemo(
-    () =>
-      qualifyLead({
-        conversationId: `conv-${memory.visitorId}`,
-        behavior,
-        conversionScore: profile.conversionScore,
-        messageCount: messages.filter((m) => m.sender === "user").length,
-        requestedCall: callRequested,
-      }),
-    [memory.visitorId, behavior, profile.conversionScore, messages, callRequested]
-  );
+  // Sync navbar "Asesoría" button with this single Assistant drawer
+  useEffect(() => {
+    if (agentOpen) {
+      setOpen(true);
+      closeAgentModal();
+    }
+  }, [agentOpen, closeAgentModal]);
+
+  // Fetch live prices & admin-controlled assistant config on first open
+  useEffect(() => {
+    if (!open || loadedRef.current) return;
+    loadedRef.current = true;
+
+    fetch("/api/prices", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d: { items?: PriceItem[] }) => {
+        if (Array.isArray(d.items) && d.items.length > 0) {
+          setPriceCatalog(d.items);
+        }
+      })
+      .catch(() => {});
+
+    fetch("/api/assistant-config", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d: { config?: AssistantConfig }) => {
+        if (d.config) {
+          const merged = { ...DEFAULT_ASSISTANT_CONFIG, ...d.config };
+          setAssistantConfig(merged);
+          setMessages((prev) =>
+            prev.length === 1 && prev[0].id === "init-1"
+              ? [
+                  {
+                    id: "init-1",
+                    sender: "assistant",
+                    badge: merged.assistantName,
+                    text: merged.greeting,
+                  },
+                ]
+              : prev
+          );
+        }
+      })
+      .catch(() => {});
+  }, [open]);
+
+  useEffect(() => {
+    chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, open]);
 
   const smartWhatsAppText = useMemo(
     () =>
@@ -126,71 +142,33 @@ export function AdbaAssistant() {
     [profile, behavior, memory, qtyHint]
   );
 
-  const handleChatSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const q = input.trim();
+  const handleSendMessage = (raw: string) => {
+    const q = raw.trim();
     if (!q) return;
 
-    const priceCheck = searchPriceCatalog(q, priceCatalog);
-    const kbMatch = queryKnowledgeBase(q);
-    let replyText: string;
-    let badge: string;
-
-    if (priceCheck.isPriceIntent && priceCheck.matches.length > 0) {
-      replyText = formatPriceReplyForAssistant(priceCheck.matches);
-      badge = "Precios ADBA";
-    } else if (priceCheck.isPriceIntent && priceCheck.matches.length === 0) {
-      replyText = formatPriceReplyForAssistant([]);
-      badge = "Cotización WhatsApp";
-    } else if (kbMatch) {
-      replyText = kbMatch.answer;
-      badge = "Asesor ADBA";
-    } else {
-      const routed = generateAgentReply(q, profile.conversionState);
-      replyText = routed.content;
-      badge = "Asesor ADBA";
-    }
+    const result = resolveSmartAssistantReply(q, priceCatalog, assistantConfig);
 
     setMessages((prev) => [
       ...prev,
       { id: `u-${Date.now()}`, sender: "user", text: q },
-      { id: `a-${Date.now() + 1}`, sender: "assistant", badge, text: replyText },
+      {
+        id: `a-${Date.now() + 1}`,
+        sender: "assistant",
+        badge: result.badge,
+        text: result.text,
+      },
     ]);
-    // Knowledge Flywheel: capture customer question into Business Knowledge Center
-    captureCustomerQuestion(q, kbMatch ? kbMatch.category.toUpperCase() : "Ventas");
     setInput("");
     trackQuoteAction();
+  };
 
-    if (qualification.escalationRequired) {
-      void experienceCommandBus.dispatch({
-        commandType: "ESCALATE_HOT_LEAD",
-        aggregateId: memory.visitorId,
-        payload: {
-          leadScore: qualification.leadScore,
-          intent: qualification.intent,
-          trigger: "assistant_chat",
-        },
-        priority: 120,
-      });
-    }
+  const handleChatSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    handleSendMessage(input);
   };
 
   const handleLaunchWhatsApp = () => {
     trackWhatsappClick();
-    unlockDiscovery(
-      "whatsapp-intelligence",
-      "Mensaje inteligente de WhatsApp generado con contexto"
-    );
-    void experienceCommandBus.dispatch({
-      commandType: "ESCALATE_HOT_LEAD",
-      aggregateId: memory.visitorId,
-      payload: {
-        channel: "whatsapp",
-        intent: behavior.primaryIntent,
-        messagePreview: smartWhatsAppText.slice(0, 80),
-      },
-      priority: 120,
-    });
     window.open(
       `https://wa.me/525583938608?text=${encodeURIComponent(smartWhatsAppText)}`,
       "_blank",
@@ -207,38 +185,17 @@ export function AdbaAssistant() {
       valid: check.valid,
       message: check.message,
     });
-    if (check.valid) {
-      trackQuoteAction();
-      unlockDiscovery("artwork-prepress", `Arte pre-validado: ${file.name}`);
-    }
-  };
-
-  const handleCallSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!callName.trim() || !callPhone.trim()) return;
-    setCallRequested(true);
-    trackQuoteAction();
-    void experienceCommandBus.dispatch({
-      commandType: "ESCALATE_HOT_LEAD",
-      aggregateId: memory.visitorId,
-      payload: {
-        channel: "callback",
-        name: callName,
-        phone: callPhone,
-        slot: callSlot,
-      },
-      priority: 130,
-    });
+    if (check.valid) trackQuoteAction();
   };
 
   return (
     <>
-      {/* Omnipresent Floating Dock Trigger */}
+      {/* Floating Dock Trigger */}
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label="Abrir Asesor de Proyectos"
-        className="adba-glass-strong adba-accent-ring fixed bottom-6 right-6 z-40 flex items-center gap-2.5 rounded-2xl px-4 py-3 text-xs font-semibold text-white shadow-2xl transition hover:scale-[1.03]"
+        className="adba-glass-strong adba-accent-ring fixed bottom-6 right-5 z-40 flex items-center gap-2.5 rounded-2xl px-4 py-3 text-xs font-semibold text-white shadow-2xl transition hover:scale-[1.03]"
       >
         <span
           className="flex h-8 w-8 items-center justify-center rounded-xl text-[#050508]"
@@ -247,9 +204,11 @@ export function AdbaAssistant() {
           {open ? <X className="h-4 w-4" /> : <Compass className="h-4 w-4" />}
         </span>
         <div className="text-left">
-          <span className="block leading-none">Asesor de Proyectos</span>
+          <span className="block leading-none">
+            {assistantConfig.assistantName}
+          </span>
           <span className="mt-0.5 block text-[10px] font-normal text-slate-400">
-            Cuéntanos tu idea
+            Precios y cotizaciones
           </span>
         </div>
       </button>
@@ -273,29 +232,30 @@ export function AdbaAssistant() {
                   />
                   <div>
                     <p className="font-display text-sm font-semibold text-white">
-                      Asesor de Proyectos
+                      {assistantConfig.assistantName}
                     </p>
                     <p className="text-[10px] text-slate-400">
-                      Orientación real · Sin compromiso
+                      Precios reales · Calculadora instantánea
                     </p>
                   </div>
                 </div>
 
-                {qualification.escalationRequired ? (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-400/15 px-2.5 py-1 text-[10px] font-semibold text-emerald-300">
-                    <Flame className="h-3 w-3" />
-                    Atención Prioritaria
-                  </span>
-                ) : null}
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label="Cerrar asesor"
+                  className="rounded-full bg-white/10 p-1.5 text-white/70 hover:bg-white/20 hover:text-white"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
               </div>
 
-              {/* 4 Capability Tabs */}
-              <div className="mt-3 grid grid-cols-4 gap-1 rounded-xl bg-white/[0.04] p-1 text-[11px]">
+              {/* 3 Clean Capability Tabs (SIN Llamadas) */}
+              <div className="mt-3 grid grid-cols-3 gap-1 rounded-xl bg-white/[0.04] p-1 text-[11px]">
                 {[
-                  { id: "chat", label: "Asesor", icon: Compass },
+                  { id: "chat", label: "Precios & Chat", icon: Compass },
                   { id: "whatsapp", label: "WhatsApp", icon: MessageCircle },
                   { id: "upload", label: "Archivo", icon: Upload },
-                  { id: "call", label: "Llamada", icon: PhoneCall },
                 ].map((item) => {
                   const Icon = item.icon;
                   const active = tab === item.id;
@@ -304,9 +264,9 @@ export function AdbaAssistant() {
                       key={item.id}
                       type="button"
                       onClick={() => setTab(item.id as AssistantTab)}
-                      className={`flex items-center justify-center gap-1 rounded-lg py-1.5 font-medium transition ${
+                      className={`flex items-center justify-center gap-1.5 rounded-lg py-1.5 font-medium transition ${
                         active
-                          ? "bg-white text-[#050508] font-semibold"
+                          ? "bg-white font-semibold text-[#050508]"
                           : "text-slate-300 hover:text-white"
                       }`}
                     >
@@ -322,12 +282,13 @@ export function AdbaAssistant() {
             <div className="flex-1 overflow-y-auto p-4">
               {tab === "chat" ? (
                 <div className="space-y-3">
-                  <div className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-[11px] text-slate-300">
-                    <span className="font-semibold text-white">
-                      Oferta recomendada:
-                    </span>{" "}
-                    {qualification.recommendedOffer}
-                  </div>
+                  {/* ONLY show activePromo if Artur explicitly configured one in /admin */}
+                  {assistantConfig.activePromo.trim() ? (
+                    <div className="flex items-start gap-2 rounded-xl border border-[#f7c624]/30 bg-[#f7c624]/10 px-3 py-2 text-[11px] text-amber-100">
+                      <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#f7c624]" />
+                      <span>{assistantConfig.activePromo}</span>
+                    </div>
+                  ) : null}
 
                   {messages.map((m) => (
                     <div
@@ -337,15 +298,15 @@ export function AdbaAssistant() {
                       }`}
                     >
                       {m.badge ? (
-                        <span className="mb-1 text-[10px] text-slate-500">
+                        <span className="mb-1 text-[10px] text-slate-400">
                           {m.badge}
                         </span>
                       ) : null}
                       <div
-                        className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
+                        className={`max-w-[90%] whitespace-pre-line rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
                           m.sender === "user"
                             ? "font-medium text-[#050508]"
-                            : "border border-white/10 bg-white/[0.04] text-slate-200"
+                            : "border border-white/10 bg-white/[0.05] text-slate-100"
                         }`}
                         style={
                           m.sender === "user"
@@ -357,41 +318,41 @@ export function AdbaAssistant() {
                       </div>
                     </div>
                   ))}
+                  <div ref={chatEndRef} />
                 </div>
               ) : null}
 
               {tab === "whatsapp" ? (
                 <div className="space-y-4 text-xs">
                   <p className="text-slate-300">
-                    Preparamos este mensaje con los detalles de lo que estuviste
-                    explorando para atenderte más rápido:
+                    Envíanos tu cotización directo a nuestro WhatsApp (55 8393
+                    8608):
                   </p>
 
                   <div>
                     <label className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                      Cantidad aproximada (opcional)
+                      Cantidad o detalle (opcional)
                     </label>
                     <input
                       type="text"
                       value={qtyHint}
                       onChange={(e) => setQtyHint(e.target.value)}
-                      placeholder="Ej. 50 termos o sitio web corporativo"
+                      placeholder="Ej. 30 termos DTF UV o paquete web"
                       className="mt-1.5 w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none"
                     />
                   </div>
 
-                  <div className="rounded-2xl border border-white/15 bg-[#070910] p-3.5 text-slate-200 leading-relaxed">
+                  <div className="rounded-2xl border border-white/15 bg-[#070910] p-3.5 leading-relaxed text-slate-200">
                     {smartWhatsAppText}
                   </div>
 
                   <button
                     type="button"
                     onClick={handleLaunchWhatsApp}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold text-[#050508]"
-                    style={{ backgroundColor: "var(--adba-accent)" }}
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 text-xs font-bold text-white transition hover:brightness-110"
                   >
                     <MessageCircle className="h-4 w-4" />
-                    <span>Enviar mi idea por WhatsApp</span>
+                    <span>Enviar por WhatsApp</span>
                   </button>
                 </div>
               ) : null}
@@ -399,7 +360,7 @@ export function AdbaAssistant() {
               {tab === "upload" ? (
                 <div className="space-y-4 text-xs">
                   <p className="text-slate-300">
-                    Valida al instante si tu logotipo o arte está listo para
+                    Valida al instante si tu logotipo o archivo está listo para
                     producción (AI, PDF, SVG, EPS, PSD o PNG 300 DPI).
                   </p>
 
@@ -435,95 +396,43 @@ export function AdbaAssistant() {
                   ) : null}
                 </div>
               ) : null}
-
-              {tab === "call" ? (
-                callRequested ? (
-                  <div className="flex flex-col items-center py-8 text-center">
-                    <CheckCircle2
-                      className="h-10 w-10"
-                      style={{ color: "var(--adba-accent)" }}
-                    />
-                    <p className="font-display mt-3 text-base font-semibold text-white">
-                      ¡Llamada / cita registrada!
-                    </p>
-                    <p className="mt-1 text-xs text-slate-400">
-                      Un asesor de nuestro equipo te contactará ({callSlot}).
-                    </p>
-                  </div>
-                ) : (
-                  <form onSubmit={handleCallSubmit} className="space-y-3 text-xs">
-                    <p className="text-slate-300">
-                      Agenda una asesoría rápida de 10 minutos con un humano del
-                      equipo ADBA.
-                    </p>
-                    <input
-                      type="text"
-                      required
-                      value={callName}
-                      onChange={(e) => setCallName(e.target.value)}
-                      placeholder="Tu nombre"
-                      className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2.5 text-white placeholder:text-slate-500"
-                    />
-                    <input
-                      type="tel"
-                      required
-                      value={callPhone}
-                      onChange={(e) => setCallPhone(e.target.value)}
-                      placeholder="Teléfono / WhatsApp"
-                      className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2.5 text-white placeholder:text-slate-500"
-                    />
-                    <div className="flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2">
-                      <Calendar className="h-4 w-4 text-slate-400" />
-                      <select
-                        value={callSlot}
-                        onChange={(e) => setCallSlot(e.target.value)}
-                        className="w-full bg-transparent text-white focus:outline-none"
-                      >
-                        <option className="bg-[#0a0c14]" value="Hoy por la tarde">
-                          Hoy por la tarde
-                        </option>
-                        <option className="bg-[#0a0c14]" value="Mañana por la mañana">
-                          Mañana por la mañana
-                        </option>
-                        <option className="bg-[#0a0c14]" value="Lo antes posible">
-                          Lo antes posible
-                        </option>
-                      </select>
-                    </div>
-                    <button
-                      type="submit"
-                      className="w-full rounded-xl py-3 font-semibold text-[#050508]"
-                      style={{ backgroundColor: "var(--adba-accent)" }}
-                    >
-                      Solicitar Llamada Prioritaria
-                    </button>
-                  </form>
-                )
-              ) : null}
             </div>
 
-            {/* Footer Chat Input */}
+            {/* Footer Chat Input + Quick Chips */}
             {tab === "chat" ? (
-              <form
-                onSubmit={handleChatSubmit}
-                className="flex gap-2 border-t border-white/10 p-3"
-              >
-                <input
-                  type="text"
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  placeholder="Pregunta sobre DTF UV, formatos, precios..."
-                  className="flex-1 rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  aria-label="Enviar mensaje"
-                  className="flex h-9 w-9 items-center justify-center rounded-xl text-[#050508]"
-                  style={{ backgroundColor: "var(--adba-accent)" }}
-                >
-                  <Send className="h-4 w-4" />
-                </button>
-              </form>
+              <div className="border-t border-white/10 p-3">
+                <div className="mb-2 flex flex-wrap gap-1.5">
+                  {["Lista de precios", "Precios páginas web", "Horarios"].map(
+                    (chip) => (
+                      <button
+                        key={chip}
+                        type="button"
+                        onClick={() => handleSendMessage(chip)}
+                        className="rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-1 text-[10px] font-medium text-white/80 transition hover:bg-white/15 hover:text-white"
+                      >
+                        {chip}
+                      </button>
+                    )
+                  )}
+                </div>
+                <form onSubmit={handleChatSubmit} className="flex gap-2">
+                  <input
+                    type="text"
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                    placeholder="Ej: ¿cuánto salen 20 termos? o 15 * 180"
+                    className="flex-1 rounded-xl border border-white/15 bg-white/[0.05] px-3 py-2 text-xs text-white placeholder:text-slate-400 focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    aria-label="Enviar mensaje"
+                    className="flex h-9 w-9 items-center justify-center rounded-xl text-[#050508]"
+                    style={{ backgroundColor: "var(--adba-accent)" }}
+                  >
+                    <Send className="h-4 w-4" />
+                  </button>
+                </form>
+              </div>
             ) : null}
           </motion.div>
         ) : null}

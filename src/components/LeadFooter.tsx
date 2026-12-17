@@ -85,11 +85,15 @@ export function LeadFooter() {
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.9402728005994!2d-99.14186252611522!3d19.414986441245766!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1fedc7308c605%3A0x110c50c43fb7f163!2sArte%20Digital%20Impresi%C3%B3n%20Digital%20y%20Pre-prensa!5e0!3m2!1ses!2smx!4v1787556134761!5m2!1ses!2smx"
                 width="100%"
                 height="320"
-                style={{ border: 0 }}
+                style={{
+                  border: 0,
+                  filter:
+                    "invert(92%) hue-rotate(180deg) brightness(94%) contrast(92%) saturate(85%)",
+                }}
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="strict-origin-when-cross-origin"
-                className="rounded-xl"
+                className="block w-full min-w-full rounded-xl"
               />
             </motion.div>
           ) : null}

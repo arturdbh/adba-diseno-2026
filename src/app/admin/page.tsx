@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { AdminAuthGate } from "@/components/AdminAuthGate";
+import { AssistantManagerPanel } from "@/components/AssistantManagerPanel";
 import { ExperienceShell } from "@/components/ExperienceShell";
 import { PriceManagerPanel } from "@/components/PriceManagerPanel";
 import { SiteContentManagerPanel } from "@/components/SiteContentManagerPanel";
 
 export const metadata: Metadata = {
-  title: "ADBA Admin · Precios, Cintillo y Textos en Vivo",
+  title: "ADBA Admin · Control Total en Vivo",
   description:
-    "Panel protegido de administración en vivo de ADBA Diseño en Col. Obrera, CDMX.",
+    "Panel protegido de administración total: Precios, Asesor IA, Cintillo y Textos en Vivo de ADBA Diseño.",
   robots: { index: false, follow: false },
 };
 
@@ -16,6 +17,7 @@ export default function AdminControlCenterPage() {
     <ExperienceShell>
       <AdminAuthGate>
         <PriceManagerPanel />
+        <AssistantManagerPanel />
         <SiteContentManagerPanel />
       </AdminAuthGate>
     </ExperienceShell>

@@ -9,6 +9,7 @@ RewriteRule ^php-api/_auth_lib\.php$ - [F,L]
 RewriteRule ^api/admin/auth/?$ /php-api/auth.php [L,QSA]
 RewriteRule ^api/prices/?$ /php-api/prices.php [L,QSA]
 RewriteRule ^api/site-content/?$ /php-api/site-content.php [L,QSA]
+RewriteRule ^api/assistant-config/?$ /php-api/assistant-config.php [L,QSA]
 RewriteRule ^api/v1/assistant/chat/?$ /php-api/assistant-chat.php [L,QSA]
 RewriteRule ^api/world-state/?$ /php-api/world-state.php [L,QSA]
 

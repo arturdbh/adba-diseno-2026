@@ -113,6 +113,15 @@ export function SiteContentManagerPanel() {
   const [cintilloCta, setCintilloCta] = useState(
     worldState?.monthlyOffer?.ctaText || "Cotizar ahora"
   );
+  const [cintilloPosition, setCintilloPosition] = useState<
+    "top" | "hero_inline" | "floating_bottom"
+  >("top");
+  const [cintilloShape, setCintilloShape] = useState<
+    "banner" | "bug" | "card"
+  >("banner");
+  const [cintilloAccent, setCintilloAccent] = useState<
+    "spectrum" | "gold" | "cyan" | "magenta" | "emerald"
+  >("spectrum");
   const [cintilloSaving, setCintilloSaving] = useState(false);
   const [cintilloMsg, setCintilloMsg] = useState<string | null>(null);
   const [cintilloErr, setCintilloErr] = useState<string | null>(null);
@@ -128,13 +137,30 @@ export function SiteContentManagerPanel() {
   useEffect(() => {
     fetch("/api/world-state", { cache: "no-store" })
       .then((r) => r.json())
-      .then((d: { worldState?: typeof worldState }) => {
+      .then((d: {
+        worldState?: {
+          monthlyOffer?: {
+            active?: boolean;
+            title?: string;
+            subtitle?: string;
+            ctaText?: string;
+            position?: "top" | "hero_inline" | "floating_bottom";
+            type?: "banner" | "bug" | "card";
+            accent?: "spectrum" | "gold" | "cyan" | "magenta" | "emerald";
+          };
+        };
+      }) => {
         const offer = d.worldState?.monthlyOffer;
         if (offer) {
           setCintilloActive(Boolean(offer.active));
           if (offer.title) setCintilloTitle(offer.title);
           if (offer.subtitle !== undefined) setCintilloSubtitle(offer.subtitle);
           if (offer.ctaText) setCintilloCta(offer.ctaText);
+          if (offer.position) setCintilloPosition(offer.position);
+          if (offer.type === "banner" || offer.type === "bug" || offer.type === "card") {
+            setCintilloShape(offer.type);
+          }
+          if (offer.accent) setCintilloAccent(offer.accent);
         }
       })
       .catch(() => {});
@@ -180,6 +206,9 @@ export function SiteContentManagerPanel() {
             title: cintilloTitle.trim(),
             subtitle: cintilloSubtitle.trim(),
             ctaText: cintilloCta.trim() || "Cotizar ahora",
+            position: cintilloPosition,
+            type: cintilloShape,
+            accent: cintilloAccent,
           },
         }),
       });
@@ -335,6 +364,95 @@ export function SiteContentManagerPanel() {
               onChange={(e) => setCintilloSubtitle(e.target.value)}
               className="mt-1.5 w-full rounded-xl border border-white/18 bg-black/65 px-3.5 py-2.5 text-xs text-white focus:border-[#f7c624] focus:outline-none"
             />
+          </div>
+
+          {/* 3 Posiciones */}
+          <div>
+            <label className="block text-[11px] font-semibold text-[#f7c624]">
+              Posición en la página (3 opciones)
+            </label>
+            <div className="mt-1.5 grid grid-cols-3 gap-1.5">
+              {(
+                [
+                  ["top", "Arriba"],
+                  ["hero_inline", "En Portada"],
+                  ["floating_bottom", "Flotante"],
+                ] as const
+              ).map(([val, lbl]) => (
+                <button
+                  key={val}
+                  type="button"
+                  onClick={() => setCintilloPosition(val)}
+                  className={`rounded-xl border px-2 py-2 text-[11px] font-semibold transition ${
+                    cintilloPosition === val
+                      ? "border-[#f7c624] bg-[#f7c624] text-black"
+                      : "border-white/15 bg-black/60 text-white/75 hover:text-white"
+                  }`}
+                >
+                  {lbl}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* 3 Formas */}
+          <div>
+            <label className="block text-[11px] font-semibold text-[#56b4e9]">
+              Forma del cintillo (3 estilos)
+            </label>
+            <div className="mt-1.5 grid grid-cols-3 gap-1.5">
+              {(
+                [
+                  ["banner", "Barra"],
+                  ["bug", "Cápsula"],
+                  ["card", "Tarjeta"],
+                ] as const
+              ).map(([val, lbl]) => (
+                <button
+                  key={val}
+                  type="button"
+                  onClick={() => setCintilloShape(val)}
+                  className={`rounded-xl border px-2 py-2 text-[11px] font-semibold transition ${
+                    cintilloShape === val
+                      ? "border-[#56b4e9] bg-[#56b4e9] text-black"
+                      : "border-white/15 bg-black/60 text-white/75 hover:text-white"
+                  }`}
+                >
+                  {lbl}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* 5 Colores */}
+          <div>
+            <label className="block text-[11px] font-semibold text-white/80">
+              Color / Estilo visual
+            </label>
+            <div className="mt-1.5 flex flex-wrap gap-1.5">
+              {(
+                [
+                  ["spectrum", "ADBA"],
+                  ["gold", "Dorado"],
+                  ["cyan", "Azul"],
+                  ["magenta", "Rosa"],
+                  ["emerald", "Verde"],
+                ] as const
+              ).map(([val, lbl]) => (
+                <button
+                  key={val}
+                  type="button"
+                  onClick={() => setCintilloAccent(val)}
+                  className={`rounded-xl border px-2.5 py-2 text-[11px] font-semibold transition ${
+                    cintilloAccent === val
+                      ? "border-white bg-white text-black"
+                      : "border-white/15 bg-black/60 text-white/75 hover:text-white"
+                  }`}
+                >
+                  {lbl}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
