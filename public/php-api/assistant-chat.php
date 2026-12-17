@@ -39,7 +39,11 @@ foreach ($items as $item) {
 
 if (count($matches) > 0) {
     $lines = array_map(
-        fn($m) => "• {$m['name']}: {$m['price']}" . (!empty($m['unit']) ? " ({$m['unit']})" : ''),
+        function ($m) {
+            $p = $m['priceText'] ?? ($m['price'] ?? '');
+            $extra = !empty($m['notes']) ? " — {$m['notes']}" : '';
+            return "• {$m['name']}: {$p}{$extra}";
+        },
         array_slice($matches, 0, 6)
     );
     adba_json_response([

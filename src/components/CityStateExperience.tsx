@@ -11,6 +11,7 @@ import {
 import { Icon3DName, Icon3DVariant } from "@/components/Icon3D";
 import { ParallaxHeroBanner } from "@/components/ParallaxHeroBanner";
 import { useExperience } from "@/context/ExperienceProvider";
+import { LiveText } from "@/context/SiteContentProvider";
 import {
   CITY_STATES,
   CityStateId,
@@ -417,8 +418,21 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
           badge={`${state.name} · ${promoPackage.localOfferBadge}`}
           accentHex={state.accent}
           glowRgba={state.glowRgba}
-          title={state.heroHeadline}
-          subtitle={state.heroSubtitle}
+          title={
+            <LiveText
+              id={`state.${stateId}.heroHeadline`}
+              fallback={state.heroHeadline}
+              label={`Hero ${state.name} · Título`}
+            />
+          }
+          subtitle={
+            <LiveText
+              id={`state.${stateId}.heroSubtitle`}
+              fallback={state.heroSubtitle}
+              multiline
+              label={`Hero ${state.name} · Subtítulo`}
+            />
+          }
           actions={
             <button
               type="button"
@@ -443,20 +457,42 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
               className="text-xs font-semibold uppercase tracking-[0.18em]"
               style={{ color: state.accent }}
             >
-              {summary.eyebrow}
+              <LiveText
+                id={`state.${stateId}.summaryEyebrow`}
+                fallback={summary.eyebrow}
+                label={`Resumen ${state.name} · Etiqueta`}
+              />
             </p>
             <h2 className="font-display mt-2 text-2xl font-semibold text-white sm:text-4xl">
-              {summary.headline}
+              <LiveText
+                id={`state.${stateId}.summaryHeadline`}
+                fallback={summary.headline}
+                label={`Resumen ${state.name} · Título`}
+              />
             </h2>
 
             <div className="mt-5 grid gap-6 text-sm leading-relaxed text-white/80 lg:grid-cols-2">
               <div className="space-y-4">
-                <p>{summary.paragraphs[0]}</p>
-                <p>{summary.paragraphs[1]}</p>
+                <p>
+                  <LiveText
+                    id={`state.${stateId}.summaryP1`}
+                    fallback={summary.paragraphs[0]}
+                    multiline
+                    label={`Resumen ${state.name} · Párrafo 1`}
+                  />
+                </p>
+                <p>
+                  <LiveText
+                    id={`state.${stateId}.summaryP2`}
+                    fallback={summary.paragraphs[1]}
+                    multiline
+                    label={`Resumen ${state.name} · Párrafo 2`}
+                  />
+                </p>
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
-                {summary.specs.map((spec) => (
+                {summary.specs.map((spec, sIdx) => (
                   <div
                     key={spec.title}
                     className="rounded-2xl border border-white/14 bg-black/50 p-4"
@@ -465,10 +501,19 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                       className="font-display text-sm font-semibold"
                       style={{ color: state.accent }}
                     >
-                      {spec.title}
+                      <LiveText
+                        id={`state.${stateId}.spec.${sIdx}.title`}
+                        fallback={spec.title}
+                        label={`Ficha ${state.name} #${sIdx + 1} · Título`}
+                      />
                     </h3>
                     <p className="mt-1.5 text-xs leading-relaxed text-white/75">
-                      {spec.text}
+                      <LiveText
+                        id={`state.${stateId}.spec.${sIdx}.text`}
+                        fallback={spec.text}
+                        multiline
+                        label={`Ficha ${state.name} #${sIdx + 1} · Texto`}
+                      />
                     </p>
                   </div>
                 ))}
@@ -513,7 +558,7 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
             </div>
 
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {OFFICIAL_WEB_PACKAGES.map((pkg) => (
+              {OFFICIAL_WEB_PACKAGES.map((pkg, pIdx) => (
                 <div
                   key={pkg.name}
                   style={
@@ -537,24 +582,47 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                         }`}
                       >
                         {pkg.featured ? <Star className="h-3 w-3" /> : null}
-                        {pkg.tag}
+                        <LiveText
+                          id={`web.pkg.${pIdx}.tag`}
+                          fallback={pkg.tag}
+                          label={`Paquete Web #${pIdx + 1} · Etiqueta`}
+                        />
                       </span>
                     </div>
 
                     <h3 className="font-display mt-4 text-xl font-semibold text-white">
-                      {pkg.name}
+                      <LiveText
+                        id={`web.pkg.${pIdx}.name`}
+                        fallback={pkg.name}
+                        label={`Paquete Web #${pIdx + 1} · Nombre`}
+                      />
                     </h3>
 
                     <div className="mt-3 flex items-baseline gap-1.5">
                       <span className="font-display text-3xl font-bold text-white">
-                        {pkg.price}
+                        <LiveText
+                          id={`web.pkg.${pIdx}.price`}
+                          fallback={pkg.price}
+                          label={`Paquete Web #${pIdx + 1} · Precio`}
+                        />
                       </span>
                       <span className="text-xs font-semibold text-[#56b4e9]">
-                        {pkg.currency}
+                        <LiveText
+                          id={`web.pkg.${pIdx}.currency`}
+                          fallback={pkg.currency}
+                          label={`Paquete Web #${pIdx + 1} · Moneda`}
+                        />
                       </span>
                     </div>
 
-                    <p className="mt-2 text-xs text-white/65">{pkg.idealFor}</p>
+                    <p className="mt-2 text-xs text-white/65">
+                      <LiveText
+                        id={`web.pkg.${pIdx}.idealFor`}
+                        fallback={pkg.idealFor}
+                        multiline
+                        label={`Paquete Web #${pIdx + 1} · Descripción`}
+                      />
+                    </p>
 
                     <ul className="mt-4 space-y-2 border-t border-white/10 pt-4 text-xs text-white/85">
                       {pkg.features.map((feat) => (

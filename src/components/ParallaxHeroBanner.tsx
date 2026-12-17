@@ -14,7 +14,7 @@ export interface ParallaxHeroBannerProps {
   imageAlt: string;
   badge?: string;
   title: React.ReactNode;
-  subtitle?: string;
+  subtitle?: React.ReactNode;
   accentHex?: string;
   glowRgba?: string;
   icon3D?: { name: Icon3DName; variant: Icon3DVariant };

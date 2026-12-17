@@ -2,6 +2,7 @@
 
 import React from "react";
 import { CheckCircle2, Clock, FileCheck2, Sparkles } from "lucide-react";
+import { LiveText } from "@/context/SiteContentProvider";
 
 /* ============================================================
    CÓMO TRABAJAMOS — REEMPLAZA "ELIGE A DÓNDE IR" EN PORTADA
@@ -62,10 +63,18 @@ export function HomeProcessSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold text-[#f58220]">
-            Así de simple trabajamos
+            <LiveText
+              id="home.process.eyebrow"
+              fallback="Así de simple trabajamos"
+              label="Proceso · Etiqueta"
+            />
           </p>
           <h2 className="font-display mt-1 text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl">
-            De tu idea al producto terminado en 3 pasos.
+            <LiveText
+              id="home.process.title"
+              fallback="De tu idea al producto terminado en 3 pasos."
+              label="Proceso · Título"
+            />
           </h2>
         </div>
 
@@ -83,10 +92,19 @@ export function HomeProcessSection() {
                 {step.num}
               </span>
               <h3 className="font-display mt-3 text-xl font-semibold text-white">
-                {step.title}
+                <LiveText
+                  id={`home.process.step.${step.num}.title`}
+                  fallback={step.title}
+                  label={`Paso ${step.num} · Título`}
+                />
               </h3>
               <p className="mt-2.5 text-xs leading-relaxed text-white/75 sm:text-sm">
-                {step.text}
+                <LiveText
+                  id={`home.process.step.${step.num}.text`}
+                  fallback={step.text}
+                  multiline
+                  label={`Paso ${step.num} · Descripción`}
+                />
               </p>
             </div>
           ))}

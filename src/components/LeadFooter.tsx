@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Mail, MapPin, Phone } from "lucide-react";
+import { LiveText } from "@/context/SiteContentProvider";
 
 /* ============================================================
    APPLE DARK GLASS FOOTER — LIMPIO SIN WHATSAPP
@@ -27,14 +28,19 @@ export function LeadFooter() {
             />
             <div>
               <p className="font-display text-base font-semibold text-white">
-                Arte Digital Impresión Digital y Pre-prensa
+                <LiveText
+                  id="footer.company"
+                  fallback="Arte Digital Impresión Digital y Pre-prensa"
+                  label="Pie de Página · Nombre del taller"
+                />
               </p>
               <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-white/60">
                 <MapPin className="h-3.5 w-3.5 text-[#56b4e9]" />
-                <span>
-                  José T. Cuellar 79A Local H, Col. Obrera, 06800, CDMX · Lun a
-                  Sáb 09:00–19:00
-                </span>
+                <LiveText
+                  id="footer.address"
+                  fallback="José T. Cuellar 79A Local H, Col. Obrera, 06800, CDMX · Lun a Sáb 09:00–19:00"
+                  label="Pie de Página · Dirección y horario"
+                />
                 <button
                   type="button"
                   onClick={() => setMapOpen((v) => !v)}
@@ -91,7 +97,11 @@ export function LeadFooter() {
 
         {/* Bottom Copyright Line */}
         <div className="mt-8 border-t border-white/[0.08] pt-6 text-center text-xs text-white/60">
-          Diseñado por: ADBA Diseño 2026 &nbsp;Todos los derechos reservados.
+          <LiveText
+            id="footer.copyright"
+            fallback="Diseñado por: ADBA Diseño 2026  Todos los derechos reservados."
+            label="Pie de Página · Derechos de autor"
+          />
         </div>
       </div>
     </footer>

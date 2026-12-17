@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ExperienceProvider } from "@/context/ExperienceProvider";
+import { SiteContentProvider } from "@/context/SiteContentProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -108,7 +109,9 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-black text-[#f5f5f7] antialiased selection:bg-[#e11d74]/30 selection:text-white">
-        <ExperienceProvider>{children}</ExperienceProvider>
+        <SiteContentProvider>
+          <ExperienceProvider>{children}</ExperienceProvider>
+        </SiteContentProvider>
       </body>
     </html>
   );

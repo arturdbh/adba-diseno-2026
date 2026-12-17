@@ -6,6 +6,7 @@ import { ChevronRight, MessageCircle } from "lucide-react";
 import { Icon3D, Icon3DName, Icon3DVariant } from "@/components/Icon3D";
 import { ParallaxHeroBanner } from "@/components/ParallaxHeroBanner";
 import { useExperience } from "@/context/ExperienceProvider";
+import { LiveText } from "@/context/SiteContentProvider";
 
 /* ============================================================
    PORTADA PRINCIPAL — HERO PARALLAX + 8 CAJAS DEL MISMO TAMAÑO
@@ -141,11 +142,27 @@ export function LivingHero() {
           glowRgba="rgba(124, 58, 237, 0.45)"
           title={
             <>
-              Tu marca, tus productos y tu web.{" "}
-              <span className="adba-spectrum-text">Todo en un lugar.</span>
+              <LiveText
+                id="home.hero.title1"
+                fallback="Tu marca, tus productos y tu web."
+                label="Hero Principal · Primera línea"
+              />{" "}
+              <LiveText
+                id="home.hero.title2"
+                fallback="Todo en un lugar."
+                className="adba-spectrum-text"
+                label="Hero Principal · Frase resaltada"
+              />
             </>
           }
-          subtitle="Diseño Gráfico, Impresión Digital Konica Minolta 33–120 cm, DTF UV 3D, DTF Textil, Promocionales, Soporte PC y Páginas Web MX."
+          subtitle={
+            <LiveText
+              id="home.hero.subtitle"
+              fallback="Diseño Gráfico, Impresión Digital Konica Minolta 33–120 cm, DTF UV 3D, DTF Textil, Promocionales, Soporte PC y Páginas Web MX."
+              multiline
+              label="Hero Principal · Subtítulo"
+            />
+          }
           actions={
             <>
               <a
@@ -173,15 +190,23 @@ export function LivingHero() {
         {/* SYMMETRICAL 4x2 EQUAL-SIZED SERVICE CARDS */}
         <div id="servicios-directos" className="mt-12">
           <p className="text-xs font-semibold text-[#56b4e9]">
-            Directo a lo que necesitas
+            <LiveText
+              id="home.services.eyebrow"
+              fallback="Directo a lo que necesitas"
+              label="Sección Servicios · Etiqueta superior"
+            />
           </p>
           <h2 className="font-display mt-1 text-2xl font-semibold tracking-[-0.03em] text-white sm:text-4xl">
-            ¿Qué necesitas hoy?
+            <LiveText
+              id="home.services.title"
+              fallback="¿Qué necesitas hoy?"
+              label="Sección Servicios · Título"
+            />
           </h2>
         </div>
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {DIRECT_SERVICES.map((svc) => (
+          {DIRECT_SERVICES.map((svc, idx) => (
             <div
               key={svc.title}
               style={
@@ -212,7 +237,11 @@ export function LivingHero() {
                   <div className="absolute bottom-3 left-3.5 flex items-end gap-3">
                     <Icon3D name={svc.icon} variant={svc.variant} size="sm" />
                     <h3 className="font-display pb-0.5 text-base font-semibold text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
-                      {svc.title}
+                      <LiveText
+                        id={`home.card.${idx}.title`}
+                        fallback={svc.title}
+                        label={`Tarjeta ${svc.title} · Título`}
+                      />
                     </h3>
                   </div>
                 </div>
@@ -220,7 +249,12 @@ export function LivingHero() {
 
               <div className="flex flex-1 flex-col justify-between p-4 pt-3.5">
                 <p className="text-xs leading-relaxed text-white/75">
-                  {svc.short}
+                  <LiveText
+                    id={`home.card.${idx}.short`}
+                    fallback={svc.short}
+                    multiline
+                    label={`Tarjeta ${svc.title} · Descripción`}
+                  />
                 </p>
 
                 <div className="mt-4 flex items-center justify-between gap-2 border-t border-white/12 pt-3">

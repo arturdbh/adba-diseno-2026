@@ -9,6 +9,7 @@ import {
   Navigation,
   Phone,
 } from "lucide-react";
+import { LiveText } from "@/context/SiteContentProvider";
 
 /* ============================================================
    PREGUNTAS Y RESPUESTAS + MAPA GOOGLE CON "CÓMO LLEGAR"
@@ -71,7 +72,11 @@ export function FaqMapScene() {
                 Preguntas y Respuestas
               </p>
               <h2 className="font-display mt-1 text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl">
-                Resuelve tus dudas en segundos.
+                <LiveText
+                  id="home.faq.title"
+                  fallback="Resuelve tus dudas en segundos."
+                  label="FAQ · Título"
+                />
               </h2>
             </div>
 
@@ -108,7 +113,11 @@ export function FaqMapScene() {
                     className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left"
                   >
                     <span className="text-sm font-semibold text-white">
-                      {item.question}
+                      <LiveText
+                        id={`faq.${item.id}.q`}
+                        fallback={item.question}
+                        label={`Pregunta ${item.id}`}
+                      />
                     </span>
                     <ChevronDown
                       className={`h-4 w-4 shrink-0 text-[#56b4e9] transition-transform duration-300 ${
@@ -118,7 +127,12 @@ export function FaqMapScene() {
                   </button>
                   {isOpen ? (
                     <div className="border-t border-white/12 px-6 pb-5 pt-3.5 text-xs leading-relaxed text-white/75 sm:text-sm">
-                      {item.answer}
+                      <LiveText
+                        id={`faq.${item.id}.a`}
+                        fallback={item.answer}
+                        multiline
+                        label={`Respuesta ${item.id}`}
+                      />
                     </div>
                   ) : null}
                 </div>
