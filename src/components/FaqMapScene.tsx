@@ -204,37 +204,50 @@ export function FaqMapScene() {
             </div>
           </div>
 
-          <div
-            style={
-              {
-                "--card-glow": "rgba(86, 180, 233, 0.42)",
-              } as React.CSSProperties
-            }
-            className="apple-glass w-full overflow-hidden rounded-[26px] p-2.5"
-          >
-            <div className="relative h-[270px] w-full overflow-hidden rounded-[18px] border border-white/14 bg-[#0b0d12] sm:h-[310px]">
-              <iframe
-                key={mapMode}
-                title="Mapa de Arte Digital Impresión Digital y Pre-prensa Col. Obrera CDMX"
-                src={
-                  mapMode === "dark"
-                    ? "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1881.47!2d-99.1418625!3d19.4149864!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1fedc7308c605%3A0x110c50c43fb7f163!2sArte%20Digital%20Impresi%C3%B3n%20Digital%20y%20Pre-prensa!5e0!3m2!1ses!2smx!4v1787556134761!5m2!1ses!2smx"
-                    : "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d940.735!2d-99.1418625!3d19.4149864!2m3!1f35!2f45!3f0!3m2!1i1024!2i768!4f35!3m3!1m2!1s0x85d1fedc7308c605%3A0x110c50c43fb7f163!2sArte%20Digital%20Impresi%C3%B3n%20Digital%20y%20Pre-prensa!5e1!3m2!1ses!2smx!4v1787556134761!5m2!1ses!2smx"
-                }
+          <div className="w-full rounded-[26px] border border-white/20 bg-white/[0.06] p-2.5 shadow-[0_0_28px_-6px_rgba(86,180,233,0.35),0_24px_48px_-20px_rgba(0,0,0,0.85)]">
+            <div className="relative h-[280px] w-full overflow-hidden rounded-[18px] border border-white/14 bg-[#0b0d12] sm:h-[320px]">
+              <div
                 style={
                   mapMode === "dark"
                     ? {
-                        border: 0,
+                        position: "absolute",
+                        inset: 0,
+                        width: "100%",
+                        height: "100%",
                         filter:
                           "invert(92%) hue-rotate(180deg) brightness(94%) contrast(92%) saturate(85%)",
                       }
-                    : { border: 0 }
+                    : {
+                        position: "absolute",
+                        inset: 0,
+                        width: "100%",
+                        height: "100%",
+                      }
                 }
-                className="block h-full w-full min-w-full"
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-              />
+              >
+                <iframe
+                  key={mapMode}
+                  title="Mapa de Arte Digital Impresión Digital y Pre-prensa Col. Obrera CDMX"
+                  src={
+                    mapMode === "dark"
+                      ? "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1881.47!2d-99.1418625!3d19.4149864!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1fedc7308c605%3A0x110c50c43fb7f163!2sArte%20Digital%20Impresi%C3%B3n%20Digital%20y%20Pre-prensa!5e0!3m2!1ses!2smx!4v1787556134761!5m2!1ses!2smx"
+                      : "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d940.735!2d-99.1418625!3d19.4149864!2m3!1f35!2f45!3f0!3m2!1i1024!2i768!4f35!3m3!1m2!1s0x85d1fedc7308c605%3A0x110c50c43fb7f163!2sArte%20Digital%20Impresi%C3%B3n%20Digital%20y%20Pre-prensa!5e1!3m2!1ses!2smx!4v1787556134761!5m2!1ses!2smx"
+                  }
+                  width="100%"
+                  height="100%"
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    width: "100%",
+                    height: "100%",
+                    border: 0,
+                    display: "block",
+                  }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                />
+              </div>
             </div>
 
             <div className="mt-2.5 grid gap-2 sm:grid-cols-3">
