@@ -11,23 +11,24 @@ if ($method === 'GET') {
         $decoded = is_string($raw) ? json_decode($raw, true) : null;
         if (is_array($decoded) && isset($decoded['items']) && is_array($decoded['items'])) {
             adba_json_response([
+                'ok' => true,
                 'items' => $decoded['items'],
                 'updatedAt' => $decoded['updatedAt'] ?? null,
                 'source' => 'hostinger_file',
             ]);
         }
     }
-    adba_json_response(['items' => [], 'source' => 'default_client']);
+    adba_json_response(['ok' => true, 'items' => [], 'source' => 'default_client']);
 }
 
-if ($method === 'POST') {
+if ($method === 'POST' || $method === 'PUT') {
     if (!adba_is_admin_request()) {
         adba_json_response(['error' => 'No autorizado. Inicia sesión en /admin para editar precios.'], 401);
     }
     $body = adba_read_json_body();
     $items = $body['items'] ?? null;
     if (!is_array($items) || count($items) > 500) {
-        adba_json_response(['error' => 'Lista de precios inválida.'], 400);
+        adba_json_response(['error' => 'Lista de precios inválida. Envía el arreglo items.'], 400);
     }
 
     $clean = [];
@@ -36,18 +37,21 @@ if ($method === 'POST') {
             continue;
         }
         $name = trim((string)($item['name'] ?? ''));
-        $price = trim((string)($item['price'] ?? ''));
-        if ($name === '' || $price === '') {
+        $priceText = trim((string)($item['priceText'] ?? ($item['price'] ?? '')));
+        if ($name === '' || $priceText === '') {
             continue;
         }
-        $clean[] = [
-            'id' => (string)($item['id'] ?? ('item-' . $idx)),
-            'category' => (string)($item['category'] ?? 'General'),
+        $entry = [
+            'id' => trim((string)($item['id'] ?? '')) ?: ('item-' . $idx . '-' . time()),
+            'category' => trim((string)($item['category'] ?? 'General')) ?: 'General',
             'name' => $name,
-            'price' => $price,
-            'unit' => (string)($item['unit'] ?? ''),
-            'notes' => (string)($item['notes'] ?? ''),
+            'priceText' => $priceText,
+            'notes' => trim((string)($item['notes'] ?? '')),
         ];
+        if (isset($item['numericPrice']) && is_numeric($item['numericPrice'])) {
+            $entry['numericPrice'] = (float)$item['numericPrice'];
+        }
+        $clean[] = $entry;
     }
 
     $payload = [
@@ -56,7 +60,7 @@ if ($method === 'POST') {
     ];
     $ok = @file_put_contents($pricesFile, json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)) !== false;
     if (!$ok) {
-        adba_json_response(['error' => 'No se pudo guardar la lista de precios en disco.'], 500);
+        adba_json_response(['error' => 'No se pudo escribir data/adba-prices.json en el servidor.'], 500);
     }
     adba_json_response([
         'ok' => true,
