@@ -252,19 +252,25 @@ export function ExperienceProvider({
       if (!res.ok) return;
       const data = await res.json();
       if (data?.worldState) {
-        const ws = data.worldState as WorldState;
-        setWorldState(ws);
+        const ws = data.worldState as Partial<WorldState>;
+        setWorldState((prev) => ({
+          ...prev,
+          ...ws,
+          monthlyOffer: ws.monthlyOffer ?? prev.monthlyOffer,
+        }));
         const mappedHero =
-          ws.spotlightHero === "promotional" ? "dtf_uv" : ws.spotlightHero;
+          ws.spotlightHero === "promotional"
+            ? "dtf_uv"
+            : ws.spotlightHero;
         const mappedStory =
           ws.activeStory === "retail" ? "entrepreneur" : ws.activeStory;
         setOverrides((prev) => ({
           ...prev,
-          theme: ws.activeTheme,
-          seasonEvent: ws.season,
-          dreamActive: ws.dreamEventActive,
+          theme: ws.activeTheme ?? prev.theme,
+          seasonEvent: ws.season ?? prev.seasonEvent,
+          dreamActive: ws.dreamEventActive ?? prev.dreamActive,
           rarity: ws.dreamEventActive ? "rare" : prev.rarity,
-          story: mappedStory,
+          story: mappedStory ?? prev.story,
           hero: prev.hero ?? mappedHero,
         }));
       }

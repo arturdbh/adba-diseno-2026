@@ -134,21 +134,26 @@ export function resolveActiveOffer(
   worldState: WorldState,
   behavior: BehaviorProfile
 ): MonthlyOffer | null {
+  const baseOffer = worldState?.monthlyOffer;
+  const fallbackStart = baseOffer?.startsAt ?? new Date("2026-12-01T00:00:00Z");
+  const fallbackEnd = baseOffer?.endsAt ?? new Date("2026-12-31T23:59:59Z");
+  const fallbackType = baseOffer?.type ?? "banner";
+
   // Smart behavioral override: strong Web intent
   if (behavior.webInterest >= 6) {
     return {
       id: "smart-web-domain",
       title: "Dominio GRATIS al contratar tu experiencia web",
       subtitle: "Oferta inteligente detectada por tu interés en presencia digital",
-      type: worldState.monthlyOffer.type,
+      type: fallbackType,
       active: true,
       priority: 120,
       targetHero: "web",
       minInterestScore: 6,
       ctaText: "Configurar mi Web",
       ctaTarget: "#configurator",
-      startsAt: worldState.monthlyOffer.startsAt,
-      endsAt: worldState.monthlyOffer.endsAt,
+      startsAt: fallbackStart,
+      endsAt: fallbackEnd,
     };
   }
 
@@ -158,19 +163,19 @@ export function resolveActiveOffer(
       id: "smart-dtf-discount",
       title: "10% OFF en producción DTF UV y DTF Textil este mes",
       subtitle: "Aplica en pedidos desde 24 piezas con entrega express 48h",
-      type: worldState.monthlyOffer.type,
+      type: fallbackType,
       active: true,
       priority: 115,
       targetHero: "dtf_uv",
       minInterestScore: 7,
       ctaText: "Calcular con descuento",
       ctaTarget: "#configurator",
-      startsAt: worldState.monthlyOffer.startsAt,
-      endsAt: worldState.monthlyOffer.endsAt,
+      startsAt: fallbackStart,
+      endsAt: fallbackEnd,
     };
   }
 
-  return worldState.monthlyOffer.active ? worldState.monthlyOffer : null;
+  return baseOffer?.active ? baseOffer : null;
 }
 
 /**
