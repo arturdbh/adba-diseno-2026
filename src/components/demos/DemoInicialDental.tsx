@@ -15,7 +15,7 @@ import {
 import { DemoTopBar } from "@/components/demos/DemoTopBar";
 
 /* ============================================================
-   DEMO 1: PAQUETE INICIAL / EMPRENDEDOR ($2,500 MXN)
+   DEMO 1: PAQUETE INICIAL / EMPRENDEDOR ($3,500 MXN + IVA)
    "Clínica Dental Sonrisa CDMX" — Landing Page de Conversión
    ============================================================ */
 
@@ -74,7 +74,7 @@ export function DemoInicialDental() {
     <div className="min-h-screen bg-[#07111b] text-white">
       <DemoTopBar
         packageName="Paquete Inicial / Emprendedor"
-        price="$2,500 MXN"
+        price="$3,500 MXN + IVA"
         clientName="Clínica Dental Sonrisa CDMX"
         accent="#56b4e9"
       />
@@ -280,7 +280,7 @@ export function DemoInicialDental() {
           <div className="rounded-3xl border border-sky-400/25 bg-[#07111b] p-6 sm:p-8">
             <h2 className="text-2xl font-bold text-white">Agenda tu cita en vivo</h2>
             <p className="mt-1 text-xs text-slate-300">
-              Prueba el formulario funcional incluido en el Paquete Inicial ($2,500 MXN).
+              Prueba el formulario funcional incluido en el Paquete Inicial ($3,500 MXN + IVA).
             </p>
 
             {confirmed ? (

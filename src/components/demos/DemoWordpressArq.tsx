@@ -14,7 +14,7 @@ import {
 import { DemoTopBar } from "@/components/demos/DemoTopBar";
 
 /* ============================================================
-   DEMO 2: GESTOR AUTOADMINISTRABLE WORDPRESS ($3,800 MXN)
+   DEMO 2: GESTOR AUTOADMINISTRABLE WORDPRESS ($5,500 MXN + IVA)
    "Noma Arquitectura & Remodelación" — CMS Editable + Portafolio + Blog
    ============================================================ */
 
@@ -111,7 +111,7 @@ export function DemoWordpressArq() {
     <div className="min-h-screen bg-[#0c0d0c] text-[#f4f3ef]">
       <DemoTopBar
         packageName="Gestor Autoadministrable WordPress"
-        price="$3,800 MXN"
+        price="$5,500 MXN + IVA"
         clientName="Noma Arquitectura & Remodelación"
         accent="#6bb34a"
       />

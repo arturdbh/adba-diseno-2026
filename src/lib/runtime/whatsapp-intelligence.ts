@@ -64,7 +64,7 @@ export const ADBA_KNOWLEDGE_BASE: KnowledgeEntry[] = [
     category: "web",
     question: "¿Qué incluyen sus Páginas Web y cuáles son los precios?",
     answer:
-      "Nuestros 5 Paquetes Oficiales (todos con Dominio .com + Hosting + SSL 1 año): Inicial/Emprendedor $2,500 MXN, Gestor WordPress $3,800 MXN, Completo Pyme Pro con IA $4,500 MXN (el más vendido), Tienda Virtual Pyme $6,800 MXN, y Tienda Shopify / Sistemas a Medida desde $11,500 + IVA.",
+      "Nuestros 5 Paquetes Oficiales (precios + IVA; Dominio .com + Hosting + SSL incluidos 1er año en paquetes 1 al 4): Inicial/Emprendedor $3,500 + IVA, Gestor WordPress $5,500 + IVA, Completo Pyme Pro con IA $7,500 + IVA (el más vendido), Tienda Virtual Pyme $10,500 + IVA, y Tienda Shopify / Sistemas a Medida desde $14,500 + IVA. A partir del 2.º año aplica renovación anual vigente de hosting y dominio.",
     keywords: ["web", "página", "pagina", "sitio", "seo", "dominio", "ssl", "hosting", "paquete", "precio", "tienda", "shopify"],
   },
   {

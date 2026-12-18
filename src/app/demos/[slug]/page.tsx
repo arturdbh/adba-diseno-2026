@@ -8,27 +8,27 @@ import { DemoWordpressArq } from "@/components/demos/DemoWordpressArq";
 
 const DEMO_META: Record<string, { title: string; description: string }> = {
   inicial: {
-    title: "Demo Paquete Inicial ($2,500) · Clínica Dental Sonrisa | ADBA Diseño",
+    title: "Demo Paquete Inicial ($3,500 + IVA) · Clínica Dental Sonrisa | ADBA Diseño",
     description:
       "Sitio web interactivo de demostración del Paquete Inicial / Emprendedor creado por ADBA Diseño.",
   },
   wordpress: {
-    title: "Demo WordPress CMS ($3,800) · Noma Arquitectura | ADBA Diseño",
+    title: "Demo WordPress CMS ($5,500 + IVA) · Noma Arquitectura | ADBA Diseño",
     description:
       "Sitio web interactivo autoadministrable de demostración creado por ADBA Diseño.",
   },
   pyme_ia: {
-    title: "Demo Pyme Pro + IA ($4,500) · Café Aurora | ADBA Diseño",
+    title: "Demo Pyme Pro + IA ($7,500 + IVA) · Café Aurora | ADBA Diseño",
     description:
       "Sitio web multi-sección con Agente de Inteligencia Artificial en vivo creado por ADBA Diseño.",
   },
   tienda: {
-    title: "Demo Tienda Virtual ($6,800) · Kova Streetwear MX | ADBA Diseño",
+    title: "Demo Tienda Virtual ($10,500 + IVA) · Kova Streetwear MX | ADBA Diseño",
     description:
       "Tienda en línea funcional con carrito de compras y cupón de descuento creada por ADBA Diseño.",
   },
   medida: {
-    title: "Demo Sistema a Medida ($11,500+) · ReservaPro Spa | ADBA Diseño",
+    title: "Demo Sistema a Medida (Desde $14,500 + IVA) · ReservaPro Spa | ADBA Diseño",
     description:
       "Sistema interactivo de reservaciones y cotización dinámica creado por ADBA Diseño.",
   },

@@ -40,7 +40,7 @@ const DIRECT_SERVICES: {
   },
   {
     title: "Páginas Web",
-    short: "5 paquetes oficiales desde $2,500 MXN con Dominio, Hosting, SSL y demos reales.",
+    short: "5 paquetes oficiales desde $3,500 MXN + IVA con Dominio, Hosting 1er año y demos.",
     badge: "Web MX",
     href: "/estados/web",
     image: "/images/rel-web-1.jpg",

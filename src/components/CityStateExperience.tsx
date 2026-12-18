@@ -307,8 +307,8 @@ const SERVICE_SUMMARIES: Record<CityStateId, EditorialSummary> = {
 const OFFICIAL_WEB_PACKAGES = [
   {
     name: "Paquete Inicial / Emprendedor",
-    price: "$2,500",
-    currency: "MXN",
+    price: "$3,500",
+    currency: "MXN + IVA",
     tag: "Arranque Rápido",
     featured: false,
     idealFor: "Ideal para pequeños negocios o profesionales independientes.",
@@ -318,13 +318,13 @@ const OFFICIAL_WEB_PACKAGES = [
       "Adaptado 100% a celulares y tablets",
       "Formulario de contacto por correo",
       "Certificado de seguridad SSL gratis",
-      "Dominio .com + Hosting por 1 año",
+      "Dominio .com + Hosting incluidos 1er año",
     ],
   },
   {
     name: "Gestor Autoadministrable",
-    price: "$3,800",
-    currency: "MXN",
+    price: "$5,500",
+    currency: "MXN + IVA",
     tag: "WordPress Custom",
     featured: false,
     idealFor: "Para administrar y publicar tu propio contenido fácilmente.",
@@ -334,28 +334,28 @@ const OFFICIAL_WEB_PACKAGES = [
       "Diseño responsivo con plantilla profesional",
       "Plugins de SEO y velocidad optimizados",
       "Capacitación en video para administrar",
-      "Dominio .com + Hosting por 1 año",
+      "Dominio .com + Hosting incluidos 1er año",
     ],
   },
   {
     name: "Paquete Completo / Pyme Pro",
-    price: "$4,500",
-    currency: "MXN",
+    price: "$7,500",
+    currency: "MXN + IVA",
     tag: "El Más Vendido",
     featured: true,
     idealFor: "Para empresas que buscan imagen de alta gama y atención con IA.",
     features: [
       "Sitio Multi-Página (Inicio, Servicios, Nosotros, Portafolio, Contacto)",
-      "Agente de Inteligencia Artificial entrenado en chat en vivo",
+      "Agente de Inteligencia Artificial en chat en vivo",
       "Galería interactiva de trabajos realizados",
       "Botón directo a WhatsApp y optimización de velocidad",
-      "Dominio .com + Hosting + SSL por 1 año",
+      "Dominio .com + Hosting + SSL incluidos 1er año",
     ],
   },
   {
     name: "Tienda Virtual Pyme",
-    price: "$6,800",
-    currency: "MXN",
+    price: "$10,500",
+    currency: "MXN + IVA",
     tag: "E-Commerce",
     featured: false,
     idealFor: "Para iniciar la venta de productos por internet de forma rápida.",
@@ -364,16 +364,16 @@ const OFFICIAL_WEB_PACKAGES = [
       "Carrito de compras y pedidos directos a WhatsApp",
       "Integración de cobros con tarjeta (Stripe / Mercado Pago)",
       "Panel sencillo para modificar precios y stock",
-      "Dominio .com + Hosting + SSL por 1 año",
+      "Dominio .com + Hosting + SSL incluidos 1er año",
     ],
   },
   {
     name: "Tienda Shopify / Sistemas a Medida",
-    price: "Desde $11,500",
-    currency: "+ IVA",
+    price: "Desde $14,500",
+    currency: "MXN + IVA",
     tag: "Escala & A Medida",
     featured: false,
-    idealFor: "Tienda Shopify ($11,500 + IVA) o sistemas a medida ($12,500+).",
+    idealFor: "Tienda Shopify ($14,500 + IVA) o sistemas a medida (desde $18,500 + IVA).",
     features: [
       "Configuración profesional en Shopify lista para vender",
       "Desarrollo a medida: reservaciones o cotizadores dinámicos",
@@ -554,8 +554,8 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                   Nuestros 5 Paquetes de Páginas Web en México.
                 </h2>
               </div>
-              <span className="text-xs text-white/60">
-                Todos incluyen Dominio .com + Hosting + SSL por 1 año
+              <span className="text-xs text-white/65">
+                Precios + IVA · Dominio .com + Hosting incluidos 1er año (paquetes 1 al 4)
               </span>
             </div>
 
@@ -655,6 +655,38 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                   </button>
                 </div>
               ))}
+            </div>
+
+            {/* TRANSPARENT COMMERCIAL TERMS FOR WEB PACKAGES */}
+            <div className="mt-6 grid gap-3 rounded-[24px] border border-white/14 bg-black/55 p-5 text-xs text-white/75 md:grid-cols-3">
+              <div>
+                <p className="font-semibold text-white">Precios + IVA y pagos</p>
+                <p className="mt-1 leading-relaxed">
+                  Todos los paquetes son más IVA (facturación CFDI disponible).
+                  Trabajamos con 50% de anticipo al iniciar y 50% al entregar.
+                </p>
+              </div>
+              <div>
+                <p className="font-semibold text-white">
+                  Renovación a partir del 2.º año
+                </p>
+                <p className="mt-1 leading-relaxed">
+                  Dominio y hosting están incluidos el 1er año (paquetes 1–4).
+                  Al renovar del 2.º año en adelante aplica la tarifa vigente
+                  del proveedor + mantenimiento, o puedes contratar el hosting a
+                  tu nombre.
+                </p>
+              </div>
+              <div>
+                <p className="font-semibold text-white">
+                  Suscripciones de terceros
+                </p>
+                <p className="mt-1 leading-relaxed">
+                  La renta mensual de Shopify (desde $25 USD/mes), comisiones de
+                  Stripe/Mercado Pago o consumo externo de APIs de IA/WhatsApp
+                  Business corren por cuenta del cliente.
+                </p>
+              </div>
             </div>
 
             {/* INTERACTIVE 5-DEMO PORTFOLIO EXEMPLIFYING EACH OFFICIAL PACKAGE */}

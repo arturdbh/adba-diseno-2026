@@ -10,7 +10,7 @@ const RAW_SEO_PAGES: SeoPage[] = [
   {
     id: "seo-diseno-web-cdmx",
     slug: "diseno-web-cdmx",
-    title: "Páginas Web en México y CDMX desde $2,500 MXN | ADBA ad",
+    title: "Páginas Web en México y CDMX desde $3,500 + IVA | ADBA ad",
     description:
       "5 Paquetes Oficiales de Páginas Web en México con Dominio .com, Hosting, SSL, botón WhatsApp, Agente IA y SEO local en Google CDMX.",
     h1: "Páginas Web en México pensadas para convertir visitas en clientes",
@@ -29,7 +29,7 @@ const RAW_SEO_PAGES: SeoPage[] = [
       {
         question: "¿Cuáles son los precios de los paquetes de páginas web?",
         answer:
-          "Paquete Inicial $2,500 MXN, Gestor WordPress $3,800 MXN, Completo Pyme Pro con IA $4,500 MXN, Tienda Virtual Pyme $6,800 MXN y Shopify / A Medida desde $11,500 + IVA. Todos incluyen Dominio .com + Hosting + SSL 1 año.",
+          "Paquete Inicial $3,500 + IVA, Gestor WordPress $5,500 + IVA, Completo Pyme Pro con IA $7,500 + IVA, Tienda Virtual Pyme $10,500 + IVA y Shopify ($14,500 + IVA) / Sistemas a Medida (desde $18,500 + IVA). Dominio y hosting incluidos el 1er año en paquetes 1 al 4.",
       },
       {
         question: "¿Incluyen optimización SEO local para CDMX y WhatsApp?",

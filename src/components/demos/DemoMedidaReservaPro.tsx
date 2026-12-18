@@ -10,7 +10,7 @@ import {
 import { DemoTopBar } from "@/components/demos/DemoTopBar";
 
 /* ============================================================
-   DEMO 5: SHOPIFY / SISTEMAS A MEDIDA (Desde $11,500 + IVA)
+   DEMO 5: SHOPIFY / SISTEMAS A MEDIDA (Desde $14,500 + IVA)
    "ReservaPro · Casa Aura Boutique Hotel & Spa"
    Motor de Reservaciones & Cotizador Dinámico en Tiempo Real
    ============================================================ */
@@ -78,7 +78,7 @@ export function DemoMedidaReservaPro() {
     <div className="min-h-screen bg-[#0a0812] text-white">
       <DemoTopBar
         packageName="Shopify / Sistemas a Medida"
-        price="Desde $11,500 + IVA"
+        price="Desde $14,500 MXN + IVA"
         clientName="ReservaPro · Casa Aura Boutique Spa"
         accent="#7c3aed"
       />

@@ -105,7 +105,7 @@ export function generateAgentReply(
         suggestedAction = { label: "Ver Soporte PC", targetSection: "/estados/soporte" };
       } else {
         content =
-          "Nuestros 5 Paquetes Oficiales de Páginas Web en México (todos incluyen Dominio .com + Hosting + SSL 1 año): Inicial/Emprendedor $2,500 MXN, Gestor WordPress $3,800 MXN, Completo Pyme Pro con Agente IA $4,500 MXN (el más vendido), Tienda Virtual Pyme $6,800 MXN, y Tienda Shopify / Sistemas a Medida desde $11,500 + IVA.";
+          "Nuestros 5 Paquetes Oficiales de Páginas Web en México (todos + IVA; Dominio .com + Hosting + SSL incluidos el 1er año en paquetes 1 al 4): Inicial/Emprendedor $3,500 + IVA, Gestor WordPress $5,500 + IVA, Completo Pyme Pro con Agente IA $7,500 + IVA (el más vendido), Tienda Virtual Pyme $10,500 + IVA, y Tienda Shopify / Sistemas a Medida desde $14,500 + IVA.";
         suggestedAction = { label: "Ver Paquetes Web", targetSection: "/estados/web" };
       }
       break;

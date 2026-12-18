@@ -136,7 +136,7 @@ export const INITIAL_PRODUCTION_JOBS: ProductionJob[] = [
     orderCode: "ADBA-2643",
     customerName: "Aurea Dental Clinic",
     serviceType: "Página Web Negocio + Papelería",
-    quantityLabel: "Paquete Web $4,500 + 500 tarjetas",
+    quantityLabel: "Paquete Web $7,500 + IVA + 500 tarjetas",
     priority: "normal",
     status: "DESIGN",
     dueLabel: "Jueves",

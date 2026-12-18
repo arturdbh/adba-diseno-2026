@@ -15,7 +15,7 @@ import {
 import { DemoTopBar } from "@/components/demos/DemoTopBar";
 
 /* ============================================================
-   DEMO 4: TIENDA VIRTUAL PYME ($6,800 MXN)
+   DEMO 4: TIENDA VIRTUAL PYME ($10,500 MXN + IVA)
    "Kova Streetwear MX" — E-Commerce Completo con Carrito + Cupón ADBA10
    ============================================================ */
 
@@ -145,7 +145,7 @@ export function DemoTiendaKova() {
     <div className="min-h-screen bg-[#08080a] text-white">
       <DemoTopBar
         packageName="Tienda Virtual Pyme"
-        price="$6,800 MXN"
+        price="$10,500 MXN + IVA"
         clientName="Kova Streetwear MX"
         accent="#f58220"
       />
@@ -348,7 +348,7 @@ export function DemoTiendaKova() {
                     ¡Pedido Demo Confirmado!
                   </h3>
                   <p className="mt-1 text-xs text-emerald-200">
-                    Orden <strong>{orderFolio}</strong> · Así cobra y confirma tu Tienda Virtual Pyme ($6,800 MXN).
+                    Orden <strong>{orderFolio}</strong> · Así cobra y confirma tu Tienda Virtual Pyme ($10,500 MXN + IVA).
                   </p>
                 </div>
               ) : cart.length === 0 ? (

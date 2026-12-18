@@ -12,7 +12,7 @@ import {
 import { DemoTopBar } from "@/components/demos/DemoTopBar";
 
 /* ============================================================
-   DEMO 3: PAQUETE COMPLETO / PYME PRO CON IA ($4,500 MXN)
+   DEMO 3: PAQUETE COMPLETO / PYME PRO CON IA ($7,500 MXN + IVA)
    "Café Aurora · Tostadores CDMX" — 5 Secciones + Agente IA en Vivo
    ============================================================ */
 
@@ -73,7 +73,7 @@ export function DemoPymeCafeIa() {
     <div className="min-h-screen bg-[#120d0a] text-[#fdf7f0]">
       <DemoTopBar
         packageName="Paquete Completo / Pyme Pro con IA"
-        price="$4,500 MXN"
+        price="$7,500 MXN + IVA"
         clientName="Café Aurora · Tostadores CDMX"
         accent="#e11d74"
       />
@@ -238,7 +238,7 @@ export function DemoPymeCafeIa() {
                 </h2>
                 <p className="mt-2 text-xs leading-relaxed text-amber-100/75">
                   Usa el chat de la derecha para probar cómo el Agente IA incluido en
-                  el Paquete Pyme Pro ($4,500 MXN) responde automáticamente preguntas
+                  el Paquete Pyme Pro ($7,500 MXN + IVA) responde automáticamente preguntas
                   frecuentes de tus clientes las 24 horas.
                 </p>
               </div>

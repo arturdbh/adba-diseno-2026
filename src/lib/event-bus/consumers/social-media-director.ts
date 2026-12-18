@@ -53,7 +53,7 @@ const HERO_COPY_MAP: Record<
   },
   web: {
     campaignTitle: "Campaña Páginas Web en México · Servicio Estrella",
-    hook: "5 Paquetes Oficiales desde $2,500 MXN con Dominio, Hosting, SSL, WhatsApp y SEO en Google CDMX.",
+    hook: "5 Paquetes Oficiales desde $3,500 MXN + IVA con Dominio, Hosting 1er año, SSL, WhatsApp y SEO en Google CDMX.",
     cta: "Conoce nuestros 5 Paquetes Web.",
     assetPreview: "/images/real-web-hero.jpg",
   },
