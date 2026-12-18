@@ -75,7 +75,7 @@ const RAW_SEO_PAGES: SeoPage[] = [
   {
     id: "seo-dtf-uv-cdmx",
     slug: "dtf-uv-cdmx",
-    title: "DTF UV en CDMX | Relieve 3D para Termos, Tazas y Rígidos | ADBA ad",
+    title: "DTF UV CDMX | Relieve 3D en Termos y Tazas | ADBA ad",
     description:
       "Impresión DTF UV en CDMX con barniz brillante en relieve 3D para termos metálicos, tazas, vasos de cristal, plumas, madera y acrílico. Entregas 24–48h.",
     h1: "DTF UV en CDMX: personalización con relieve 3D para rígidos",
@@ -107,7 +107,7 @@ const RAW_SEO_PAGES: SeoPage[] = [
   {
     id: "seo-dtf-textil-cdmx",
     slug: "dtf-textil-cdmx",
-    title: "DTF Textil en CDMX | Playeras, Gorras, Mandiles y Sudaderas | ADBA ad",
+    title: "DTF Textil CDMX | Playeras, Gorras y Sudaderas | ADBA ad",
     description:
       "DTF Textil elástico en CDMX para playeras, gorras, mandiles, sudaderas y tote bags en negro, blanco y colores. Por metro lineal o prenda maquilada.",
     h1: "DTF Textil en CDMX: playeras, gorras y mandiles que no se agrietan",
@@ -134,7 +134,7 @@ const RAW_SEO_PAGES: SeoPage[] = [
   {
     id: "seo-branding-cdmx",
     slug: "branding-cdmx",
-    title: "Diseño Gráfico y Logotipos en CDMX | Tarjetas y Manual Pantone | ADBA ad",
+    title: "Diseño Gráfico y Logotipos CDMX | ADBA ad",
     description:
       "Diseño de logotipos vectoriales modernos en CDMX (AI, PDF, SVG, PNG), Manual de Marca Pantone, tarjetas mate/brillo, papelería, volantes y redes sociales.",
     h1: "Diseño Gráfico en CDMX: identidad lista para imprenta y pantallas",

@@ -188,7 +188,7 @@ export function LivingHero() {
         />
 
         {/* SYMMETRICAL 4x2 EQUAL-SIZED SERVICE CARDS */}
-        <div id="servicios-directos" className="mt-12 scroll-mt-24">
+        <div id="servicios-directos" className="mt-12">
           <p className="text-xs font-semibold text-[#56b4e9]">
             <LiveText
               id="home.services.eyebrow"
@@ -221,6 +221,8 @@ export function LivingHero() {
                   <img
                     src={svc.image}
                     alt={svc.title}
+                    width={1200}
+                    height={675}
                     loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-105 group-hover:opacity-100"

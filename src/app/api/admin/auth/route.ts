@@ -23,6 +23,14 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   const ip = getClientIp(req);
+  // Global cap prevents brute force even when a client spoofs its IP.
+  const globalRate = checkRateLimit("admin-login:global", "adminGlobal");
+  if (!globalRate.allowed) {
+    return NextResponse.json(
+      { error: "Demasiados intentos. Espera un minuto antes de reintentar." },
+      { status: 429 }
+    );
+  }
   const rate = checkRateLimit(`admin-login:${ip}`, "landingFactory"); // max 5 attempts/min
   if (!rate.allowed) {
     return NextResponse.json(

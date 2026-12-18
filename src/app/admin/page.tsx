@@ -15,11 +15,13 @@ export const metadata: Metadata = {
 export default function AdminControlCenterPage() {
   return (
     <ExperienceShell>
-      <AdminAuthGate>
-        <PriceManagerPanel />
-        <AssistantManagerPanel />
-        <SiteContentManagerPanel />
-      </AdminAuthGate>
+      <main>
+        <AdminAuthGate>
+          <PriceManagerPanel />
+          <AssistantManagerPanel />
+          <SiteContentManagerPanel />
+        </AdminAuthGate>
+      </main>
     </ExperienceShell>
   );
 }

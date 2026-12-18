@@ -81,6 +81,7 @@ export const RATE_LIMITS = {
   assistant: { limit: 20, windowMs: 60_000 }, // 20 msg/min
   publicApi: { limit: 100, windowMs: 60_000 }, // 100 req/min
   landingFactory: { limit: 5, windowMs: 60_000 }, // 5 ops/min
+  adminGlobal: { limit: 20, windowMs: 60_000 }, // 20 attempts/min total
 } as const;
 
 const rateBuckets = new Map<string, { count: number; resetAt: number }>();

@@ -12,7 +12,7 @@
 .env
 .env.*
 !.env.example
-/data/admin-auth.json
+/data/
 
 # Logs & OS junk
 npm-debug.log*

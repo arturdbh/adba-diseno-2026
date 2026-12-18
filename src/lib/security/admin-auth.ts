@@ -196,7 +196,6 @@ export function createAdminSessionToken(): string {
 
 export function verifyAdminSessionToken(token: string | undefined): boolean {
   if (!token) return false;
-  const secret = getSigningSecret();
 
   const parts = token.split(".");
   if (parts.length !== 3) return false;
@@ -211,6 +210,9 @@ export function verifyAdminSessionToken(token: string | undefined): boolean {
     return false;
   }
 
+  // Only resolve/create the signing secret after basic token shape checks,
+  // so junk cookies cannot trigger secret-file creation.
+  const secret = getSigningSecret();
   const payload = `${expStr}.${nonce}`;
   const expectedSig = crypto
     .createHmac("sha256", secret)
@@ -238,10 +240,14 @@ export function isAdminRequest(req: NextRequest): boolean {
 }
 
 export function getClientIp(req: NextRequest): string {
-  const fwd = req.headers.get("x-forwarded-for");
-  if (fwd) return fwd.split(",")[0].trim() || "unknown";
-  const realIp = req.headers.get("x-real-ip");
-  if (realIp) return realIp.trim();
+  // Never trust client-supplied forwarding headers unless the deployment
+  // explicitly declares a trusted reverse proxy.
+  if (process.env.ADBA_TRUST_PROXY === "1") {
+    const realIp = req.headers.get("x-real-ip")?.trim();
+    if (realIp) return realIp;
+    const fwd = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+    if (fwd) return fwd;
+  }
   return "local";
 }
 

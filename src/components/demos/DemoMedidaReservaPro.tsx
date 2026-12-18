@@ -164,6 +164,7 @@ export function DemoMedidaReservaPro() {
                 </div>
                 <input
                   type="range"
+                  aria-label="Número de noches"
                   min={1}
                   max={7}
                   value={nights}
@@ -181,6 +182,7 @@ export function DemoMedidaReservaPro() {
                 </div>
                 <input
                   type="range"
+                  aria-label="Número de huéspedes"
                   min={1}
                   max={4}
                   value={guests}

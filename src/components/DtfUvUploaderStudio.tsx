@@ -544,6 +544,7 @@ export function DtfUvUploaderStudio({
                   </div>
                   <input
                     type="range"
+                    aria-label="Limpieza de borde blanco"
                     min={10}
                     max={80}
                     value={bgThreshold}
@@ -563,6 +564,7 @@ export function DtfUvUploaderStudio({
                 </div>
                 <input
                   type="range"
+                  aria-label="Tamaño del logo"
                   min={45}
                   max={140}
                   value={scalePct}
@@ -579,6 +581,7 @@ export function DtfUvUploaderStudio({
                   </div>
                   <input
                     type="range"
+                    aria-label="Posición horizontal del logo"
                     min={-10}
                     max={10}
                     step={0.5}
@@ -594,6 +597,7 @@ export function DtfUvUploaderStudio({
                   </div>
                   <input
                     type="range"
+                    aria-label="Posición vertical del logo"
                     min={-12}
                     max={12}
                     step={0.5}

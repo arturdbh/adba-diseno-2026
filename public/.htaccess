@@ -21,6 +21,11 @@ ErrorDocument 404 /404.html
   AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/x-javascript application/json image/svg+xml application/xml
 </IfModule>
 
+# Mark content-hashed Next.js assets so they can be cached forever safely.
+<IfModule mod_setenvif.c>
+  SetEnvIf Request_URI "^/_next/static/" ADBA_HASHED_ASSET
+</IfModule>
+
 # Security & modern cache headers
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
@@ -30,17 +35,19 @@ ErrorDocument 404 /404.html
   Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
 
-  # Immutable 1-year caching for hashed Next.js assets & optimized images
+  # Immutable 1-year cache ONLY for content-hashed _next/static assets.
+  # Public /images files are not hashed, so they get a short cache instead.
   <FilesMatch "\.(js|css|jpg|jpeg|png|webp|avif|svg|ico|woff2)$">
-    Header set Cache-Control "public, max-age=31536000, immutable"
+    Header set Cache-Control "public, max-age=31536000, immutable" env=ADBA_HASHED_ASSET
+    Header set Cache-Control "public, max-age=86400" env=!ADBA_HASHED_ASSET
   </FilesMatch>
 </IfModule>
 
 <IfModule mod_expires.c>
   ExpiresActive On
-  ExpiresByType image/jpeg "access plus 1 year"
-  ExpiresByType image/png "access plus 1 year"
-  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 day"
+  ExpiresByType image/png "access plus 1 day"
+  ExpiresByType image/webp "access plus 1 day"
   ExpiresByType text/css "access plus 1 year"
   ExpiresByType application/javascript "access plus 1 year"
 </IfModule>

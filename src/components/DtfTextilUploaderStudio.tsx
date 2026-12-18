@@ -577,6 +577,7 @@ export function DtfTextilUploaderStudio({
                   </div>
                   <input
                     type="range"
+                    aria-label="Limpieza de borde blanco"
                     min={10}
                     max={80}
                     value={bgThreshold}
@@ -596,6 +597,7 @@ export function DtfTextilUploaderStudio({
                 </div>
                 <input
                   type="range"
+                  aria-label="Tamaño del estampado"
                   min={35}
                   max={145}
                   value={scalePct}
@@ -612,6 +614,7 @@ export function DtfTextilUploaderStudio({
                   </div>
                   <input
                     type="range"
+                    aria-label="Posición horizontal del estampado"
                     min={40}
                     max={60}
                     step={0.5}
@@ -627,6 +630,7 @@ export function DtfTextilUploaderStudio({
                   </div>
                   <input
                     type="range"
+                    aria-label="Posición vertical del estampado"
                     min={24}
                     max={74}
                     step={0.5}

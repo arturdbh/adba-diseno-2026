@@ -24,6 +24,8 @@ export function LeadFooter() {
             <img
               src="/images/adba-logo.png"
               alt="ADBA ad"
+              width={512}
+              height={198}
               className="h-9 w-auto self-start object-contain sm:self-auto"
             />
             <div>

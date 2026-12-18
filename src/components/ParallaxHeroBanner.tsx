@@ -12,6 +12,8 @@ import { Icon3D, Icon3DName, Icon3DVariant } from "@/components/Icon3D";
 export interface ParallaxHeroBannerProps {
   image: string;
   imageAlt: string;
+  imageWidth?: number;
+  imageHeight?: number;
   badge?: string;
   title: React.ReactNode;
   subtitle?: React.ReactNode;
@@ -26,6 +28,8 @@ export interface ParallaxHeroBannerProps {
 export function ParallaxHeroBanner({
   image,
   imageAlt,
+  imageWidth = 1280,
+  imageHeight = 854,
   badge,
   title,
   subtitle,
@@ -69,6 +73,8 @@ export function ParallaxHeroBanner({
         <img
           src={image}
           alt={imageAlt}
+          width={imageWidth}
+          height={imageHeight}
           fetchPriority="high"
           decoding="async"
           className="h-full w-full object-cover object-center opacity-85"
@@ -103,6 +109,8 @@ export function ParallaxHeroBanner({
               <img
                 src="/images/adba-logo.png"
                 alt="ADBA ad"
+                width={512}
+                height={198}
                 className="h-11 w-auto object-contain drop-shadow-[0_10px_28px_rgba(86,180,233,0.4)] sm:h-14"
               />
             ) : null}

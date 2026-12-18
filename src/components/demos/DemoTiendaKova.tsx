@@ -234,6 +234,10 @@ export function DemoTiendaKova() {
                   <img
                     src={p.image}
                     alt={p.name}
+                    width={1200}
+                    height={675}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
                   {p.badge ? (
@@ -360,6 +364,8 @@ export function DemoTiendaKova() {
                     <img
                       src={item.product.image}
                       alt={item.product.name}
+                      width={64}
+                      height={64}
                       className="h-16 w-16 rounded-xl object-cover"
                     />
                     <div className="flex-1">

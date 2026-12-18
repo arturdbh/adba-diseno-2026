@@ -96,6 +96,8 @@ export function NavigationBar() {
           <img
             src="/images/adba-logo.png"
             alt="ADBA ad"
+            width={512}
+            height={198}
             className="h-9 w-auto object-contain transition duration-300 group-hover:scale-[1.03] sm:h-10"
           />
         </Link>

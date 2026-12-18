@@ -414,6 +414,8 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
         <ParallaxHeroBanner
           image={state.image}
           imageAlt={state.name}
+          imageWidth={1200}
+          imageHeight={675}
           icon3D={iconMeta}
           badge={`${state.name} · ${promoPackage.localOfferBadge}`}
           accentHex={state.accent}
@@ -690,6 +692,8 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                   <img
                     src={photo.src}
                     alt={photo.title}
+                    width={1200}
+                    height={675}
                     loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover transition duration-700 group-hover:scale-105"

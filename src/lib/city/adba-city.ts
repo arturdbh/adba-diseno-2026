@@ -159,7 +159,7 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
         highlight: "Entrega rápida 24–48h",
       },
     ],
-    seoTitle: "Impresión Digital Konica Minolta 33 a 120 cm CDMX | ADBA ad",
+    seoTitle: "Impresión Digital Konica CDMX 33–120 cm | ADBA ad",
     seoDescription:
       "Impresión digital en prensa Konica Minolta de 33×48 cm hasta 33×120 cm a todo color en Col. Obrera, CDMX.",
   },
@@ -449,7 +449,7 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
         highlight: "Servicio rápido CDMX",
       },
     ],
-    seoTitle: "Soporte Técnico, Programas de Diseño y Upgrade SSD/RAM CDMX | ADBA ad",
+    seoTitle: "Soporte Técnico y Programas de Diseño CDMX | ADBA ad",
     seoDescription:
       "Instalación de programas de diseño, arquitectura y oficina, formateo, limpieza de virus y upgrade SSD/RAM en Col. Obrera, CDMX.",
   },

@@ -76,7 +76,7 @@ export function FaqMapScene() {
   };
 
   return (
-    <section id="faq" className="relative scroll-mt-24 py-16 text-[#f5f5f7]">
+    <section id="faq" className="relative py-16 text-[#f5f5f7]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
@@ -166,7 +166,7 @@ export function FaqMapScene() {
         </div>
 
         {/* UBICACIÓN GOOGLE MAPS TEMA OSCURO + 100% ANCHO EN MÓVIL */}
-        <div id="ubicacion" className="mx-auto mt-16 max-w-4xl scroll-mt-24">
+        <div id="ubicacion" className="mx-auto mt-16 max-w-4xl">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#56b4e9]">

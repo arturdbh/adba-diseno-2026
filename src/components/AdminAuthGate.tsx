@@ -37,6 +37,15 @@ export function AdminAuthGate({ children }: { children: React.ReactNode }) {
   const [pwSaving, setPwSaving] = useState(false);
 
   useEffect(() => {
+    if (!pwModalOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPwModalOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [pwModalOpen]);
+
+  useEffect(() => {
     fetch("/api/admin/auth", { cache: "no-store" })
       .then((r) => r.json())
       .then((d: { authenticated?: boolean; configured?: boolean }) => {
@@ -147,6 +156,8 @@ export function AdminAuthGate({ children }: { children: React.ReactNode }) {
             <img
               src="/images/adba-logo.png"
               alt="ADBA ad"
+              width={512}
+              height={198}
               className="h-9 w-auto object-contain"
             />
             <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/55 px-3 py-1 text-[10px] font-semibold text-[#56b4e9]">
@@ -274,6 +285,9 @@ export function AdminAuthGate({ children }: { children: React.ReactNode }) {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md">
           <form
             onSubmit={handleChangePassword}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="change-password-title"
             style={
               {
                 "--card-glow": "rgba(86, 180, 233, 0.45)",
@@ -296,7 +310,10 @@ export function AdminAuthGate({ children }: { children: React.ReactNode }) {
                 Seguridad de Cuenta
               </span>
             </div>
-            <h2 className="font-display mt-2 text-xl font-semibold text-white">
+            <h2
+              id="change-password-title"
+              className="font-display mt-2 text-xl font-semibold text-white"
+            >
               Cambiar contraseña de administrador
             </h2>
             <p className="mt-1 text-xs text-white/65">
@@ -306,10 +323,14 @@ export function AdminAuthGate({ children }: { children: React.ReactNode }) {
 
             <div className="mt-4 space-y-3">
               <div>
-                <label className="block text-[11px] font-medium text-white/80">
+                <label
+                  htmlFor="admin-current-password"
+                  className="block text-[11px] font-medium text-white/80"
+                >
                   Contraseña actual
                 </label>
                 <input
+                  id="admin-current-password"
                   type="password"
                   required
                   autoComplete="current-password"
@@ -321,10 +342,14 @@ export function AdminAuthGate({ children }: { children: React.ReactNode }) {
               </div>
 
               <div>
-                <label className="block text-[11px] font-medium text-white/80">
+                <label
+                  htmlFor="admin-new-password"
+                  className="block text-[11px] font-medium text-white/80"
+                >
                   Nueva contraseña (mínimo 8 caracteres)
                 </label>
                 <input
+                  id="admin-new-password"
                   type="password"
                   required
                   minLength={8}
@@ -337,10 +362,14 @@ export function AdminAuthGate({ children }: { children: React.ReactNode }) {
               </div>
 
               <div>
-                <label className="block text-[11px] font-medium text-white/80">
+                <label
+                  htmlFor="admin-confirm-password"
+                  className="block text-[11px] font-medium text-white/80"
+                >
                   Confirmar nueva contraseña
                 </label>
                 <input
+                  id="admin-confirm-password"
                   type="password"
                   required
                   minLength={8}

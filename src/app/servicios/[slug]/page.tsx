@@ -26,12 +26,23 @@ export async function generateMetadata({
   const page = getSeoPageBySlug(slug);
   if (!page) return { title: "ADBA ad" };
 
+  const canonical = page.canonicalUrl.endsWith("/")
+    ? page.canonicalUrl
+    : `${page.canonicalUrl}/`;
+
   return {
     title: page.title,
     description: page.description,
     keywords: page.keywords,
-    alternates: { canonical: page.canonicalUrl },
+    alternates: { canonical },
     openGraph: {
+      title: page.title,
+      description: page.description,
+      url: canonical,
+      images: [page.ogImageAssetId],
+    },
+    twitter: {
+      card: "summary_large_image",
       title: page.title,
       description: page.description,
       images: [page.ogImageAssetId],

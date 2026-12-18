@@ -15,6 +15,63 @@ import {
    completa y funcional creada específicamente para cada paquete.
    ============================================================ */
 
+function parseHexColor(hex: string): [number, number, number] {
+  const clean = hex.replace("#", "").trim();
+  const full =
+    clean.length === 3
+      ? clean
+          .split("")
+          .map((c) => c + c)
+          .join("")
+      : clean;
+  return [
+    parseInt(full.slice(0, 2), 16) || 0,
+    parseInt(full.slice(2, 4), 16) || 0,
+    parseInt(full.slice(4, 6), 16) || 0,
+  ];
+}
+
+function channelLuminance(value: number): number {
+  const v = value / 255;
+  return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+}
+
+function relativeLuminance(hex: string): number {
+  const [r, g, b] = parseHexColor(hex);
+  return (
+    0.2126 * channelLuminance(r) +
+    0.7152 * channelLuminance(g) +
+    0.0722 * channelLuminance(b)
+  );
+}
+
+function contrastRatio(a: string, b: string): number {
+  const la = relativeLuminance(a);
+  const lb = relativeLuminance(b);
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+
+function readableTextOn(background: string): string {
+  return contrastRatio(background, "#000000") >=
+    contrastRatio(background, "#ffffff")
+    ? "#000000"
+    : "#ffffff";
+}
+
+function readableAccentOnDark(accent: string): string {
+  let [r, g, b] = parseHexColor(accent);
+  for (let i = 0; i < 20; i++) {
+    const hex = `#${[r, g, b]
+      .map((v) => Math.round(v).toString(16).padStart(2, "0"))
+      .join("")}`;
+    if (contrastRatio(hex, "#000000") >= 4.5) return hex;
+    r += (255 - r) * 0.15;
+    g += (255 - g) * 0.15;
+    b += (255 - b) * 0.15;
+  }
+  return "#ffffff";
+}
+
 interface WebDemoProject {
   id: "inicial" | "wordpress" | "pyme_ia" | "tienda" | "medida";
   href: string;
@@ -153,8 +210,11 @@ export function WebPortfolioShowcase() {
                   https://{demo.domain}
                 </span>
                 <span
-                  className="rounded-full px-2 py-0.5 text-[9px] font-bold text-black"
-                  style={{ backgroundColor: demo.accent }}
+                  className="rounded-full px-2 py-0.5 text-[9px] font-bold"
+                  style={{
+                    backgroundColor: demo.accent,
+                    color: readableTextOn(demo.accent),
+                  }}
                 >
                   {demo.price}
                 </span>
@@ -165,6 +225,8 @@ export function WebPortfolioShowcase() {
                   <img
                     src={demo.coverImage}
                     alt={demo.clientName}
+                    width={1200}
+                    height={675}
                     loading="lazy"
                     decoding="async"
                     className="h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-105 group-hover:opacity-100"
@@ -173,7 +235,7 @@ export function WebPortfolioShowcase() {
                   <div className="absolute bottom-3 left-4 right-4">
                     <span
                       className="text-[10px] font-bold uppercase tracking-wider"
-                      style={{ color: demo.accent }}
+                      style={{ color: readableAccentOnDark(demo.accent) }}
                     >
                       {demo.packageName}
                     </span>
@@ -191,7 +253,7 @@ export function WebPortfolioShowcase() {
                 </p>
                 <p
                   className="mt-2.5 text-[11px] font-semibold"
-                  style={{ color: demo.accent }}
+                  style={{ color: readableAccentOnDark(demo.accent) }}
                 >
                   ★ {demo.interactiveTip}
                 </p>

@@ -240,6 +240,10 @@ export function DemoWordpressArq() {
                   <img
                     src={proj.image}
                     alt={proj.title}
+                    width={1280}
+                    height={854}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                   />
                   <span className="absolute left-3 top-3 rounded-full bg-black/75 px-3 py-1 text-[10px] font-semibold text-[#6bb34a] backdrop-blur-md">
@@ -327,6 +331,8 @@ export function DemoWordpressArq() {
               <img
                 src={activeProject.image}
                 alt={activeProject.title}
+                width={1280}
+                height={854}
                 className="h-full w-full object-cover"
               />
               <button
