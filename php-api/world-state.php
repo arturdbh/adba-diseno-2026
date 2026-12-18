@@ -19,6 +19,8 @@ function adba_default_world_state(): array {
             'title' => '¡Aprovecha Descuento Especial en Impresiones y Páginas Web!',
             'subtitle' => 'Col. Obrera, CDMX · WhatsApp 5583938608',
             'type' => 'banner',
+            'position' => 'top',
+            'accent' => 'spectrum',
             'active' => false,
             'priority' => 100,
             'minInterestScore' => 0,

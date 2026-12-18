@@ -194,14 +194,48 @@ function adba_is_admin_request(): bool {
 }
 
 function adba_client_ip(): string {
-    $fwd = $_SERVER['HTTP_X_FORWARDED_FOR'] ?? '';
-    if (is_string($fwd) && $fwd !== '') {
-        $parts = explode(',', $fwd);
-        $ip = trim($parts[0]);
-        if ($ip !== '') return $ip;
+    // Default: only the transport-level IP (not spoofable via headers).
+    // Behind a trusted CDN/proxy, set ADBA_TRUST_PROXY=1 to honor XFF.
+    if (getenv('ADBA_TRUST_PROXY') === '1') {
+        $fwd = $_SERVER['HTTP_X_FORWARDED_FOR'] ?? '';
+        if (is_string($fwd) && $fwd !== '') {
+            $ip = trim(explode(',', $fwd)[0]);
+            if ($ip !== '') return $ip;
+        }
+        $real = $_SERVER['HTTP_X_REAL_IP'] ?? '';
+        if (is_string($real) && trim($real) !== '') {
+            return trim($real);
+        }
     }
     $remote = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
     return is_string($remote) && $remote !== '' ? $remote : 'unknown';
+}
+
+/**
+ * Remove stale rate-limit files so spoofed/many-IP traffic cannot grow /data forever.
+ */
+function adba_prune_rate_limit_files(string $dir): void {
+    $files = @glob($dir . DIRECTORY_SEPARATOR . 'rl-*.json');
+    if (!is_array($files)) {
+        return;
+    }
+    $now = time();
+    $kept = [];
+    foreach ($files as $file) {
+        $mtime = @filemtime($file);
+        if ($mtime !== false && ($now - $mtime) > 86400) {
+            @unlink($file);
+            continue;
+        }
+        $kept[] = [$file, $mtime ?: 0];
+    }
+    if (count($kept) > 500) {
+        usort($kept, static fn(array $a, array $b): int => $a[1] <=> $b[1]);
+        $excess = count($kept) - 500;
+        for ($i = 0; $i < $excess; $i++) {
+            @unlink($kept[$i][0]);
+        }
+    }
 }
 
 /**
@@ -238,6 +272,9 @@ function adba_check_rate_limit(string $scope, int $maxRequests, int $windowSecon
     fflush($fp);
     @flock($fp, LOCK_UN);
     @fclose($fp);
+    if (mt_rand(1, 25) === 1) {
+        adba_prune_rate_limit_files(dirname($file));
+    }
     return ['allowed' => true, 'retryAfter' => 0];
 }
 

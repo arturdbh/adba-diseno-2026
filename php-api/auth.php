@@ -15,6 +15,14 @@ if ($method === 'GET') {
 }
 
 if ($method === 'POST') {
+    // Global cap independent of the (possibly spoofed) client IP.
+    $globalRate = adba_check_rate_limit('admin-login-global', 20, 60);
+    if (!$globalRate['allowed']) {
+        header('Retry-After: ' . $globalRate['retryAfter']);
+        adba_json_response([
+            'error' => 'Demasiados intentos fallidos. Espera ' . $globalRate['retryAfter'] . ' segundos.',
+        ], 429);
+    }
     $rate = adba_check_rate_limit('admin-login', 5, 60);
     if (!$rate['allowed']) {
         header('Retry-After: ' . $rate['retryAfter']);
