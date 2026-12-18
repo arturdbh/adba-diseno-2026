@@ -85,13 +85,37 @@ export const DEFAULT_PRICE_CATALOG: PriceItem[] = [
     numericPrice: 18500,
     notes: "Reservaciones, cotizadores dinámicos o módulos personalizados",
   },
+  {
+    id: "web-maint-1",
+    category: "Páginas Web",
+    name: "Mantenimiento Web Esencial (Mensual)",
+    priceText: "$650 MXN/mes + IVA",
+    numericPrice: 650,
+    notes: "Seguridad, SSL, respaldos semanales y hasta 2 ajustes menores/mes (o $6,500/año + IVA). No incluye renovación de hosting/dominio.",
+  },
+  {
+    id: "web-maint-2",
+    category: "Páginas Web",
+    name: "Mantenimiento Web Tienda / Pro (Mensual)",
+    priceText: "$1,500 MXN/mes + IVA",
+    numericPrice: 1500,
+    notes: "Respaldos diarios, revisión de pasarelas, monitoreo y hasta 4 ajustes/mes o 10 productos (o $15,000/año + IVA). No incluye hosting ni Shopify.",
+  },
+  {
+    id: "web-maint-3",
+    category: "Páginas Web",
+    name: "Soporte Web por Evento (Sin póliza)",
+    priceText: "$550 MXN + IVA / hora",
+    numericPrice: 550,
+    notes: "Mínimo 1 hora por solicitud para cambios puntuales o correcciones.",
+  },
 ];
 
 const CATEGORY_KEYWORDS: { category: PriceCategory; pattern: RegExp }[] = [
   {
     category: "Páginas Web",
     pattern:
-      /(web|landing|wordpress|shopify|tienda virtual|ecommerce|e-commerce|dominio|hosting|seo|página|pagina)/i,
+      /(web|landing|wordpress|shopify|tienda virtual|ecommerce|e-commerce|dominio|hosting|seo|página|pagina|mantenimiento|poliza|póliza)/i,
   },
   {
     category: "DTF UV",

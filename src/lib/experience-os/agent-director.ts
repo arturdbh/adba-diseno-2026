@@ -103,6 +103,10 @@ export function generateAgentReply(
         content =
           "En Soporte PC realizamos instalación de programas de diseño, arquitectura y oficina, formateo limpio con respaldo, eliminación de virus y actualización de disco SSD, memoria RAM y pasta térmica en Col. Obrera, CDMX.";
         suggestedAction = { label: "Ver Soporte PC", targetSection: "/estados/soporte" };
+      } else if (/(mantenimiento|poliza|póliza|renovacion|renovación|respaldo)/.test(q)) {
+        content =
+          "Nuestros planes de Mantenimiento Web (+ IVA): Esencial $650/mes ($6,500/año) con seguridad, SSL, respaldos semanales y 2 ajustes menores/mes; Tienda/Pro $1,500/mes ($15,000/año) con respaldos diarios y 4 ajustes/mes; o Soporte por evento $550/hora. No incluye renovación de dominio/hosting del 2.º año, rediseños totales, nuevas funciones a medida ni campañas Ads.";
+        suggestedAction = { label: "Ver Mantenimiento Web", targetSection: "/estados/web" };
       } else {
         content =
           "Nuestros 5 Paquetes Oficiales de Páginas Web en México (todos + IVA; Dominio .com + Hosting + SSL incluidos el 1er año en paquetes 1 al 4): Inicial/Emprendedor $3,500 + IVA, Gestor WordPress $5,500 + IVA, Completo Pyme Pro con Agente IA $7,500 + IVA (el más vendido), Tienda Virtual Pyme $10,500 + IVA, y Tienda Shopify / Sistemas a Medida desde $14,500 + IVA.";

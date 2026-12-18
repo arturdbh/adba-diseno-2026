@@ -6,7 +6,9 @@ import {
   ArrowRight,
   CheckCircle2,
   MessageCircle,
+  ShieldCheck,
   Star,
+  XCircle,
 } from "lucide-react";
 import { Icon3DName, Icon3DVariant } from "@/components/Icon3D";
 import { ParallaxHeroBanner } from "@/components/ParallaxHeroBanner";
@@ -384,6 +386,70 @@ const OFFICIAL_WEB_PACKAGES = [
   },
 ];
 
+const WEB_MAINTENANCE_PLANS = [
+  {
+    name: "Mantenimiento Esencial",
+    price: "$650",
+    period: "MXN/mes + IVA",
+    annualNote: "o $6,500 MXN/año + IVA (ahorras 2 meses)",
+    tag: "Sitios Informativos & Pyme",
+    featured: false,
+    idealFor: "Ideal para Paquetes 1, 2 y 3 (Landing, WordPress y Pyme Pro).",
+    highlights: [
+      "Actualización mensual de seguridad, plugins y certificado SSL",
+      "Respaldos semanales automáticos y restauración ante fallos",
+      "Hasta 2 ajustes menores/mes (textos, precios o fotos enviadas)",
+      "Soporte técnico por WhatsApp en horario hábil (Lun–Sáb)",
+    ],
+  },
+  {
+    name: "Mantenimiento Tienda / Pro",
+    price: "$1,500",
+    period: "MXN/mes + IVA",
+    annualNote: "o $15,000 MXN/año + IVA (ahorras 2 meses)",
+    tag: "Tiendas Online & IA",
+    featured: true,
+    idealFor: "Ideal para Paquetes 4 y 5 (Tienda Virtual, Shopify o Sistemas).",
+    highlights: [
+      "Monitoreo de disponibilidad y revisión de pasarelas de pago",
+      "Respaldos diarios externos y protección anti-malware/spam",
+      "Hasta 4 ajustes/mes (banners, cupones o hasta 10 productos)",
+      "Soporte prioritario por WhatsApp ante incidencias críticas",
+    ],
+  },
+  {
+    name: "Soporte por Evento",
+    price: "$550",
+    period: "MXN + IVA / hora",
+    annualNote: "Mínimo 1 hora por solicitud · Sin renta mensual",
+    tag: "Bajo Demanda",
+    featured: false,
+    idealFor: "Para clientes sin póliza mensual que requieren ajustes puntuales.",
+    highlights: [
+      "Cambios de contenido, banners, enlaces o secciones menores",
+      "Diagnóstico y corrección de errores puntuales",
+      "Cotización previa antes de ejecutar cualquier cambio",
+      "Facturación electrónica CFDI disponible (+ IVA)",
+    ],
+  },
+];
+
+const MAINTENANCE_INCLUDED = [
+  "Actualizaciones de seguridad del sitio, plugins, plantillas y verificación de certificado SSL activo.",
+  "Copias de seguridad periódicas (semanales en Esencial / diarias en Tienda Pro) y restauración en caso de caída.",
+  "Cambios menores mensuales según tu plan: actualización de textos, precios, teléfonos, horarios, banners o fotos proporcionadas por el cliente.",
+  "Soporte técnico prioritario por WhatsApp en horario hábil (Lunes a Sábado).",
+];
+
+const MAINTENANCE_EXCLUDED = [
+  "Renovación anual de dominio (.com/.mx) y hosting a partir del 2.º año, ni licencias o plugins premium de pago (se cotizan a tarifa vigente del proveedor).",
+  "Suscripciones de terceros: mensualidad de Shopify, comisiones de Stripe/Mercado Pago, créditos de APIs de IA o WhatsApp Business API.",
+  "Rediseño visual completo, cambio de plantilla o creación de páginas y secciones nuevas desde cero.",
+  "Desarrollo de nuevas funciones a medida (nuevos módulos, integraciones externas, CRM/ERP o pasarelas extra).",
+  "Carga masiva de catálogos (+10 productos nuevos), fotografía profesional, diseño gráfico de campañas o redacción de contenido desde cero.",
+  "Marketing digital: administración de redes sociales, pauta en Meta/Google Ads o campañas de SEO mensual continuo.",
+];
+
 export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
   const { profile, activeOffer } = useExperience();
   const state = CITY_STATES[stateId];
@@ -686,6 +752,139 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                   Stripe/Mercado Pago o consumo externo de APIs de IA/WhatsApp
                   Business corren por cuenta del cliente.
                 </p>
+              </div>
+            </div>
+
+            {/* WEB MAINTENANCE PLANS: COST, WHAT IS INCLUDED & WHAT IS NOT */}
+            <div className="mt-10">
+              <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
+                <div>
+                  <p
+                    className="text-xs font-semibold uppercase tracking-[0.18em]"
+                    style={{ color: state.accent }}
+                  >
+                    Pólizas Opcionales · Continuidad y Seguridad
+                  </p>
+                  <h3 className="font-display mt-1 text-2xl font-semibold text-white">
+                    Mantenimiento y Soporte Web.
+                  </h3>
+                </div>
+                <span className="text-xs text-white/65">
+                  Precios + IVA · Renovación de hosting y dominio del 2.º año se cotiza aparte
+                </span>
+              </div>
+
+              <div className="grid gap-5 md:grid-cols-3">
+                {WEB_MAINTENANCE_PLANS.map((plan, mIdx) => (
+                  <div
+                    key={plan.name}
+                    style={
+                      {
+                        "--card-glow": plan.featured
+                          ? "rgba(86, 180, 233, 0.5)"
+                          : state.glowRgba,
+                      } as React.CSSProperties
+                    }
+                    className={`apple-glass flex flex-col justify-between rounded-[26px] p-6 ${
+                      plan.featured ? "border-white/35 ring-1 ring-[#56b4e9]/40" : ""
+                    }`}
+                  >
+                    <div>
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider ${
+                          plan.featured
+                            ? "adba-spectrum-btn text-white"
+                            : "border border-white/18 bg-black/55 text-[#56b4e9]"
+                        }`}
+                      >
+                        <ShieldCheck className="h-3 w-3" />
+                        {plan.tag}
+                      </span>
+
+                      <h4 className="font-display mt-4 text-lg font-semibold text-white">
+                        <LiveText
+                          id={`web.maint.${mIdx}.name`}
+                          fallback={plan.name}
+                          label={`Mantenimiento #${mIdx + 1} · Nombre`}
+                        />
+                      </h4>
+
+                      <div className="mt-2.5 flex items-baseline gap-1.5">
+                        <span className="font-display text-3xl font-bold text-white">
+                          <LiveText
+                            id={`web.maint.${mIdx}.price`}
+                            fallback={plan.price}
+                            label={`Mantenimiento #${mIdx + 1} · Precio`}
+                          />
+                        </span>
+                        <span className="text-xs font-semibold text-[#56b4e9]">
+                          {plan.period}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-[11px] font-medium text-emerald-300/90">
+                        {plan.annualNote}
+                      </p>
+                      <p className="mt-2 text-xs text-white/65">{plan.idealFor}</p>
+
+                      <ul className="mt-4 space-y-2 border-t border-white/10 pt-4 text-xs text-white/80">
+                        {plan.highlights.map((h) => (
+                          <li key={h} className="flex items-start gap-2">
+                            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                            <span>{h}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleStateWhatsApp(`${plan.name} (${plan.price} ${plan.period})`)
+                      }
+                      className={`mt-5 flex w-full items-center justify-center gap-2 rounded-full py-2.5 text-xs font-bold transition hover:brightness-110 ${
+                        plan.featured
+                          ? "adba-spectrum-btn text-white"
+                          : "bg-[#25D366] text-[#042411]"
+                      }`}
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" />
+                      <span>Solicitar {plan.name.replace("Mantenimiento ", "")}</span>
+                    </button>
+                  </div>
+                ))}
+              </div>
+
+              {/* CLEAR SCOPE: WHAT IS INCLUDED VS NOT INCLUDED */}
+              <div className="mt-5 grid gap-5 md:grid-cols-2">
+                <div className="rounded-[24px] border border-emerald-400/25 bg-emerald-950/20 p-5">
+                  <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-300">
+                    <CheckCircle2 className="h-4 w-4 shrink-0" />
+                    <span>Qué SÍ incluye el mantenimiento</span>
+                  </p>
+                  <ul className="mt-3.5 space-y-2.5 text-xs leading-relaxed text-white/80">
+                    {MAINTENANCE_INCLUDED.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="rounded-[24px] border border-rose-400/25 bg-rose-950/20 p-5">
+                  <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-300">
+                    <XCircle className="h-4 w-4 shrink-0" />
+                    <span>Qué NO incluye (se cotiza aparte)</span>
+                  </p>
+                  <ul className="mt-3.5 space-y-2.5 text-xs leading-relaxed text-white/80">
+                    {MAINTENANCE_EXCLUDED.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-400" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
 

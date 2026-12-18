@@ -68,6 +68,14 @@ export const ADBA_KNOWLEDGE_BASE: KnowledgeEntry[] = [
     keywords: ["web", "página", "pagina", "sitio", "seo", "dominio", "ssl", "hosting", "paquete", "precio", "tienda", "shopify"],
   },
   {
+    id: "kb-web-mantenimiento",
+    category: "web",
+    question: "¿Cuánto cuesta el mantenimiento web, qué incluye y qué no?",
+    answer:
+      "Mantenimiento Esencial: $650/mes + IVA ($6,500/año) con seguridad, SSL, respaldos semanales y 2 ajustes menores/mes. Tienda / Pro: $1,500/mes + IVA ($15,000/año) con respaldos diarios, pasarelas y 4 ajustes/mes. Soporte por evento: $550 + IVA/hora. NO incluye renovación anual de dominio/hosting (2.º año), suscripciones externas (Shopify/APIs), rediseños totales, funciones nuevas a medida ni campañas Ads/redes.",
+    keywords: ["mantenimiento", "soporte web", "poliza", "póliza", "renovacion", "renovación", "respaldo", "actualizacion", "actualización"],
+  },
+  {
     id: "kb-branding",
     category: "branding",
     question: "¿Qué incluye el servicio de Diseño Gráfico y Promocionales?",

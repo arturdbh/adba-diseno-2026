@@ -36,6 +36,11 @@ const RAW_SEO_PAGES: SeoPage[] = [
         answer:
           "Sí. Configuramos arquitectura semántica, carga ultra rápida en 4G/5G y botones directos a tu WhatsApp.",
       },
+      {
+        question: "¿Ofrecen mantenimiento web y cuánto cuesta?",
+        answer:
+          "Sí: Mantenimiento Esencial $650/mes + IVA ($6,500/año), Tienda/Pro $1,500/mes + IVA ($15,000/año) y soporte por evento $550 + IVA/hora. Incluye seguridad, SSL, respaldos y cambios menores; no incluye renovación anual de hosting/dominio, suscripciones de terceros, rediseños completos ni pauta publicitaria.",
+      },
     ],
     generated: true,
   },
