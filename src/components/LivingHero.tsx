@@ -2,11 +2,17 @@
 
 import React from "react";
 import Link from "next/link";
-import { ChevronRight, MessageCircle } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, ChevronRight, MessageCircle } from "lucide-react";
 import { Icon3D, Icon3DName, Icon3DVariant } from "@/components/Icon3D";
 import { ParallaxHeroBanner } from "@/components/ParallaxHeroBanner";
+import { Magnetic } from "@/components/editorial/MagneticButton";
+import { MarqueeTicker } from "@/components/editorial/MarqueeTicker";
+import { MediaFrame } from "@/components/editorial/MediaFrame";
+import { SplitText } from "@/components/editorial/SplitText";
 import { useExperience } from "@/context/ExperienceProvider";
 import { LiveText } from "@/context/SiteContentProvider";
+import { riseIn } from "@/lib/editorial-motion";
 
 /* ============================================================
    PORTADA PRINCIPAL — HERO PARALLAX + 8 CAJAS DEL MISMO TAMAÑO
@@ -126,6 +132,7 @@ const DIRECT_SERVICES: {
 
 export function LivingHero() {
   const { trackWhatsappClick } = useExperience();
+  const reduce = useReducedMotion() ?? false;
 
   return (
     <section
@@ -133,7 +140,7 @@ export function LivingHero() {
       className="relative pb-14 pt-6 text-[#f5f5f7] lg:pb-20 lg:pt-8"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* IMPACTFUL SCROLL-PARALLAX CAPITAL HERO */}
+        {/* ORIGINAL IMPACTFUL SCROLL-PARALLAX CAPITAL HERO + MAGNETIC CTAS */}
         <ParallaxHeroBanner
           image="/images/real-marca-hero.jpg"
           imageAlt="ADBA ad — Diseño, Impresión Digital Konica Minolta, DTF, Promocionales, Soporte PC y Web"
@@ -165,29 +172,40 @@ export function LivingHero() {
           }
           actions={
             <>
-              <a
-                href="https://wa.me/525583938608?text=Hola%20ADBA%20ad%20%5BConsulta%20General%5D%20Quiero%20cotizar%20un%20proyecto%20para%20mi%20negocio."
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={trackWhatsappClick}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-xs font-bold text-[#042411] shadow-[0_12px_30px_-6px_rgba(37,211,102,0.6)] transition hover:brightness-110 sm:text-sm"
-              >
-                <MessageCircle className="h-4 w-4" />
-                <span>Atención por WhatsApp</span>
-              </a>
+              <Magnetic strength={0.18}>
+                <a
+                  href="https://wa.me/525583938608?text=Hola%20ADBA%20ad%20%5BConsulta%20General%5D%20Quiero%20cotizar%20un%20proyecto%20para%20mi%20negocio."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={trackWhatsappClick}
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-xs font-bold text-[#042411] shadow-[0_12px_30px_-6px_rgba(37,211,102,0.6)] transition hover:brightness-110 sm:text-sm"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span>Atención por WhatsApp</span>
+                </a>
+              </Magnetic>
 
-              <a
-                href="#servicios-directos"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-5 py-3 text-xs font-semibold text-white backdrop-blur-xl transition hover:bg-white/20 sm:text-sm"
-              >
-                <span>Ver servicios</span>
-                <ChevronRight className="h-4 w-4" />
-              </a>
+              <Magnetic strength={0.18}>
+                <a
+                  href="#servicios-directos"
+                  className="group relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-white/20 bg-white/10 px-5 py-3 text-xs font-semibold text-white backdrop-blur-xl transition-colors duration-500 hover:border-white hover:text-black sm:text-sm"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 origin-bottom scale-y-0 bg-white transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100"
+                  />
+                  <span className="relative z-10">Ver servicios</span>
+                  <ChevronRight className="relative z-10 h-4 w-4 transition-transform duration-500 group-hover:translate-x-0.5" />
+                </a>
+              </Magnetic>
             </>
           }
         />
 
-        {/* SYMMETRICAL 4x2 EQUAL-SIZED SERVICE CARDS */}
+        {/* INFINITE SERVICE MARQUEE TICKER */}
+        <MarqueeTicker />
+
+        {/* SYMMETRICAL 4x2 EQUAL-SIZED SERVICE CARDS WITH MEDIAFRAME */}
         <div id="servicios-directos" className="mt-12">
           <p className="text-xs font-semibold text-[#56b4e9]">
             <LiveText
@@ -196,38 +214,41 @@ export function LivingHero() {
               label="Sección Servicios · Etiqueta superior"
             />
           </p>
-          <h2 className="font-display mt-1 text-2xl font-semibold tracking-[-0.03em] text-white sm:text-4xl">
-            <LiveText
-              id="home.services.title"
-              fallback="¿Qué necesitas hoy?"
-              label="Sección Servicios · Título"
+          <div className="mt-1">
+            <SplitText
+              as="h2"
+              by="word"
+              each={0.045}
+              text="¿Qué necesitas hoy?"
+              className="font-display text-2xl font-semibold tracking-[-0.03em] text-white sm:text-4xl"
             />
-          </h2>
+          </div>
         </div>
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {DIRECT_SERVICES.map((svc, idx) => (
-            <div
+            <motion.div
               key={svc.title}
+              variants={riseIn(reduce, 24, 0.75)}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, margin: "-8% 0px -8% 0px" }}
               style={
                 {
                   "--card-glow": svc.glowRgba,
                 } as React.CSSProperties
               }
-              className="apple-glass group flex h-full flex-col justify-between overflow-hidden rounded-[26px] transition duration-300 hover:-translate-y-1.5"
+              className="apple-glass group flex h-full flex-col justify-between overflow-hidden rounded-[26px] transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5"
             >
               <Link href={svc.href} className="block">
-                <div className="relative h-44 overflow-hidden bg-black">
-                  <img
-                    src={svc.image}
-                    alt={svc.title}
-                    width={1200}
-                    height={675}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-105 group-hover:opacity-100"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent" />
+                <MediaFrame
+                  src={svc.image}
+                  alt={svc.title}
+                  ratio="16 / 10"
+                  parallax={7}
+                  tint={`linear-gradient(155deg, ${svc.glowRgba}, rgba(0,0,0,0.2))`}
+                >
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent" />
 
                   <span
                     className="absolute right-3 top-3 rounded-full border border-white/20 bg-black/65 px-2.5 py-1 text-[10px] font-semibold backdrop-blur-md"
@@ -236,17 +257,26 @@ export function LivingHero() {
                     {svc.badge}
                   </span>
 
-                  <div className="absolute bottom-3 left-3.5 flex items-end gap-3">
-                    <Icon3D name={svc.icon} variant={svc.variant} size="sm" />
-                    <h3 className="font-display pb-0.5 text-base font-semibold text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
-                      <LiveText
-                        id={`home.card.${idx}.title`}
-                        fallback={svc.title}
-                        label={`Tarjeta ${svc.title} · Título`}
-                      />
-                    </h3>
+                  <div className="absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between gap-2">
+                    <div className="flex items-end gap-3">
+                      <Icon3D name={svc.icon} variant={svc.variant} size="sm" />
+                      <h3 className="font-display pb-0.5 text-base font-semibold text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+                        <LiveText
+                          id={`home.card.${idx}.title`}
+                          fallback={svc.title}
+                          label={`Tarjeta ${svc.title} · Título`}
+                        />
+                      </h3>
+                    </div>
+
+                    <span
+                      aria-hidden="true"
+                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/25 bg-black/60 text-white opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-hover:opacity-100"
+                    >
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </span>
                   </div>
-                </div>
+                </MediaFrame>
               </Link>
 
               <div className="flex flex-1 flex-col justify-between p-4 pt-3.5">
@@ -275,7 +305,7 @@ export function LivingHero() {
 
                   <Link
                     href={svc.href}
-                    className="inline-flex min-h-[32px] items-center gap-0.5 rounded-full px-2.5 py-1.5 text-xs font-semibold transition hover:bg-white/10 hover:brightness-125"
+                    className="link-underline inline-flex min-h-[32px] items-center gap-0.5 px-2 py-1.5 text-xs font-semibold transition"
                     style={{ color: svc.accentHex }}
                   >
                     <span>Ver más</span>
@@ -283,7 +313,7 @@ export function LivingHero() {
                   </Link>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

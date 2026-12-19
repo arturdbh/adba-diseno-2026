@@ -2,8 +2,9 @@
 
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
 import { LiveText } from "@/context/SiteContentProvider";
+import { useScrolled } from "@/lib/editorial-hooks";
 
 /* ============================================================
    APPLE DARK GLASS FOOTER — LIMPIO SIN WHATSAPP
@@ -12,12 +13,25 @@ import { LiveText } from "@/context/SiteContentProvider";
 
 export function LeadFooter() {
   const [mapOpen, setMapOpen] = useState(false);
+  const showBackToTop = useScrolled(600);
 
   return (
     <footer
       id="faq-map"
       className="relative border-t border-white/[0.09] bg-black/55 text-[#f5f5f7] backdrop-blur-2xl"
     >
+      <button
+        type="button"
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        aria-label="Volver al inicio"
+        className={`fixed bottom-5 left-5 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/75 text-white backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white hover:bg-white hover:text-black ${
+          showBackToTop
+            ? "translate-y-0 opacity-100"
+            : "pointer-events-none translate-y-4 opacity-0"
+        }`}
+      >
+        <ArrowUp className="h-4 w-4" />
+      </button>
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">

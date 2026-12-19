@@ -1,9 +1,10 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import dynamic from "next/dynamic";
 import {
   ArrowRight,
+  ArrowUpRight,
   CheckCircle2,
   MessageCircle,
   ShieldCheck,
@@ -12,6 +13,9 @@ import {
 } from "lucide-react";
 import { Icon3DName, Icon3DVariant } from "@/components/Icon3D";
 import { ParallaxHeroBanner } from "@/components/ParallaxHeroBanner";
+import { GalleryLightbox } from "@/components/editorial/GalleryLightbox";
+import { MediaFrame } from "@/components/editorial/MediaFrame";
+import { SplitText } from "@/components/editorial/SplitText";
 import { useExperience } from "@/context/ExperienceProvider";
 import { LiveText } from "@/context/SiteContentProvider";
 import {
@@ -452,6 +456,7 @@ const MAINTENANCE_EXCLUDED = [
 
 export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
   const { profile, activeOffer } = useExperience();
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const state = CITY_STATES[stateId];
   const summary = SERVICE_SUMMARIES[stateId];
   const iconMeta = SPACE_ICON_MAP[stateId];
@@ -893,7 +898,7 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
           </section>
         ) : null}
 
-        {/* RELATED PHOTO GALLERY EXCLUSIVELY FOR THIS SERVICE */}
+        {/* RELATED PHOTO GALLERY EXCLUSIVELY FOR THIS SERVICE (MEDIAFRAME + LIGHTBOX) */}
         <section className="mt-12">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-2">
             <div>
@@ -903,34 +908,44 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
               >
                 Galería · {state.name}
               </p>
-              <h2 className="font-display mt-1 text-2xl font-semibold text-white sm:text-3xl">
-                Fotos relacionadas de {state.name}
-              </h2>
+              <div className="mt-1">
+                <SplitText
+                  as="h2"
+                  by="word"
+                  each={0.045}
+                  text={`Fotos relacionadas de ${state.name}`}
+                  className="font-display text-2xl font-semibold text-white sm:text-3xl"
+                />
+              </div>
             </div>
             <span className="text-xs text-white/60">
-              Producción directa en Col. Obrera, CDMX
+              Pulsa cualquier imagen para verla en grande · Col. Obrera, CDMX
             </span>
           </div>
 
           <div className="grid gap-6 md:grid-cols-3">
-            {state.gallery.map((photo) => (
-              <div
+            {state.gallery.map((photo, idx) => (
+              <button
                 key={photo.title}
+                type="button"
+                onClick={() => setLightboxIndex(idx)}
                 style={{ "--card-glow": state.glowRgba } as React.CSSProperties}
-                className="apple-glass group overflow-hidden rounded-[26px]"
+                className="apple-glass group overflow-hidden rounded-[26px] text-left transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1"
               >
-                <div className="relative aspect-[16/10] overflow-hidden bg-black">
-                  <img
-                    src={photo.src}
-                    alt={photo.title}
-                    width={1200}
-                    height={675}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                </div>
+                <MediaFrame
+                  src={photo.src}
+                  alt={photo.title}
+                  ratio="16 / 10"
+                  parallax={8}
+                  caption="Ver en grande"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-black/65 text-white opacity-0 backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-hover:opacity-100"
+                  >
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
+                </MediaFrame>
                 <div className="p-5">
                   <h3 className="font-display text-base font-semibold text-white">
                     {photo.title}
@@ -939,10 +954,17 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                     {photo.caption}
                   </p>
                 </div>
-              </div>
+              </button>
             ))}
           </div>
         </section>
+
+        <GalleryLightbox
+          items={state.gallery}
+          activeIndex={lightboxIndex}
+          onClose={() => setLightboxIndex(null)}
+          onChange={setLightboxIndex}
+        />
 
         {/* SERVICE-ONLY OFFERINGS CARDS */}
         <section className="mt-12">

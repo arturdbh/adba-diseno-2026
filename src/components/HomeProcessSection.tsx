@@ -1,8 +1,11 @@
 "use client";
 
 import React from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { CheckCircle2, Clock, FileCheck2, Sparkles } from "lucide-react";
+import { SplitText } from "@/components/editorial/SplitText";
 import { LiveText } from "@/context/SiteContentProvider";
+import { riseIn, stagger } from "@/lib/editorial-motion";
 
 /* ============================================================
    CÓMO TRABAJAMOS — REEMPLAZA "ELIGE A DÓNDE IR" EN PORTADA
@@ -58,6 +61,8 @@ const GUARANTEES = [
 ];
 
 export function HomeProcessSection() {
+  const reduce = useReducedMotion() ?? false;
+
   return (
     <section id="proceso" className="relative py-16 text-[#f5f5f7]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -69,21 +74,30 @@ export function HomeProcessSection() {
               label="Proceso · Etiqueta"
             />
           </p>
-          <h2 className="font-display mt-1 text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl">
-            <LiveText
-              id="home.process.title"
-              fallback="De tu idea al producto terminado en 3 pasos."
-              label="Proceso · Título"
+          <div className="mt-1">
+            <SplitText
+              as="h2"
+              by="word"
+              each={0.045}
+              text="De tu idea al producto terminado en 3 pasos."
+              className="font-display text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl"
             />
-          </h2>
+          </div>
         </div>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
+        <motion.div
+          variants={stagger(reduce, 0.09, 0.05)}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
+          className="mt-8 grid gap-6 md:grid-cols-3"
+        >
           {STEPS.map((step) => (
-            <div
+            <motion.div
               key={step.num}
+              variants={riseIn(reduce, 24, 0.8)}
               style={{ "--card-glow": step.glow } as React.CSSProperties}
-              className="apple-glass rounded-[28px] p-6"
+              className="apple-glass rounded-[28px] p-6 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1"
             >
               <span
                 className="font-display text-3xl font-bold"
@@ -106,22 +120,28 @@ export function HomeProcessSection() {
                   label={`Paso ${step.num} · Descripción`}
                 />
               </p>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
-        {/* 4 Compact Guarantees Strip */}
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <motion.div
+          variants={stagger(reduce, 0.06, 0.05)}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-8% 0px -8% 0px" }}
+          className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+        >
           {GUARANTEES.map(({ icon: Icon, label, color }) => (
-            <div
+            <motion.div
               key={label}
+              variants={riseIn(reduce, 18, 0.7)}
               className="apple-glass flex items-center gap-3 rounded-2xl px-4 py-3.5 text-xs font-semibold text-white"
             >
               <Icon className="h-4 w-4 shrink-0" style={{ color }} />
               <span>{label}</span>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
