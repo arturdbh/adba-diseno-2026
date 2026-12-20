@@ -200,13 +200,13 @@ export function AdbaAssistant() {
 
   return (
     <>
-      {/* Floating Dock Trigger — WCAG 2.5.3 matching visible label */}
+      {/* Floating Dock Trigger — Solid Deep Obsidian (Zero Bleed-Through) */}
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls="adba-assistant-dialog"
-        className="adba-glass-strong adba-accent-ring fixed bottom-4 right-4 z-40 flex items-center gap-2.5 rounded-2xl px-4 py-2.5 text-xs font-semibold text-white shadow-2xl transition hover:scale-[1.03] sm:bottom-6 sm:right-5 sm:py-3"
+        className="adba-accent-ring fixed bottom-4 right-4 z-[65] flex items-center gap-2.5 rounded-2xl border border-white/22 bg-[#090c14] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_18px_50px_rgba(0,0,0,0.92)] transition hover:scale-[1.03] sm:bottom-6 sm:right-5 sm:py-3"
       >
         <span
           className="flex h-8 w-8 items-center justify-center rounded-xl text-[#050508]"
@@ -235,10 +235,10 @@ export function AdbaAssistant() {
             initial={{ opacity: 0, y: 20, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
-            className="adba-glass-strong fixed bottom-20 right-4 z-40 flex h-[min(520px,calc(100dvh-6rem))] max-h-[calc(100dvh-6rem)] w-[calc(100vw-2rem)] max-w-md flex-col overflow-hidden rounded-3xl shadow-2xl sm:bottom-24 sm:right-6"
+            className="fixed bottom-20 right-4 z-[65] flex h-[min(520px,calc(100dvh-6rem))] max-h-[calc(100dvh-6rem)] w-[calc(100vw-2rem)] max-w-md flex-col overflow-hidden rounded-3xl border border-white/20 bg-[#080a10] shadow-[0_32px_95px_rgba(0,0,0,0.98)] sm:bottom-24 sm:right-6"
           >
             {/* Header */}
-            <div className="border-b border-white/10 p-4">
+            <div className="border-b border-white/12 bg-[#0d1019] p-4">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
                   <Compass
@@ -323,8 +323,8 @@ export function AdbaAssistant() {
                       <div
                         className={`max-w-[90%] whitespace-pre-line rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
                           m.sender === "user"
-                            ? "font-medium text-[#050508]"
-                            : "border border-white/10 bg-white/[0.05] text-slate-100"
+                            ? "font-semibold text-[#050508]"
+                            : "border border-white/14 bg-[#121622] text-white"
                         }`}
                         style={
                           m.sender === "user"
@@ -422,7 +422,7 @@ export function AdbaAssistant() {
 
             {/* Footer Chat Input + Quick Chips */}
             {tab === "chat" ? (
-              <div className="border-t border-white/10 p-3">
+              <div className="border-t border-white/12 bg-[#0d1019] p-3">
                 <div className="mb-2 flex flex-wrap gap-1.5">
                   {[
                     "Precios Web",
@@ -438,7 +438,7 @@ export function AdbaAssistant() {
                       key={chip}
                       type="button"
                       onClick={() => handleSendMessage(chip)}
-                      className="rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-1 text-[10px] font-medium text-white/80 transition hover:bg-white/15 hover:text-white"
+                      className="rounded-full border border-white/18 bg-[#151a28] px-2.5 py-1 text-[10px] font-medium text-white/90 transition hover:border-[#56b4e9]/60 hover:bg-[#1d2538] hover:text-white"
                     >
                       {chip}
                     </button>
