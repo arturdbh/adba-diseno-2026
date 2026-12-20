@@ -15,7 +15,7 @@ $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 function adba_default_assistant_config(): array {
     return [
         'assistantName' => 'Asesor ADBA',
-        'greeting' => "Hola, soy el Asesor de ADBA Diseño. Pregúntame precios o dime cantidades (ej. '¿cuánto salen 20 termos?' o 'precio de página web') y te hago la cuenta al instante.",
+        'greeting' => "Hola, soy el Asesor de ADBA Diseño. Pregúntame precios (ej. 'precio web', 'dtf uv', 'tarjetas') o dime cantidades (ej. '20 termos' o '5 metros dtf textil') y te hago la cuenta al instante.",
         'activePromo' => '',
         'hours' => 'Lunes a Sábado de 09:00 a 19:00 hrs.',
         'address' => 'José T. Cuellar 79A Local H, Col. Obrera, 06800, CDMX.',
@@ -25,13 +25,13 @@ function adba_default_assistant_config(): array {
         'customRules' => [
             [
                 'id' => 'rule-archivos',
-                'keywords' => 'archivo, formato, vector, png, pdf, logo',
+                'keywords' => 'formato, formatos, vector, vectores, png, pdf, dpi, resolucion, fondo blanco, archivo',
                 'title' => 'Formatos de archivo aceptados',
                 'answer' => 'Recibimos vectores (AI, PDF, SVG, EPS) o PNG sin fondo a 300 DPI. Si tu imagen trae fondo blanco, nosotros te apoyamos a limpiarla o vectorizarla antes de producir.',
             ],
             [
                 'id' => 'rule-envios',
-                'keywords' => 'envio, envío, paqueteria, paquetería, domicilio, uber',
+                'keywords' => 'envio, envios, paqueteria, domicilio, uber flash',
                 'title' => 'Entregas y envíos',
                 'answer' => 'Puedes recoger directo en nuestro taller en Col. Obrera, CDMX o coordinar envío por Uber Flash en CDMX y paquetería a todo México.',
             ],

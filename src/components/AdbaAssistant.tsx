@@ -424,18 +424,25 @@ export function AdbaAssistant() {
             {tab === "chat" ? (
               <div className="border-t border-white/10 p-3">
                 <div className="mb-2 flex flex-wrap gap-1.5">
-                  {["Lista de precios", "Precios páginas web", "Horarios"].map(
-                    (chip) => (
-                      <button
-                        key={chip}
-                        type="button"
-                        onClick={() => handleSendMessage(chip)}
-                        className="rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-1 text-[10px] font-medium text-white/80 transition hover:bg-white/15 hover:text-white"
-                      >
-                        {chip}
-                      </button>
-                    )
-                  )}
+                  {[
+                    "Precios Web",
+                    "DTF UV",
+                    "DTF Textil",
+                    "Impresión",
+                    "Promos",
+                    "Diseño",
+                    "Soporte PC",
+                    "Mantenimiento",
+                  ].map((chip) => (
+                    <button
+                      key={chip}
+                      type="button"
+                      onClick={() => handleSendMessage(chip)}
+                      className="rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-1 text-[10px] font-medium text-white/80 transition hover:bg-white/15 hover:text-white"
+                    >
+                      {chip}
+                    </button>
+                  ))}
                 </div>
                 <form onSubmit={handleChatSubmit} className="flex gap-2">
                   <label htmlFor="adba-chat-input" className="sr-only">
