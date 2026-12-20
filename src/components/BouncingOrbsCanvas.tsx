@@ -20,13 +20,13 @@ interface Orb {
 }
 
 const ADBA_ORB_SPECS = [
-  { color: "86, 180, 233", radius: 220, alpha: 0.32, vx: 0.48, vy: 0.34 },
-  { color: "124, 58, 237", radius: 250, alpha: 0.3, vx: -0.4, vy: 0.38 },
-  { color: "225, 29, 116", radius: 230, alpha: 0.28, vx: 0.44, vy: -0.35 },
-  { color: "245, 130, 32", radius: 210, alpha: 0.26, vx: -0.38, vy: -0.32 },
-  { color: "247, 198, 36", radius: 195, alpha: 0.24, vx: 0.34, vy: 0.42 },
-  { color: "107, 179, 74", radius: 215, alpha: 0.25, vx: -0.34, vy: 0.3 },
-  { color: "229, 37, 33", radius: 200, alpha: 0.24, vx: 0.36, vy: -0.4 },
+  { color: "86, 180, 233", radius: 225, alpha: 0.34, vx: 1.55, vy: 1.15 },
+  { color: "124, 58, 237", radius: 255, alpha: 0.32, vx: -1.35, vy: 1.25 },
+  { color: "225, 29, 116", radius: 235, alpha: 0.3, vx: 1.45, vy: -1.2 },
+  { color: "245, 130, 32", radius: 215, alpha: 0.28, vx: -1.3, vy: -1.1 },
+  { color: "247, 198, 36", radius: 200, alpha: 0.26, vx: 1.2, vy: 1.35 },
+  { color: "107, 179, 74", radius: 220, alpha: 0.27, vx: -1.2, vy: 1.05 },
+  { color: "229, 37, 33", radius: 205, alpha: 0.26, vx: 1.25, vy: -1.3 },
 ];
 
 const RENDER_SCALE = 0.5;
