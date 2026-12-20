@@ -2,86 +2,112 @@
 
 import React, { useRef, useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-} from "framer-motion";
-import { ArrowUpRight, MapPin, MessageCircle, X } from "lucide-react";
+  ArrowRight,
+  ArrowUpRight,
+  Clock,
+  MapPin,
+  MessageCircle,
+  X,
+} from "lucide-react";
 import {
   useEscape,
   useFocusTrap,
   useLockBodyScroll,
-  usePointerFine,
 } from "@/lib/editorial-hooks";
 import { EASE } from "@/lib/editorial-motion";
+
+/* ============================================================
+   STUDIO DIRECTORY OVERLAY — PANEL DIVIDIDO PROFESIONAL (SIN SCROLL)
+   - Izquierda: cuadrícula compacta 2x4 con los 8 destinos (todo visible
+     en una sola pantalla, sin cortes ni listas infinitas).
+   - Derecha (desktop): visor fotográfico en vivo del servicio sobre el
+     que pasa el cursor, con descripción y accesos directos.
+   ============================================================ */
 
 export interface EditorialNavItem {
   href: string;
   label: string;
+  category: string;
   tagline: string;
   preview: string;
   accent: string;
+  waText: string;
 }
 
 export const EDITORIAL_NAV_ITEMS: EditorialNavItem[] = [
   {
     href: "/",
     label: "Inicio",
-    tagline: "Estudio Creativo · Col. Obrera, CDMX",
+    category: "Estudio",
+    tagline: "Portada principal, proceso de trabajo y ubicación en Col. Obrera.",
     preview: "/images/real-marca-hero.jpg",
     accent: "#56b4e9",
+    waText: "Hola ADBA ad Quiero información general sobre sus servicios.",
   },
   {
     href: "/estados/marca",
     label: "Diseño Gráfico",
-    tagline: "Logotipos, Manual Pantone y Papelería",
+    category: "Identidad",
+    tagline: "Logotipos vectoriales, Manual Pantone, tarjetas mate/brillo y papelería.",
     preview: "/images/rel-marca-1.jpg",
     accent: "#6bb34a",
+    waText: "Hola ADBA ad [Diseño Gráfico] Quiero cotizar logotipo o identidad visual.",
   },
   {
     href: "/estados/web",
     label: "Páginas Web",
-    tagline: "5 Paquetes Oficiales + IVA · 5 Demos en Vivo",
+    category: "Digital MX",
+    tagline: "5 paquetes oficiales desde $3,500 MXN + IVA, 5 demos y mantenimiento.",
     preview: "/images/rel-web-1.jpg",
     accent: "#56b4e9",
+    waText: "Hola ADBA ad [Páginas Web] Quiero información sobre los paquetes web.",
   },
   {
     href: "/estados/impresion",
     label: "Impresión Digital",
-    tagline: "Konica Minolta 33×48 hasta 33×120 cm",
+    category: "Konica Minolta",
+    tagline: "Prensa láser a todo color desde 33×48 cm hasta 33×120 cm en couché.",
     preview: "/images/rel-impresion-1.jpg",
     accent: "#f58220",
+    waText: "Hola ADBA ad [Impresión Digital] Quiero cotizar impresión Konica Minolta.",
   },
   {
     href: "/estados/uv",
     label: "DTF UV 3D",
-    tagline: "Termos, Tazas y Rígidos · Simulador en Vivo",
+    category: "Rígidos",
+    tagline: "Barniz brillante en relieve 3D para termos, tazas, vidrio y acrílico.",
     preview: "/images/rel-uv-1.jpg",
     accent: "#e11d74",
+    waText: "Hola ADBA ad [DTF UV] Quiero cotizar estampado DTF UV en rígidos.",
   },
   {
     href: "/estados/textil",
     label: "DTF Textil",
-    tagline: "Playeras, Gorras y Mandiles · Simulador en Vivo",
+    category: "Ropa HD",
+    tagline: "Estampado elástico en playeras, gorras, mandiles y metros lineales.",
     preview: "/images/rel-textil-1.jpg",
     accent: "#e52521",
+    waText: "Hola ADBA ad [DTF Textil] Quiero cotizar playeras o metros DTF Textil.",
   },
   {
     href: "/estados/promocionales",
     label: "Promocionales",
-    tagline: "Regalos Corporativos Personalizados",
+    category: "Con tu logo",
+    tagline: "Termos insulados, tazas cerámicas/mágicas, libretas curpiel y USBs.",
     preview: "/images/rel-promos-1.jpg",
     accent: "#f7c624",
+    waText: "Hola ADBA ad [Promocionales] Quiero cotizar artículos promocionales.",
   },
   {
     href: "/estados/soporte",
     label: "Soporte PC",
-    tagline: "Programas, Formateo, Virus, SSD y RAM",
+    category: "Sistemas",
+    tagline: "Programas de diseño y arquitectura, formateo limpio, SSD y RAM.",
     preview: "/images/rel-soporte-1.jpg",
-    accent: "#56b4e9",
+    accent: "#38bdf8",
+    waText: "Hola ADBA ad [Soporte PC] Necesito soporte o actualización para mi PC.",
   },
 ];
 
@@ -97,20 +123,16 @@ export function EditorialMenuOverlay({
   onWhatsApp?: () => void;
 }) {
   const reduce = useReducedMotion() ?? false;
-  const fine = usePointerFine();
   const panelRef = useRef<HTMLDivElement>(null);
-  const [hovered, setHovered] = useState<EditorialNavItem | null>(null);
 
-  const cursorX = useMotionValue(0);
-  const cursorY = useMotionValue(0);
-  const springX = useSpring(cursorX, { stiffness: 155, damping: 22, mass: 0.45 });
-  const springY = useSpring(cursorY, { stiffness: 155, damping: 22, mass: 0.45 });
+  const initialActive =
+    EDITORIAL_NAV_ITEMS.find((i) => i.href === currentPath) ??
+    EDITORIAL_NAV_ITEMS[2];
+  const [activeItem, setActiveItem] = useState<EditorialNavItem>(initialActive);
 
   useLockBodyScroll(open);
   useEscape(open, onClose);
   useFocusTrap(panelRef, open);
-
-  const showPreview = fine && !reduce && hovered !== null;
 
   return (
     <AnimatePresence>
@@ -118,200 +140,193 @@ export function EditorialMenuOverlay({
         <motion.div
           role="dialog"
           aria-modal="true"
-          aria-label="Menú principal de navegación ADBA"
+          aria-label="Directorio de servicios ADBA Diseño"
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1, transition: { duration: 0.35, ease: EASE } }}
-          exit={{ opacity: 0, transition: { duration: 0.25, ease: EASE } }}
-          onPointerMove={(e) => {
-            if (!fine || reduce) return;
-            cursorX.set(e.clientX);
-            cursorY.set(e.clientY);
-          }}
-          className="fixed inset-0 z-[75] overflow-y-auto bg-[#03060f]/95 backdrop-blur-2xl"
+          animate={{ opacity: 1, transition: { duration: 0.25, ease: EASE } }}
+          exit={{ opacity: 0, transition: { duration: 0.2, ease: EASE } }}
+          onClick={onClose}
+          className="fixed inset-0 z-[75] flex items-center justify-center bg-black/82 p-3 backdrop-blur-2xl sm:p-6"
         >
-          {fine && !reduce ? (
-            <motion.div
-              aria-hidden="true"
-              className="pointer-events-none fixed left-0 top-0 z-10 -ml-[130px] -mt-[165px] hidden h-[330px] w-[260px] overflow-hidden rounded-[22px] border border-white/25 bg-black shadow-[0_30px_80px_rgba(0,0,0,0.85)] lg:block"
-              style={{
-                x: springX,
-                y: springY,
-                opacity: showPreview ? 1 : 0,
-                transition: "opacity 220ms ease",
-              }}
-            >
-              <AnimatePresence mode="wait">
-                {hovered ? (
-                  <motion.div
-                    key={hovered.href}
-                    initial={{ opacity: 0, scale: 1.12 }}
-                    animate={{
-                      opacity: 1,
-                      scale: 1,
-                      transition: { duration: 0.45, ease: EASE },
-                    }}
-                    exit={{ opacity: 0, transition: { duration: 0.2 } }}
-                    className="relative h-full w-full"
-                  >
-                    <img
-                      src={hovered.preview}
-                      alt=""
-                      className="h-full w-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
-                    <div className="absolute inset-x-4 bottom-4">
-                      <span
-                        className="inline-block rounded-full bg-black/70 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider backdrop-blur-md"
-                        style={{ color: hovered.accent }}
-                      >
-                        {hovered.label}
-                      </span>
-                      <p className="mt-1.5 text-xs font-medium text-white/90">
-                        {hovered.tagline}
-                      </p>
-                    </div>
-                  </motion.div>
-                ) : null}
-              </AnimatePresence>
-            </motion.div>
-          ) : null}
-
-          <div
+          <motion.div
             ref={panelRef}
-            className="relative z-20 mx-auto flex min-h-dvh max-w-6xl flex-col justify-between px-5 py-6 sm:px-8 sm:py-8"
+            onClick={(e) => e.stopPropagation()}
+            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 18, scale: 0.98 }}
+            animate={{
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              transition: { duration: reduce ? 0.15 : 0.38, ease: EASE },
+            }}
+            exit={
+              reduce
+                ? { opacity: 0 }
+                : {
+                    opacity: 0,
+                    y: 12,
+                    scale: 0.98,
+                    transition: { duration: 0.2, ease: EASE },
+                  }
+            }
+            className="flex max-h-[92dvh] w-full max-w-5xl flex-col overflow-hidden rounded-[28px] border border-white/15 bg-[#090b10]/98 shadow-[0_32px_100px_rgba(0,0,0,0.92)]"
           >
-            <div className="flex items-center justify-between border-b border-white/12 pb-5">
-              <Link href="/" onClick={onClose} className="flex items-center gap-3">
+            {/* Header */}
+            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4 sm:px-7">
+              <div className="flex items-center gap-3">
                 <img
                   src="/images/adba-logo.png"
                   alt="ADBA Diseño"
                   width={512}
                   height={198}
-                  className="h-9 w-auto object-contain"
+                  className="h-8 w-auto object-contain"
                 />
-              </Link>
+                <span className="hidden h-4 w-px bg-white/15 sm:block" />
+                <span className="hidden text-xs font-medium text-white/55 sm:inline">
+                  Directorio de Servicios · CDMX
+                </span>
+              </div>
 
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.08] px-4 py-2 text-xs font-semibold text-white transition hover:bg-white hover:text-black"
+                aria-label="Cerrar menú"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 text-xs font-medium text-white transition hover:border-white/35 hover:bg-white hover:text-black"
               >
                 <span>Cerrar</span>
-                <X className="h-4 w-4" />
+                <X className="h-3.5 w-3.5" />
               </button>
             </div>
 
-            <motion.ul
-              variants={{
-                hidden: {},
-                show: {
-                  transition: {
-                    staggerChildren: reduce ? 0 : 0.045,
-                    delayChildren: 0.08,
-                  },
-                },
-              }}
-              initial="hidden"
-              animate="show"
-              className="my-8 divide-y divide-white/10"
-            >
-              {EDITORIAL_NAV_ITEMS.map((item, idx) => {
-                const isActive = currentPath === item.href;
-                return (
-                  <motion.li
-                    key={item.href}
-                    variants={{
-                      hidden: reduce ? { opacity: 0 } : { opacity: 0, y: 24 },
-                      show: {
-                        opacity: 1,
-                        y: 0,
-                        transition: {
-                          duration: reduce ? 0.2 : 0.65,
-                          ease: EASE,
-                        },
-                      },
-                    }}
-                  >
+            {/* Body: Split 2x4 Grid (Left) + Live Preview Stage (Right) */}
+            <div className="grid flex-1 overflow-y-auto lg:grid-cols-12">
+              {/* Left 7 Cols: Compact 2x4 Architectural Cards (All 8 visible at once) */}
+              <div className="grid grid-cols-1 gap-2.5 p-4 sm:grid-cols-2 sm:p-6 lg:col-span-7">
+                {EDITORIAL_NAV_ITEMS.map((item, idx) => {
+                  const isCurrent = currentPath === item.href;
+                  const isSelected = activeItem.href === item.href;
+                  return (
                     <Link
+                      key={item.href}
                       href={item.href}
-                      onClick={() => {
-                        setHovered(null);
-                        onClose();
-                      }}
-                      onPointerEnter={() => setHovered(item)}
-                      onPointerLeave={() => setHovered(null)}
-                      onFocus={() => setHovered(item)}
-                      onBlur={() => setHovered(null)}
-                      className="group flex items-center justify-between gap-4 py-3.5 transition sm:py-4"
+                      onClick={onClose}
+                      onMouseEnter={() => setActiveItem(item)}
+                      onFocus={() => setActiveItem(item)}
+                      className={`group relative flex flex-col justify-between rounded-2xl border p-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        isSelected
+                          ? "border-white/30 bg-white/[0.08]"
+                          : "border-white/[0.08] bg-white/[0.025] hover:border-white/25 hover:bg-white/[0.06]"
+                      }`}
                     >
-                      <div className="flex items-baseline gap-4 sm:gap-7">
-                        <span
-                          className="font-display text-xs font-semibold tracking-[0.14em] opacity-65 transition group-hover:opacity-100"
-                          style={{ color: item.accent }}
-                        >
-                          {String(idx + 1).padStart(2, "0")}
-                        </span>
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span
+                            className="h-2 w-2 rounded-full"
+                            style={{ backgroundColor: item.accent }}
+                          />
+                          <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45">
+                            {String(idx + 1).padStart(2, "0")} · {item.category}
+                          </span>
+                        </div>
 
-                        <span className="relative inline-block overflow-hidden">
-                          <span
-                            className={`font-display block text-2xl font-semibold leading-[1.15] tracking-[-0.02em] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full sm:text-4xl lg:text-5xl ${
-                              isActive ? "adba-spectrum-text" : "text-white"
-                            }`}
-                          >
-                            {item.label}
-                          </span>
-                          <span
-                            aria-hidden="true"
-                            className="font-display absolute inset-0 block translate-y-full text-2xl font-semibold leading-[1.15] tracking-[-0.02em] text-white/60 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 sm:text-4xl lg:text-5xl"
-                          >
-                            {item.label}
-                          </span>
-                        </span>
+                        <ArrowUpRight className="h-3.5 w-3.5 text-white/35 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
                       </div>
 
-                      <div className="flex items-center gap-3">
-                        <span className="hidden text-right text-xs text-white/55 transition group-hover:text-white/90 md:inline">
+                      <div className="mt-3">
+                        <p className="font-display text-base font-semibold tracking-tight text-white">
+                          {item.label}
+                          {isCurrent ? (
+                            <span className="ml-2 rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-medium text-[#56b4e9]">
+                              Actual
+                            </span>
+                          ) : null}
+                        </p>
+                        <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-white/55 group-hover:text-white/75">
                           {item.tagline}
-                        </span>
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/18 text-white/75 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-hover:border-white group-hover:bg-white group-hover:text-black">
-                          <ArrowUpRight className="h-4 w-4" />
-                        </span>
+                        </p>
                       </div>
                     </Link>
-                  </motion.li>
-                );
-              })}
-            </motion.ul>
-
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/12 pt-5 text-xs text-white/65">
-              <div className="flex items-center gap-2">
-                <MapPin className="h-3.5 w-3.5 text-[#56b4e9]" />
-                <span>José T. Cuellar 79A Local H · Col. Obrera, CDMX</span>
+                  );
+                })}
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
-                <a
-                  href="mailto:arturdbh@gmail.com"
-                  className="link-underline py-1 text-white/80 hover:text-white"
-                >
-                  arturdbh@gmail.com
-                </a>
-                <a
-                  href="https://wa.me/525583938608?text=Hola%20ADBA%20ad%20Quiero%20informaci%C3%B3n%20y%20cotizaci%C3%B3n."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => {
-                    onWhatsApp?.();
-                    onClose();
-                  }}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366] px-4 py-2 text-xs font-bold text-[#042411] transition hover:brightness-110"
-                >
-                  <MessageCircle className="h-3.5 w-3.5" />
-                  <span>WhatsApp 55 8393 8608</span>
-                </a>
+              {/* Right 5 Cols (Desktop): Fixed Live Preview Panel */}
+              <div className="hidden flex-col justify-between border-l border-white/10 bg-[#06070c] p-6 lg:col-span-5 lg:flex">
+                <div className="flex flex-1 flex-col">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/12 bg-black">
+                    <AnimatePresence mode="wait">
+                      <motion.img
+                        key={activeItem.preview}
+                        src={activeItem.preview}
+                        alt={activeItem.label}
+                        initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 1.06 }}
+                        animate={{
+                          opacity: 1,
+                          scale: 1,
+                          transition: { duration: 0.4, ease: EASE },
+                        }}
+                        exit={{ opacity: 0, transition: { duration: 0.18 } }}
+                        className="h-full w-full object-cover"
+                      />
+                    </AnimatePresence>
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                    <span
+                      className="absolute bottom-3 left-3 rounded-full border border-white/15 bg-black/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider backdrop-blur-md"
+                      style={{ color: activeItem.accent }}
+                    >
+                      {activeItem.category}
+                    </span>
+                  </div>
+
+                  <div className="mt-5">
+                    <h3 className="font-display text-xl font-semibold text-white">
+                      {activeItem.label}
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-white/65">
+                      {activeItem.tagline}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-6 space-y-2.5 border-t border-white/10 pt-5">
+                  <Link
+                    href={activeItem.href}
+                    onClick={onClose}
+                    className="flex w-full items-center justify-center gap-2 rounded-full bg-white py-2.5 text-xs font-bold text-black transition hover:bg-white/90"
+                  >
+                    <span>Ir a {activeItem.label}</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+
+                  <a
+                    href={`https://wa.me/525583938608?text=${encodeURIComponent(
+                      activeItem.waText
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => {
+                      onWhatsApp?.();
+                      onClose();
+                    }}
+                    className="flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.05] py-2.5 text-xs font-semibold text-white transition hover:border-[#25D366] hover:bg-[#25D366] hover:text-[#042411]"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" />
+                    <span>Cotizar {activeItem.label} por WhatsApp</span>
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
+
+            {/* Compact Footer */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#06070b] px-5 py-3 text-[11px] text-white/55 sm:px-7">
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="h-3.5 w-3.5 text-[#56b4e9]" />
+                José T. Cuellar 79A Local H · Col. Obrera, CDMX
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Clock className="h-3.5 w-3.5 text-[#f7c624]" />
+                Lun a Sáb 09:00–19:00 · Entregas 24–48h
+              </span>
+            </div>
+          </motion.div>
         </motion.div>
       ) : null}
     </AnimatePresence>
