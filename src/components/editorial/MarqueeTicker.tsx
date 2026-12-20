@@ -62,7 +62,7 @@ export function MarqueeTicker() {
   return (
     <div
       aria-label="Especialidades de ADBA Diseño"
-      className="apple-glass relative mt-8 overflow-hidden rounded-[22px] py-4"
+      className="relative mt-8 overflow-hidden rounded-[22px] border border-white/15 bg-[#06060b]/92 py-4 shadow-[0_14px_38px_rgba(0,0,0,0.7)] backdrop-blur-xl"
     >
       <div className="space-y-2">
         <MarqueeRow

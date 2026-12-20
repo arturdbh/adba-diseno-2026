@@ -79,10 +79,15 @@ export function NavigationBar() {
   return (
     <>
       <header
-        className={`apple-frosted sticky top-0 z-30 border-b transition-[background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        style={{
+          backgroundColor: scrolled
+            ? "rgba(3, 3, 6, 0.97)"
+            : "rgba(4, 4, 8, 0.92)",
+        }}
+        className={`apple-frosted sticky top-0 z-30 border-b transition-[background-color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           scrolled
-            ? "border-white/15 bg-[#08080c]/80 shadow-[0_12px_36px_rgba(0,0,0,0.65)]"
-            : "border-white/[0.09]"
+            ? "border-white/18 shadow-[0_14px_40px_rgba(0,0,0,0.88)]"
+            : "border-white/12"
         }`}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
@@ -107,7 +112,7 @@ export function NavigationBar() {
                   className={`link-underline py-1 text-xs transition-colors ${
                     active
                       ? "font-semibold text-white"
-                      : "font-normal text-white/65 hover:text-white"
+                      : "font-medium text-white/80 hover:text-white"
                   }`}
                 >
                   {item.label}

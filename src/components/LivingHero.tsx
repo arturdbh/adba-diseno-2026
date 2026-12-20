@@ -279,7 +279,7 @@ export function LivingHero() {
                 </MediaFrame>
               </Link>
 
-              <div className="flex flex-1 flex-col justify-between p-4 pt-3.5">
+              <div className="flex flex-1 flex-col justify-between bg-[#05060a]/80 p-4 pt-3.5">
                 <p className="text-xs leading-relaxed text-white/75">
                   <LiveText
                     id={`home.card.${idx}.short`}
