@@ -107,6 +107,16 @@ export default function RootLayout({
   return (
     <html lang="es" className="dark scroll-smooth">
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700;800;900&display=swap"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -114,7 +124,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen bg-black text-[#f5f5f7] antialiased selection:bg-[#e11d74]/30 selection:text-white">
+      <body className="min-h-screen bg-[#09080b] text-[#f3eff2] antialiased selection:bg-[#ea0053] selection:text-white">
         <SiteContentProvider>
           <ExperienceProvider>{children}</ExperienceProvider>
         </SiteContentProvider>

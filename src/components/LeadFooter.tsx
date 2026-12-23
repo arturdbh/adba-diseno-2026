@@ -7,7 +7,7 @@ import { LiveText } from "@/context/SiteContentProvider";
 import { useScrolled } from "@/lib/editorial-hooks";
 
 /* ============================================================
-   APPLE DARK GLASS FOOTER — LIMPIO SIN WHATSAPP
+   ARTSTOCK DARK FOOTER — LIMPIO SIN WHATSAPP
    Última línea: "Diseñado por: ADBA Diseño 2026  Todos los derechos reservados."
    ============================================================ */
 
@@ -18,13 +18,13 @@ export function LeadFooter() {
   return (
     <footer
       id="faq-map"
-      className="relative border-t border-white/[0.09] bg-black/55 text-[#f5f5f7] backdrop-blur-2xl"
+      className="relative border-t border-white/[0.09] bg-[#09080b] text-[#f3eff2]"
     >
       <button
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         aria-label="Volver al inicio"
-        className={`fixed bottom-5 left-5 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/75 text-white backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white hover:bg-white hover:text-black ${
+        className={`fixed bottom-5 left-5 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#131116] text-white shadow-lg transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#ea0053] hover:bg-[#ea0053] ${
           showBackToTop
             ? "translate-y-0 opacity-100"
             : "pointer-events-none translate-y-4 opacity-0"
@@ -32,6 +32,7 @@ export function LeadFooter() {
       >
         <ArrowUp className="h-4 w-4" />
       </button>
+
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
@@ -43,15 +44,15 @@ export function LeadFooter() {
               className="h-9 w-auto self-start object-contain sm:self-auto"
             />
             <div>
-              <p className="font-display text-base font-semibold text-white">
+              <p className="font-display text-base font-bold text-[#f3eff2]">
                 <LiveText
                   id="footer.company"
                   fallback="Arte Digital Impresión Digital y Pre-prensa"
                   label="Pie de Página · Nombre del taller"
                 />
               </p>
-              <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-white/60">
-                <MapPin className="h-3.5 w-3.5 text-[#56b4e9]" />
+              <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-[#a9a2aa]">
+                <MapPin className="h-3.5 w-3.5 text-[#ff2e63]" />
                 <LiveText
                   id="footer.address"
                   fallback="José T. Cuellar 79A Local H, Col. Obrera, 06800, CDMX · Lun a Sáb 09:00–19:00"
@@ -61,7 +62,7 @@ export function LeadFooter() {
                   type="button"
                   onClick={() => setMapOpen((v) => !v)}
                   aria-expanded={mapOpen}
-                  className="ml-1 inline-flex min-h-[30px] items-center rounded-full px-2 py-1 font-semibold text-[#56b4e9] hover:bg-white/10 hover:underline"
+                  className="ml-1 inline-flex min-h-[30px] items-center rounded-full px-2 py-1 font-semibold text-[#ff2e63] hover:bg-white/10 hover:underline"
                 >
                   {mapOpen ? "Ocultar mapa" : "Ver mapa ›"}
                 </button>
@@ -72,17 +73,17 @@ export function LeadFooter() {
           <div className="flex flex-wrap items-center gap-2.5">
             <a
               href="tel:+525583938608"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/18 bg-white/[0.08] px-4 py-2 text-xs font-medium text-white backdrop-blur-md transition hover:bg-white/16"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#131116] px-4 py-2 text-xs font-medium text-[#f3eff2] transition hover:border-[#ea0053]/60 hover:bg-[#19161c]"
             >
-              <Phone className="h-3.5 w-3.5 text-[#56b4e9]" />
+              <Phone className="h-3.5 w-3.5 text-[#ff2e63]" />
               <span>55 8393 8608</span>
             </a>
 
             <a
               href="mailto:arturdbh@gmail.com"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/18 bg-white/[0.08] px-4 py-2 text-xs font-medium text-white backdrop-blur-md transition hover:bg-white/16"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#131116] px-4 py-2 text-xs font-medium text-[#f3eff2] transition hover:border-[#ea0053]/60 hover:bg-[#19161c]"
             >
-              <Mail className="h-3.5 w-3.5 text-[#f7c624]" />
+              <Mail className="h-3.5 w-3.5 text-[#ff2e63]" />
               <span>arturdbh@gmail.com</span>
             </a>
           </div>
@@ -95,7 +96,7 @@ export function LeadFooter() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="apple-glass mt-6 overflow-hidden rounded-2xl p-2"
+              className="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-[#131116] p-2"
             >
               <div className="relative h-[300px] w-full overflow-hidden rounded-xl">
                 <div
@@ -132,7 +133,7 @@ export function LeadFooter() {
         </AnimatePresence>
 
         {/* Bottom Copyright Line */}
-        <div className="mt-8 border-t border-white/[0.08] pt-6 text-center text-xs text-white/60">
+        <div className="mt-8 border-t border-white/[0.08] pt-6 text-center text-xs text-[#a9a2aa]">
           <LiveText
             id="footer.copyright"
             fallback="Diseñado por: ADBA Diseño 2026  Todos los derechos reservados."

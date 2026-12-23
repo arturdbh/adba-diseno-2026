@@ -9,6 +9,13 @@ import { Magnetic } from "@/components/editorial/MagneticButton";
 import { useExperience } from "@/context/ExperienceProvider";
 import { useScrolled } from "@/lib/editorial-hooks";
 
+/* ============================================================
+   ARTSTOCK FLOATING PILL NAVBAR — ALTA LEGIBILIDAD OSCURA (95%+)
+   - Cápsula flotante centrada con borde fino y fondo #0e0d10 sólido
+     (sin transparencias que se pierdan sobre el contenido).
+   - Acentos en #ea0053 / #ff2e63 + acceso directo WhatsApp y Menú.
+   ============================================================ */
+
 const NAV_ITEMS = [
   { href: "/", label: "Inicio" },
   { href: "/estados/marca", label: "Diseño" },
@@ -22,7 +29,7 @@ const NAV_ITEMS = [
 
 export function NavigationBar() {
   const pathname = usePathname();
-  const scrolled = useScrolled(32);
+  const scrolled = useScrolled(28);
   const { audioEnabled, toggleAudio, openAgentModal, trackWhatsappClick } =
     useExperience();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -78,30 +85,33 @@ export function NavigationBar() {
 
   return (
     <>
-      <header
-        style={{
-          backgroundColor: scrolled
-            ? "rgba(3, 3, 6, 0.97)"
-            : "rgba(4, 4, 8, 0.92)",
-        }}
-        className={`apple-frosted sticky top-0 z-30 border-b transition-[background-color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          scrolled
-            ? "border-white/18 shadow-[0_14px_40px_rgba(0,0,0,0.88)]"
-            : "border-white/12"
-        }`}
-      >
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-          <Link href="/" className="group flex items-center gap-3">
+      <header className="sticky top-3 z-30 px-3 sm:px-6">
+        <div
+          style={{
+            backgroundColor: scrolled
+              ? "rgba(14, 13, 16, 0.98)"
+              : "rgba(14, 13, 16, 0.94)",
+          }}
+          className={`mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 rounded-full border px-4 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] sm:h-[60px] sm:pl-5 sm:pr-2.5 ${
+            scrolled
+              ? "border-white/16 shadow-[0_18px_50px_rgba(0,0,0,0.9),0_0_0_1px_rgba(234,0,83,0.12)]"
+              : "border-white/10 shadow-[0_12px_36px_rgba(0,0,0,0.72)]"
+          }`}
+        >
+          <Link href="/" className="group flex shrink-0 items-center gap-2.5">
             <img
               src="/images/adba-logo.png"
               alt="ADBA ad"
               width={512}
               height={198}
-              className="h-9 w-auto object-contain transition duration-300 group-hover:scale-[1.03] sm:h-10"
+              className="h-8 w-auto object-contain transition duration-300 group-hover:scale-[1.04] sm:h-9"
             />
           </Link>
 
-          <nav className="hidden items-center gap-5 lg:flex">
+          <nav
+            aria-label="Navegación principal"
+            className="hidden items-center gap-4 xl:flex xl:gap-5"
+          >
             {NAV_ITEMS.map((item) => {
               const active = pathname === item.href;
               return (
@@ -109,19 +119,25 @@ export function NavigationBar() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`link-underline py-1 text-xs transition-colors ${
+                  className={`link-underline relative inline-flex items-center gap-1.5 py-1 text-[13px] transition-colors ${
                     active
-                      ? "font-semibold text-white"
-                      : "font-medium text-white/80 hover:text-white"
+                      ? "font-semibold text-[#f3eff2]"
+                      : "font-medium text-[#a9a2aa] hover:text-[#f3eff2]"
                   }`}
                 >
-                  {item.label}
+                  {active ? (
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rounded-full bg-[#ea0053] shadow-[0_0_8px_#ea0053]"
+                    />
+                  ) : null}
+                  <span>{item.label}</span>
                 </Link>
               );
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={toggleAudio}
@@ -129,10 +145,10 @@ export function NavigationBar() {
                 audioEnabled ? "Silenciar audio ambiental" : "Activar audio ambiental"
               }
               title={audioEnabled ? "Silenciar ambiente" : "Sonido ambiental"}
-              className="hidden h-8 w-8 items-center justify-center rounded-full text-white/60 transition hover:bg-white/[0.08] hover:text-white sm:flex"
+              className="hidden h-9 w-9 items-center justify-center rounded-full text-[#a9a2aa] transition hover:bg-white/[0.08] hover:text-white sm:flex"
             >
               {audioEnabled ? (
-                <Volume2 className="h-4 w-4 text-[#56b4e9]" />
+                <Volume2 className="h-4 w-4 text-[#ff2e63]" />
               ) : (
                 <VolumeX className="h-4 w-4" />
               )}
@@ -141,12 +157,12 @@ export function NavigationBar() {
             <button
               type="button"
               onClick={() => openAgentModal()}
-              className="link-underline hidden rounded-full px-3 py-1.5 text-xs font-medium text-white/75 transition hover:text-white md:inline-flex"
+              className="hidden h-9 items-center rounded-full border border-white/10 bg-white/[0.03] px-3.5 text-xs font-medium text-[#f3eff2] transition hover:border-white/30 hover:bg-white/[0.08] md:inline-flex"
             >
-              Asesoría
+              Precios IA
             </button>
 
-            <Magnetic strength={0.16}>
+            <Magnetic strength={0.14}>
               <a
                 href={`https://wa.me/525583938608?text=${encodeURIComponent(
                   contextualWhatsApp.text
@@ -154,8 +170,8 @@ export function NavigationBar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={trackWhatsappClick}
-                title="Atención inmediata con Agente WhatsApp ADBA (55 8393 8608)"
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#25D366] px-4 py-1.5 text-xs font-bold text-[#042411] shadow-[0_8px_24px_-6px_rgba(37,211,102,0.55)] transition hover:brightness-110"
+                title="Atención inmediata por WhatsApp (55 8393 8608)"
+                className="as-btn-primary inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-white"
               >
                 <MessageCircle className="h-3.5 w-3.5 shrink-0" />
                 <span className="hidden sm:inline">{contextualWhatsApp.label}</span>
@@ -167,12 +183,12 @@ export function NavigationBar() {
               onClick={() => setMenuOpen(true)}
               aria-expanded={menuOpen}
               aria-label="Abrir menú con vista previa de servicios"
-              className="group inline-flex h-9 items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 text-xs font-medium text-white transition hover:border-white/35 hover:bg-white/12"
+              className="group inline-flex h-[38px] items-center gap-2 rounded-full border border-white/12 bg-[#19161c] px-3.5 text-xs font-semibold text-[#f3eff2] transition hover:border-[#ea0053]/60 hover:bg-[#231d26]"
             >
               <span className="hidden sm:inline">Menú</span>
               <span aria-hidden="true" className="flex w-4 flex-col items-end gap-1">
-                <span className="block h-[1.5px] w-full bg-white transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:w-1/2" />
-                <span className="block h-[1.5px] w-2/3 bg-white transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:w-full" />
+                <span className="block h-[1.5px] w-full bg-white transition-all duration-400 group-hover:w-1/2 group-hover:bg-[#ff2e63]" />
+                <span className="block h-[1.5px] w-2/3 bg-white transition-all duration-400 group-hover:w-full" />
               </span>
             </button>
           </div>

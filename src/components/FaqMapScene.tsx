@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import {
-  ChevronDown,
   Clock,
   MapPin,
   MessageCircle,
@@ -12,8 +11,10 @@ import {
 import { LiveText } from "@/context/SiteContentProvider";
 
 /* ============================================================
-   PREGUNTAS Y RESPUESTAS + MAPA GOOGLE CON "CÓMO LLEGAR"
-   Sección final de la página principal sobre fondo #000000 + orbes.
+   PREGUNTAS Y RESPUESTAS (ESTILO ARTSTOCK + / ×) + MAPA OSCURO
+   - Layout limpio de 2 columnas con acordeón de líneas finas y
+     botón circular + que gira y se llena de #ea0053 al abrir.
+   - Mapa Google 100% ancho en móvil con selector Oscuro / Satélite 3D.
    ============================================================ */
 
 const ADBA_FAQS = [
@@ -76,111 +77,122 @@ export function FaqMapScene() {
   };
 
   return (
-    <section id="faq" className="relative py-16 text-[#f5f5f7]">
+    <section
+      id="faq"
+      className="relative border-t border-white/[0.08] py-20 text-[#f3eff2]"
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* PREGUNTAS Y RESPUESTAS */}
-        <div className="mx-auto max-w-4xl">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="text-xs font-semibold text-[#56b4e9]">
-                Preguntas y Respuestas
-              </p>
-              <h2 className="font-display mt-1 text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl">
-                <LiveText
-                  id="home.faq.title"
-                  fallback="Resuelve tus dudas en segundos."
-                  label="FAQ · Título"
-                />
-              </h2>
-            </div>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* ARTSTOCK 2-COLUMN FAQ ACCORDION (+ / × ANIMATED CIRCLE) */}
+        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:sticky lg:top-24 lg:col-span-5">
+            <p className="as-kicker">Preguntas y Respuestas</p>
+            <h2 className="font-display mt-3 text-3xl font-extrabold uppercase leading-[0.96] tracking-[-0.035em] text-[#f3eff2] sm:text-5xl">
+              <LiveText
+                id="home.faq.title"
+                fallback="Resuelve tus dudas en segundos."
+                label="FAQ · Título"
+              />
+            </h2>
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#a9a2aa]">
+              Todo lo esencial sobre tiempos de entrega, archivos, prensa Konica
+              Minolta, DTF y pagos claros en nuestro taller de Col. Obrera.
+            </p>
 
             <a
               href="https://wa.me/525583938608?text=Hola%20ADBA%20ad%20%5BConsulta%20General%5D%20Tengo%20una%20pregunta%20sobre%20sus%20servicios."
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/18 bg-white/[0.08] px-4 py-2 text-xs font-semibold text-white backdrop-blur-xl transition hover:border-[#25D366] hover:bg-[#25D366]"
+              className="as-btn-primary mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold text-white"
             >
-              <MessageCircle className="h-3.5 w-3.5" />
-              <span>¿Otra duda? Escríbenos</span>
+              <MessageCircle className="h-4 w-4" />
+              <span>¿Otra duda? Escríbenos por WhatsApp</span>
             </a>
           </div>
 
-          <div className="space-y-3.5">
-            {ADBA_FAQS.map((item) => {
-              const isOpen = openId === item.id;
-              return (
-                <div
-                  key={item.id}
-                  style={
-                    {
-                      "--card-glow": isOpen
-                        ? "rgba(86, 180, 233, 0.42)"
-                        : "rgba(124, 58, 237, 0.25)",
-                    } as React.CSSProperties
-                  }
-                  className="apple-glass overflow-hidden rounded-[22px] transition"
-                >
-                  <button
-                    id={`btn-${item.id}`}
-                    type="button"
-                    onClick={() => setOpenId(isOpen ? "" : item.id)}
-                    aria-expanded={isOpen}
-                    aria-controls={`panel-${item.id}`}
-                    className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left"
-                  >
-                    <span className="text-sm font-semibold text-white">
-                      <LiveText
-                        id={`faq.${item.id}.q`}
-                        fallback={item.question}
-                        label={`Pregunta ${item.id}`}
-                      />
-                    </span>
-                    <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-[#56b4e9] transition-transform duration-300 ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
+          <div className="lg:col-span-7">
+            <div className="border-t border-white/[0.09]">
+              {ADBA_FAQS.map((item) => {
+                const isOpen = openId === item.id;
+                return (
                   <div
-                    id={`panel-${item.id}`}
-                    role="region"
-                    aria-labelledby={`btn-${item.id}`}
-                    hidden={!isOpen}
-                    className="border-t border-white/12 px-6 pb-5 pt-3.5 text-xs leading-relaxed text-white/75 sm:text-sm"
+                    key={item.id}
+                    className="border-b border-white/[0.09] transition-colors"
                   >
-                    <LiveText
-                      id={`faq.${item.id}.a`}
-                      fallback={item.answer}
-                      multiline
-                      label={`Respuesta ${item.id}`}
-                    />
+                    <button
+                      id={`btn-${item.id}`}
+                      type="button"
+                      onClick={() => setOpenId(isOpen ? "" : item.id)}
+                      aria-expanded={isOpen}
+                      aria-controls={`panel-${item.id}`}
+                      className="group flex w-full items-center justify-between gap-5 py-6 text-left"
+                    >
+                      <span className="font-display text-base font-semibold tracking-[-0.015em] text-[#f3eff2] transition-colors group-hover:text-white sm:text-lg">
+                        <LiveText
+                          id={`faq.${item.id}.q`}
+                          fallback={item.question}
+                          label={`Pregunta ${item.id}`}
+                        />
+                      </span>
+
+                      {/* ArtStock Circular + / - Animated Indicator */}
+                      <span
+                        aria-hidden="true"
+                        className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                          isOpen
+                            ? "rotate-180 border-[#ea0053] bg-[#ea0053] text-white shadow-[0_0_20px_-4px_rgba(234,0,83,0.85)]"
+                            : "border-white/15 bg-transparent text-[#f3eff2] group-hover:border-white/35"
+                        }`}
+                      >
+                        <span className="block h-[1.5px] w-3 bg-current" />
+                        <span
+                          className={`absolute h-[1.5px] w-3 bg-current transition-transform duration-300 ${
+                            isOpen ? "rotate-0" : "rotate-90"
+                          }`}
+                        />
+                      </span>
+                    </button>
+
+                    <div
+                      id={`panel-${item.id}`}
+                      role="region"
+                      aria-labelledby={`btn-${item.id}`}
+                      hidden={!isOpen}
+                      className="pb-6 pr-8 text-sm leading-relaxed text-[#a9a2aa]"
+                    >
+                      <LiveText
+                        id={`faq.${item.id}.a`}
+                        fallback={item.answer}
+                        multiline
+                        label={`Respuesta ${item.id}`}
+                      />
+                    </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         </div>
 
         {/* UBICACIÓN GOOGLE MAPS TEMA OSCURO + 100% ANCHO EN MÓVIL */}
-        <div id="ubicacion" className="mx-auto mt-16 max-w-4xl">
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
+        <div
+          id="ubicacion"
+          className="mt-20 border-t border-white/[0.08] pt-16"
+        >
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#56b4e9]">
-                <MapPin className="h-3.5 w-3.5" />
-                Visítanos en Col. Obrera, CDMX
-              </p>
-              <h2 className="font-display mt-1 text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl">
+              <p className="as-kicker">Visítanos en Col. Obrera, CDMX</p>
+              <h2 className="font-display mt-2 text-2xl font-extrabold uppercase tracking-[-0.03em] text-[#f3eff2] sm:text-4xl">
                 <LiveText
                   id="map.company"
                   fallback="Arte Digital Impresión Digital y Pre-prensa"
                   label="Mapa · Nombre del taller"
                 />
               </h2>
-              <p className="mt-1 text-xs text-white/70">
+              <p className="mt-1.5 text-xs text-[#a9a2aa] sm:text-sm">
                 <LiveText
                   id="map.address"
                   fallback="José T. Cuellar 79A Local H, Col. Obrera, 06800, Cuauhtémoc, CDMX"
@@ -189,15 +201,15 @@ export function FaqMapScene() {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex rounded-full border border-white/15 bg-black/70 p-1 text-[11px]">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="inline-flex rounded-full border border-white/12 bg-[#131116] p-1 text-[11px]">
                 <button
                   type="button"
                   onClick={() => setMapMode("dark")}
-                  className={`rounded-full px-3 py-1 font-semibold transition ${
+                  className={`rounded-full px-3.5 py-1.5 font-semibold transition ${
                     mapMode === "dark"
-                      ? "bg-white text-black"
-                      : "text-white/70 hover:text-white"
+                      ? "bg-[#ea0053] text-white"
+                      : "text-[#a9a2aa] hover:text-white"
                   }`}
                 >
                   Mapa Oscuro
@@ -205,10 +217,10 @@ export function FaqMapScene() {
                 <button
                   type="button"
                   onClick={() => setMapMode("satellite")}
-                  className={`rounded-full px-3 py-1 font-semibold transition ${
+                  className={`rounded-full px-3.5 py-1.5 font-semibold transition ${
                     mapMode === "satellite"
-                      ? "bg-white text-black"
-                      : "text-white/70 hover:text-white"
+                      ? "bg-[#ea0053] text-white"
+                      : "text-[#a9a2aa] hover:text-white"
                   }`}
                 >
                   Satélite 3D
@@ -219,7 +231,7 @@ export function FaqMapScene() {
                 href={GOOGLE_MAPS_DIRECTIONS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="adba-spectrum-btn inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold text-white shadow-lg transition hover:brightness-110"
+                className="as-btn-primary inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold text-white"
               >
                 <Navigation className="h-3.5 w-3.5" />
                 <span>Cómo llegar</span>
@@ -227,8 +239,8 @@ export function FaqMapScene() {
             </div>
           </div>
 
-          <div className="w-full rounded-[26px] border border-white/20 bg-white/[0.06] p-2.5 shadow-[0_0_28px_-6px_rgba(86,180,233,0.35),0_24px_48px_-20px_rgba(0,0,0,0.85)]">
-            <div className="relative h-[280px] w-full overflow-hidden rounded-[18px] border border-white/14 bg-[#0b0d12] sm:h-[320px]">
+          <div className="w-full rounded-[24px] border border-white/[0.1] bg-[#131116] p-2.5 shadow-[0_28px_70px_-24px_rgba(0,0,0,0.9)]">
+            <div className="relative h-[280px] w-full overflow-hidden rounded-[18px] border border-white/10 bg-[#09080b] sm:h-[330px]">
               <div
                 style={
                   mapMode === "dark"
@@ -274,16 +286,16 @@ export function FaqMapScene() {
             </div>
 
             <div className="mt-2.5 grid gap-2 sm:grid-cols-3">
-              <div className="flex items-center gap-2 rounded-xl border border-white/12 bg-black/55 px-3.5 py-2.5 text-[11px] text-white/85">
-                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#56b4e9]" />
+              <div className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#09080b] px-3.5 py-2.5 text-xs text-[#f3eff2]/85">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#ff2e63]" />
                 <span>José T. Cuellar 79A Local H, Col. Obrera</span>
               </div>
-              <div className="flex items-center gap-2 rounded-xl border border-white/12 bg-black/55 px-3.5 py-2.5 text-[11px] text-white/85">
-                <Clock className="h-3.5 w-3.5 shrink-0 text-[#f7c624]" />
+              <div className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#09080b] px-3.5 py-2.5 text-xs text-[#f3eff2]/85">
+                <Clock className="h-3.5 w-3.5 shrink-0 text-[#ff2e63]" />
                 <span>Lun a Sáb · 09:00 a 19:00 hrs</span>
               </div>
-              <div className="flex items-center gap-2 rounded-xl border border-white/12 bg-black/55 px-3.5 py-2.5 text-[11px] text-white/85">
-                <Phone className="h-3.5 w-3.5 shrink-0 text-[#6bb34a]" />
+              <div className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#09080b] px-3.5 py-2.5 text-xs text-[#f3eff2]/85">
+                <Phone className="h-3.5 w-3.5 shrink-0 text-[#ff2e63]" />
                 <span>Tel / WhatsApp: 55 8393 8608</span>
               </div>
             </div>

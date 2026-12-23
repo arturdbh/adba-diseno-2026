@@ -3,10 +3,10 @@
 import React, { useEffect, useRef } from "react";
 
 /* ============================================================
-   BOUNCING LUMINOUS ORBS CANVAS — OPTIMIZADO GPU/BATERÍA
-   - Renderizado interno al 50% (75% menos carga GPU para gradientes suaves).
-   - Pausa automática cuando la pestaña está oculta (visibilitychange).
-   - Respeta prefers-reduced-motion dibujando un solo cuadro estático.
+   BOUNCING LUMINOUS ORBS CANVAS — PALETA ARTSTOCK ARMONIZADA
+   - Orbes tenues en tonos carmesí/vino/magenta/coral (#ea0053,
+     #6e1e2e, #c2306f, #ff2e63, #d64fd0) que armonizan con #09080b
+     sin competir con la lectura ni las cartas 3D.
    ============================================================ */
 
 interface Orb {
@@ -19,14 +19,12 @@ interface Orb {
   alpha: number;
 }
 
-const ADBA_ORB_SPECS = [
-  { color: "86, 180, 233", radius: 225, alpha: 0.34, vx: 1.55, vy: 1.15 },
-  { color: "124, 58, 237", radius: 255, alpha: 0.32, vx: -1.35, vy: 1.25 },
-  { color: "225, 29, 116", radius: 235, alpha: 0.3, vx: 1.45, vy: -1.2 },
-  { color: "245, 130, 32", radius: 215, alpha: 0.28, vx: -1.3, vy: -1.1 },
-  { color: "247, 198, 36", radius: 200, alpha: 0.26, vx: 1.2, vy: 1.35 },
-  { color: "107, 179, 74", radius: 220, alpha: 0.27, vx: -1.2, vy: 1.05 },
-  { color: "229, 37, 33", radius: 205, alpha: 0.26, vx: 1.25, vy: -1.3 },
+const ARTSTOCK_ORB_SPECS = [
+  { color: "234, 0, 83", radius: 240, alpha: 0.22, vx: 1.35, vy: 1.05 },
+  { color: "110, 30, 46", radius: 270, alpha: 0.26, vx: -1.2, vy: 1.15 },
+  { color: "194, 48, 111", radius: 230, alpha: 0.2, vx: 1.3, vy: -1.1 },
+  { color: "255, 46, 99", radius: 205, alpha: 0.16, vx: -1.15, vy: -1.0 },
+  { color: "214, 79, 208", radius: 215, alpha: 0.14, vx: 1.1, vy: 1.2 },
 ];
 
 const RENDER_SCALE = 0.5;
@@ -57,8 +55,8 @@ export function BouncingOrbsCanvas() {
     };
     resize();
 
-    const orbs: Orb[] = ADBA_ORB_SPECS.map((spec, idx) => ({
-      x: ((idx + 1) / (ADBA_ORB_SPECS.length + 1)) * width,
+    const orbs: Orb[] = ARTSTOCK_ORB_SPECS.map((spec, idx) => ({
+      x: ((idx + 1) / (ARTSTOCK_ORB_SPECS.length + 1)) * width,
       y: ((idx % 3) * 0.32 + 0.18) * height,
       vx: spec.vx * RENDER_SCALE,
       vy: spec.vy * RENDER_SCALE,
@@ -105,7 +103,7 @@ export function BouncingOrbsCanvas() {
         grad.addColorStop(0, `rgba(${orb.color}, ${orb.alpha})`);
         grad.addColorStop(
           0.45,
-          `rgba(${orb.color}, ${(orb.alpha * 0.5).toFixed(3)})`
+          `rgba(${orb.color}, ${(orb.alpha * 0.45).toFixed(3)})`
         );
         grad.addColorStop(1, `rgba(${orb.color}, 0)`);
 
@@ -117,7 +115,7 @@ export function BouncingOrbsCanvas() {
     };
 
     let lastTs = 0;
-    const FRAME_INTERVAL_MS = 33; // ~30fps: silky orbs, 50% less GPU backdrop-filter compositing
+    const FRAME_INTERVAL_MS = 33;
 
     const loop = (ts: number) => {
       if (!running) return;

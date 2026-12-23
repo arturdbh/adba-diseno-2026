@@ -1,18 +1,21 @@
 "use client";
 
 import React from "react";
+import { ArtStockIntro } from "@/components/ArtStockIntro";
 import { BouncingOrbsCanvas } from "@/components/BouncingOrbsCanvas";
 import { ScrollProgressBar } from "@/components/editorial/ScrollProgressBar";
 import { LivePromoBanner } from "@/components/LivePromoBanner";
 
 /* ============================================================
-   EXPERIENCE SHELL — NEGRO PROFUNDO (#000000) + ORBES OPTIMIZADOS
-   Incluye ScrollProgressBar + Cintillo Promocional en vivo.
+   EXPERIENCE SHELL — ARTSTOCK OBSIDIAN (#09080b) + ORBES SUTILES
+   Incluye ArtStockIntro (1 vez por sesión), ScrollProgressBar y
+   Cintillo Promocional editable en vivo.
    ============================================================ */
 
 export function ExperienceShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-[#000000] text-[#f5f5f7]">
+    <div className="relative min-h-screen overflow-x-clip bg-[#09080b] text-[#f3eff2]">
+      <ArtStockIntro />
       <ScrollProgressBar />
       <BouncingOrbsCanvas />
       <div className="relative z-10">

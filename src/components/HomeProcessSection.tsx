@@ -3,14 +3,17 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { CheckCircle2, Clock, FileCheck2, Sparkles } from "lucide-react";
+import { ScrollIlluminateText } from "@/components/ScrollIlluminateText";
 import { SplitText } from "@/components/editorial/SplitText";
 import { LiveText } from "@/context/SiteContentProvider";
 import { riseIn, stagger } from "@/lib/editorial-motion";
 
 /* ============================================================
-   CÓMO TRABAJAMOS — REEMPLAZA "ELIGE A DÓNDE IR" EN PORTADA
-   Evita repetir links ya presentes arriba y genera confianza
-   inmediata en 3 pasos claros + garantías reales de taller.
+   MANIFIESTO SCROLL + CÓMO TRABAJAMOS EN 3 PASOS (ESTILO ARTSTOCK)
+   - Frase de valor que se ilumina palabra por palabra al bajar.
+   - 3 pasos con numeración gigante contorneada (01, 02, 03) y
+     borde superior animado en magenta #ea0053.
+   - Mantiene 100% los IDs de LiveText editables desde /admin.
    ============================================================ */
 
 const STEPS = [
@@ -18,22 +21,16 @@ const STEPS = [
     num: "01",
     title: "Envías tu idea o archivo",
     text: "Mándanos tu logotipo, medidas o el paquete que te interesa por WhatsApp. Si tu logo trae fondo blanco o necesita revisión, lo validamos sin costo.",
-    accent: "#56b4e9",
-    glow: "rgba(86, 180, 233, 0.42)",
   },
   {
     num: "02",
     title: "Producción directa en taller",
     text: "Con 50% de anticipo ingresamos tu orden en prensa Konica Minolta, DTF UV 3D, DTF Textil o desarrollo web directo en nuestra planta de Col. Obrera.",
-    accent: "#e11d74",
-    glow: "rgba(225, 29, 116, 0.42)",
   },
   {
     num: "03",
     title: "Entrega lista en 24–48h",
     text: "Recoges directamente en nuestro local en Col. Obrera, CDMX o coordinamos entrega con el 50% restante al recibir tu trabajo terminado.",
-    accent: "#f7c624",
-    glow: "rgba(247, 198, 36, 0.42)",
   },
 ];
 
@@ -41,46 +38,80 @@ const GUARANTEES = [
   {
     icon: Clock,
     label: "Entregas 24–48h hábiles",
-    color: "#56b4e9",
   },
   {
     icon: FileCheck2,
     label: "Revisión de archivo sin costo",
-    color: "#6bb34a",
   },
   {
     icon: CheckCircle2,
     label: "Taller propio en Col. Obrera, CDMX",
-    color: "#f58220",
   },
   {
     icon: Sparkles,
     label: "50% anticipo · 50% al entregar",
-    color: "#e11d74",
   },
 ];
+
+function handleStepMove(e: React.PointerEvent<HTMLElement>) {
+  if (e.pointerType === "touch") return;
+  const el = e.currentTarget;
+  const rect = el.getBoundingClientRect();
+  el.style.setProperty("--lx", `${e.clientX - rect.left}px`);
+  el.style.setProperty("--ly", `${e.clientY - rect.top}px`);
+}
+
+function handleStepLeave(e: React.PointerEvent<HTMLElement>) {
+  const el = e.currentTarget;
+  el.style.setProperty("--lx", "-400px");
+  el.style.setProperty("--ly", "-400px");
+}
 
 export function HomeProcessSection() {
   const reduce = useReducedMotion() ?? false;
 
   return (
-    <section id="proceso" className="relative py-16 text-[#f5f5f7]">
+    <section
+      id="proceso"
+      className="relative border-t border-white/[0.08] py-20 text-[#f3eff2]"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* ARTSTOCK SCROLL-ILLUMINATING EDITORIAL STATEMENT */}
+        <ScrollIlluminateText
+          kicker="Por qué ADBA Diseño"
+          segments={[
+            {
+              text: "Tu negocio no necesita cinco proveedores distintos. Aquí",
+            },
+            {
+              text: "diseñas tu marca, imprimes en prensa profesional,",
+              accent: true,
+            },
+            {
+              text: "personalizas tus productos en DTF UV o Textil y lanzas tu",
+            },
+            {
+              text: "página web en un solo taller.",
+              accent: true,
+            },
+          ]}
+        />
+
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold text-[#f58220]">
+          <p className="as-kicker">
             <LiveText
               id="home.process.eyebrow"
               fallback="Así de simple trabajamos"
               label="Proceso · Etiqueta"
             />
           </p>
-          <div className="mt-1">
+          <div className="mt-2.5">
             <SplitText
               as="h2"
               by="word"
               each={0.045}
               text="De tu idea al producto terminado en 3 pasos."
-              className="font-display text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl"
+              className="font-display text-3xl font-extrabold uppercase tracking-[-0.035em] text-[#f3eff2] sm:text-5xl"
             />
           </div>
         </div>
@@ -90,29 +121,31 @@ export function HomeProcessSection() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
-          className="mt-8 grid gap-6 md:grid-cols-3"
+          className="mt-10 grid gap-5 md:grid-cols-3"
         >
           {STEPS.map((step) => (
             <motion.div
               key={step.num}
               variants={riseIn(reduce, 24, 0.8)}
-              style={{ "--card-glow": step.glow } as React.CSSProperties}
-              className="apple-glass rounded-[28px] p-6 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1"
+              onPointerMove={handleStepMove}
+              onPointerLeave={handleStepLeave}
+              className="as-spotlight-card relative overflow-hidden rounded-[22px] p-7"
             >
-              <span
-                className="font-display text-3xl font-bold"
-                style={{ color: step.accent }}
-              >
-                {step.num}
-              </span>
-              <h3 className="font-display mt-3 text-xl font-semibold text-white">
+              {/* Crimson top accent line */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#ea0053] via-[#ff2e63]/60 to-transparent"
+              />
+
+              <span className="as-step-num block">{step.num}</span>
+              <h3 className="font-display mt-4 text-xl font-bold tracking-[-0.02em] text-[#f3eff2]">
                 <LiveText
                   id={`home.process.step.${step.num}.title`}
                   fallback={step.title}
                   label={`Paso ${step.num} · Título`}
                 />
               </h3>
-              <p className="mt-2.5 text-xs leading-relaxed text-white/75 sm:text-sm">
+              <p className="mt-2.5 text-sm leading-relaxed text-[#a9a2aa]">
                 <LiveText
                   id={`home.process.step.${step.num}.text`}
                   fallback={step.text}
@@ -131,13 +164,15 @@ export function HomeProcessSection() {
           viewport={{ once: true, margin: "-8% 0px -8% 0px" }}
           className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
         >
-          {GUARANTEES.map(({ icon: Icon, label, color }) => (
+          {GUARANTEES.map(({ icon: Icon, label }) => (
             <motion.div
               key={label}
               variants={riseIn(reduce, 18, 0.7)}
-              className="apple-glass flex items-center gap-3 rounded-2xl px-4 py-3.5 text-xs font-semibold text-white"
+              className="flex items-center gap-3 rounded-2xl border border-white/[0.09] bg-[#131116] px-4 py-3.5 text-xs font-semibold text-[#f3eff2] transition hover:border-[#ea0053]/40"
             >
-              <Icon className="h-4 w-4 shrink-0" style={{ color }} />
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#ea0053]/30 bg-[#ea0053]/12 text-[#ff2e63]">
+                <Icon className="h-4 w-4" />
+              </span>
               <span>{label}</span>
             </motion.div>
           ))}
