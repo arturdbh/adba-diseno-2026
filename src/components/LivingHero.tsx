@@ -75,7 +75,7 @@ const DIRECT_SERVICES: {
     href: "/estados/impresion",
     image: "/images/svc3d-impresion-1.jpg",
     wa: "Hola ADBA ad [Impresión Digital] Quiero cotizar impresión Konica Minolta de 33 a 120 cm.",
-    accentHex: "#f0a347",
+    accentHex: "#ff2e63",
   },
   {
     id: "uv",
@@ -99,7 +99,7 @@ const DIRECT_SERVICES: {
     href: "/estados/textil",
     image: "/images/svc3d-textil-1.jpg",
     wa: "Hola ADBA ad [DTF Textil] Quiero cotizar playeras, gorras, mandiles o metros DTF.",
-    accentHex: "#ff7a59",
+    accentHex: "#ff4f9a",
   },
   {
     id: "promocionales",

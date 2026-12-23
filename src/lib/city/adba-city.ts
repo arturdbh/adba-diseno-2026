@@ -54,8 +54,8 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
     momentLabel: "Presencia Digital",
     subdomain: "web.adbadiseno.com",
     route: "/estados/web",
-    accent: "#56b4e9",
-    glowRgba: "rgba(86, 180, 233, 0.45)",
+    accent: "#ff2e63",
+    glowRgba: "rgba(234, 0, 83, 0.42)",
     question: "¿Quieres conseguir clientes?",
     heroHeadline: "Tu negocio generando clientes mientras trabajas.",
     heroSubtitle:
@@ -73,7 +73,7 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
         caption: "E-Commerce moderno listo para cobrar con tarjeta, Mercado Pago y envíos a todo México.",
       },
       {
-        src: "/images/rel-web-3.jpg",
+        src: "/images/svc3d-web-3.jpg",
         title: "Portales Corporativos + Asistente IA 24/7",
         caption: "Arquitectura web profesional con paneles interactivos y agente de inteligencia artificial.",
       },
@@ -112,8 +112,8 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
     momentLabel: "Konica Minolta 33–120 cm",
     subdomain: "impresion.adbadiseno.com",
     route: "/estados/impresion",
-    accent: "#f58220",
-    glowRgba: "rgba(245, 130, 32, 0.45)",
+    accent: "#ff2e63",
+    glowRgba: "rgba(234, 0, 83, 0.42)",
     question: "¿Necesitas impresión a todo color hasta 120 cm?",
     heroHeadline: "Impresión Digital Konica Minolta de 33 hasta 120 cm a todo color.",
     heroSubtitle:
@@ -131,7 +131,7 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
         caption: "Fidelidad fotográfica CMYK frente y vuelta con acabados profesionales.",
       },
       {
-        src: "/images/rel-impresion-3.jpg",
+        src: "/images/svc3d-impresion-3.jpg",
         title: "Pruebas de Color, Opalina y Etiquetas Adhesivas",
         caption: "Control exacto de color desde 1 prueba hasta tirajes urgentes en 24–48h.",
       },
@@ -170,8 +170,8 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
     momentLabel: "Relieve 3D",
     subdomain: "uv.adbadiseno.com",
     route: "/estados/uv",
-    accent: "#e11d74",
-    glowRgba: "rgba(225, 29, 116, 0.45)",
+    accent: "#ff4f9a",
+    glowRgba: "rgba(234, 0, 83, 0.42)",
     question: "¿Qué se llevan de tu marca?",
     heroHeadline: "Tu logo con relieve 3D en termos, tazas, plumas y rígidos.",
     heroSubtitle:
@@ -189,7 +189,7 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
         caption: "Personalización profesional en vasos, tazas y cilindros sin calor ni planchado.",
       },
       {
-        src: "/images/rel-uv-3.jpg",
+        src: "/images/svc3d-uv-3.jpg",
         title: "Plumas Metálicas, Acrílico y Libretas Ejecutivas",
         caption: "Planillas DTF UV listas para aplicar o artículos terminados en 24–48h.",
       },
@@ -228,8 +228,8 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
     momentLabel: "Ropa y Uniformes",
     subdomain: "textil.adbadiseno.com",
     route: "/estados/textil",
-    accent: "#e52521",
-    glowRgba: "rgba(229, 37, 33, 0.45)",
+    accent: "#ff2e63",
+    glowRgba: "rgba(234, 0, 83, 0.42)",
     question: "¿Qué representa tu equipo?",
     heroHeadline: "Playeras, sudaderas y gorras que no se agrietan.",
     heroSubtitle:
@@ -247,7 +247,7 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
         caption: "Tacto suave y resistencia real a decenas de lavadas en algodón o poliéster.",
       },
       {
-        src: "/images/rel-textil-3.jpg",
+        src: "/images/svc3d-textil-3.jpg",
         title: "Por Metro Lineal o Prenda Terminada",
         caption: "Transfer DTF listo para planchar o producción completa en playeras, gorras y mandiles.",
       },
@@ -286,8 +286,8 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
     momentLabel: "Identidad Visual",
     subdomain: "marca.adbadiseno.com",
     route: "/estados/marca",
-    accent: "#6bb34a",
-    glowRgba: "rgba(107, 179, 74, 0.45)",
+    accent: "#ff4f9a",
+    glowRgba: "rgba(234, 0, 83, 0.42)",
     question: "¿Cómo te recuerdan?",
     heroHeadline: "La gente forma una opinión antes de conocerte.",
     heroSubtitle:
@@ -305,7 +305,7 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
         caption: "Identidad impresa con acabados táctiles y calibración Pantone exacta.",
       },
       {
-        src: "/images/rel-marca-3.jpg",
+        src: "/images/svc3d-marca-3.jpg",
         title: "Sistemas Visuales para Redes Sociales",
         caption: "Plantillas y campañas coherentes para Instagram, Facebook y anuncios.",
       },
@@ -344,8 +344,8 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
     momentLabel: "Regalos Corporativos",
     subdomain: "promos.adbadiseno.com",
     route: "/estados/promocionales",
-    accent: "#f7c624",
-    glowRgba: "rgba(247, 198, 36, 0.45)",
+    accent: "#ff2e63",
+    glowRgba: "rgba(234, 0, 83, 0.42)",
     question: "¿Qué regalos representan tu marca?",
     heroHeadline: "Artículos promocionales que tus clientes sí conservan.",
     heroSubtitle:
@@ -363,7 +363,7 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
         caption: "Regalos corporativos de uso diario que mantienen tu marca presente.",
       },
       {
-        src: "/images/rel-promos-3.jpg",
+        src: "/images/svc3d-promos-3.jpg",
         title: "Plumas de Aluminio, Acrílicos y Regalos por Volumen",
         caption: "Precios preferenciales por mayoreo con entrega rápida en CDMX.",
       },
@@ -402,8 +402,8 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
     momentLabel: "Software y Hardware",
     subdomain: "pc.adbadiseno.com",
     route: "/estados/soporte",
-    accent: "#56b4e9",
-    glowRgba: "rgba(86, 180, 233, 0.45)",
+    accent: "#ff2e63",
+    glowRgba: "rgba(234, 0, 83, 0.42)",
     question: "¿Tu computadora está lenta o le faltan programas?",
     heroHeadline: "Reparación, programas y velocidad real para tu PC.",
     heroSubtitle:
@@ -416,12 +416,12 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
         caption: "Aceleración real de arranque, limpieza interna y cambio de pasta térmica.",
       },
       {
-        src: "/images/real-soporte-2.jpg",
+        src: "/images/svc3d-soporte-2.jpg",
         title: "Diagnóstico de Hardware y Placas Madre",
         caption: "Revisión técnica precisa para laptops y estaciones de trabajo.",
       },
       {
-        src: "/images/real-soporte-3.jpg",
+        src: "/images/svc3d-soporte-3.jpg",
         title: "Estaciones Optimizadas para Diseño y Arquitectura",
         caption: "Formateo limpio, paquetería lista para trabajar y eliminación de virus.",
       },
@@ -460,8 +460,8 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
     momentLabel: "Orientación",
     subdomain: "asesor.adbadiseno.com",
     route: "/estados/asesor",
-    accent: "#56b4e9",
-    glowRgba: "rgba(86, 180, 233, 0.45)",
+    accent: "#ff2e63",
+    glowRgba: "rgba(234, 0, 83, 0.42)",
     question: "¿No sabes por dónde empezar?",
     heroHeadline: "Cuéntanos tu idea. Te mostramos el camino.",
     heroSubtitle:

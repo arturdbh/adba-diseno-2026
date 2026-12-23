@@ -5,16 +5,13 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { Icon3D, Icon3DName, Icon3DVariant } from "@/components/Icon3D";
 
 /* ============================================================
-   PARALLAX HERO BANNER — CON ESCENARIO DE PERSONAJE 3D ANIMADO
-   - Cuando recibe characterImage (todas las páginas de servicio),
-     renderiza el escenario ArtStock (.mem-heroe):
-       * Izquierda: Kicker, título equilibrado, subtítulo y CTA.
-       * Derecha: Tarjeta oscura con silueta logo ADBA, rejilla de
-         puntos, destello diagonal, burbuja flotante y PERSONAJE 3D
-         recortado que sobresale por arriba y flota/respira con
-         inclinación 3D al mover el mouse.
-       * Fondo: foto sutil en parallax + silueta neón animada del logo
-         ADBA + partículas + rejilla 64px.
+   PARALLAX HERO BANNER — ESCENARIO ARTSTOCK CON CERO TRASLAPE
+   - La etiqueta superior (characterBubble) y la inferior (characterChip)
+     se ubican en flujo propio FUERA del marco del personaje: jamás
+     pueden tapar la cabeza, el rostro o las manos del personaje.
+   - Animación 3D orgánica (giro sutil de cabeza/mirada, balanceo,
+     respiración, halo giratorio y paneo Ken Burns en el fondo).
+   - Sin fondo perfilado del logo ADBA; deja brillar el circuito vivo.
    ============================================================ */
 
 export interface ParallaxHeroBannerProps {
@@ -46,7 +43,7 @@ export function ParallaxHeroBanner({
   badge,
   title,
   subtitle,
-  accentHex = "#ea0053",
+  accentHex = "#ff2e63",
   glowRgba = "rgba(234, 0, 83, 0.36)",
   icon3D,
   showLogo = false,
@@ -96,13 +93,13 @@ export function ParallaxHeroBanner({
           "--tinte": characterTintRgb,
         } as React.CSSProperties
       }
-      className={`relative overflow-hidden rounded-[30px] border border-white/[0.1] bg-[#09080b] shadow-[0_32px_90px_-30px_rgba(0,0,0,0.95)] ${
+      className={`relative overflow-hidden rounded-[30px] border border-white/[0.1] bg-[#09080b]/82 shadow-[0_32px_90px_-30px_rgba(0,0,0,0.95)] ${
         compact
           ? "min-h-[300px] sm:min-h-[340px]"
-          : "min-h-[380px] sm:min-h-[430px]"
+          : "min-h-[400px] sm:min-h-[450px]"
       }`}
     >
-      {/* Continuous Ken Burns + Scroll Parallax Background Photo */}
+      {/* Continuous Ken Burns + Scroll Parallax Background */}
       <motion.div
         style={{ y: imageY, scale: imageScale }}
         className="pointer-events-none absolute -inset-y-10 inset-x-0 will-change-transform"
@@ -115,22 +112,12 @@ export function ParallaxHeroBanner({
           fetchPriority="high"
           decoding="async"
           className={`as-svc-bg-drift h-full w-full object-cover object-center ${
-            characterImage ? "opacity-32" : "opacity-75"
+            characterImage ? "opacity-22" : "opacity-75"
           }`}
         />
       </motion.div>
 
-      {/* Ultra-Soft Moving ADBA Logo Silhouette + Grid + Particles */}
-      <div className="as-hero-portal opacity-40" aria-hidden="true">
-        <img
-          src="/images/adba-portal-logo.png"
-          alt=""
-          width={752}
-          height={438}
-          decoding="async"
-        />
-      </div>
-      <div className="as-particulas opacity-40" aria-hidden="true" />
+      <div className="as-particulas opacity-45" aria-hidden="true" />
       <div className="as-hero-grid" aria-hidden="true" />
       <div className="as-hero-frame" aria-hidden="true">
         <i />
@@ -142,7 +129,7 @@ export function ParallaxHeroBanner({
       {/* Atmospheric Scrims */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#09080b]/95 via-[#09080b]/75 to-[#09080b]/55"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#09080b]/96 via-[#09080b]/78 to-[#09080b]/60"
       />
       <div
         aria-hidden="true"
@@ -152,7 +139,7 @@ export function ParallaxHeroBanner({
         }}
       />
 
-      {/* Foreground Split Stage (Left Copy + Right Animated 3D Character) */}
+      {/* Foreground Split Stage */}
       <div
         className={`relative z-10 grid items-center gap-8 px-6 py-9 sm:px-10 sm:py-11 lg:px-12 ${
           characterImage ? "lg:grid-cols-12" : ""
@@ -211,9 +198,19 @@ export function ParallaxHeroBanner({
           ) : null}
         </div>
 
-        {/* Right Animated 3D Pop-Out Character Stage */}
+        {/* Right Animated 3D Character Stage — ZERO-OVERLAP STACKED FLOW */}
         {characterImage ? (
           <div className="as-svc-stage lg:col-span-5">
+            {/* Top pill lives in its own row ABOVE the character: IMPOSSIBLE to cover the face */}
+            {characterBubble ? (
+              <div className="relative z-10 mb-7 flex w-full max-w-[300px] justify-end">
+                <span className="as-svc-bubble-clean">
+                  <span className="as-live-dot" aria-hidden="true" />
+                  <span>{characterBubble}</span>
+                </span>
+              </div>
+            ) : null}
+
             <div
               className="as-svc-card-wrap"
               style={
@@ -234,25 +231,20 @@ export function ParallaxHeroBanner({
                   decoding="async"
                 />
               </div>
+            </div>
 
-              {characterBubble ? (
-                <span className="as-svc-bubble">
-                  <span className="as-live-dot" aria-hidden="true" />
-                  <span>{characterBubble}</span>
-                </span>
-              ) : null}
-
-              {characterChip ? (
-                <span className="as-svc-chip">
+            {/* Bottom chip lives cleanly BELOW the card: never covers props */}
+            {characterChip ? (
+              <div className="relative z-10 mt-3.5 flex w-full max-w-[300px] justify-center">
+                <span className="as-svc-chip-clean">
                   <span
-                    className="h-2 w-2 rounded-full"
-                    style={{ backgroundColor: `rgb(${characterTintRgb})` }}
+                    className="h-2 w-2 rounded-full bg-[#ff2e63] shadow-[0_0_8px_#ff2e63]"
                     aria-hidden="true"
                   />
                   <span>{characterChip}</span>
                 </span>
-              ) : null}
-            </div>
+              </div>
+            ) : null}
           </div>
         ) : null}
       </div>

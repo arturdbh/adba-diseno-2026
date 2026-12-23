@@ -48,7 +48,7 @@ const DECK_CARDS: DeckCardItem[] = [
     href: "/estados/impresion",
     image: "/images/char-impresion.png",
     alt: "Personaje 3D sacando impresiones a todo color de prensa digital Konica Minolta",
-    tinteRgb: "255 130 40",
+    tinteRgb: "234 0 83",
   },
   {
     id: "diseno",
@@ -81,7 +81,7 @@ const DECK_CARDS: DeckCardItem[] = [
     href: "/estados/uv",
     image: "/images/char-uv.png",
     alt: "Personaje 3D sosteniendo un termo negro con logotipo DTF UV en relieve 3D",
-    tinteRgb: "160 84 255",
+    tinteRgb: "214 79 208",
   },
   {
     id: "textil",
@@ -92,7 +92,7 @@ const DECK_CARDS: DeckCardItem[] = [
     href: "/estados/textil",
     image: "/images/char-textil.png",
     alt: "Personaje 3D sosteniendo una playera negra con estampado DTF Textil a todo color",
-    tinteRgb: "40 214 140",
+    tinteRgb: "255 46 99",
   },
 ];
 
@@ -180,17 +180,8 @@ export function ArtStockDeckHero() {
   };
 
   return (
-    <div className="as-hero rounded-[30px] border border-white/[0.08] bg-[#09080b]/88 px-4 sm:px-6">
-      {/* 100% ArtStock Layered Background: Moving ADBA Neon Logo Silhouette + Particles + Grid + Floor + Viewfinder + Glow */}
-      <div className="as-hero-portal" aria-hidden="true">
-        <img
-          src="/images/adba-portal-logo.png"
-          alt=""
-          width={752}
-          height={438}
-          decoding="async"
-        />
-      </div>
+    <div className="as-hero rounded-[30px] border border-white/[0.08] bg-[#09080b]/72 px-4 backdrop-blur-[2px] sm:px-6">
+      {/* 100% ArtStock Layered Background (SIN silueta ADBA): Particles + Grid + Perspective Floor + Viewfinder + Crimson Glow */}
       <div className="as-particulas" aria-hidden="true" />
       <div className="as-hero-grid" aria-hidden="true" />
       <div className="as-hero-floor" aria-hidden="true" />

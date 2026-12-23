@@ -200,31 +200,28 @@ export function AdbaAssistant() {
 
   return (
     <>
-      {/* Floating Dock Trigger — Solid Deep Obsidian (Zero Bleed-Through) */}
+      {/* Floating Dock Trigger — Unified ArtStock Obsidian + Crimson (#ea0053) */}
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls="adba-assistant-dialog"
-        className="adba-accent-ring fixed bottom-4 right-4 z-[65] flex items-center gap-2.5 rounded-2xl border border-white/22 bg-[#090c14] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_18px_50px_rgba(0,0,0,0.92)] transition hover:scale-[1.03] sm:bottom-6 sm:right-5 sm:py-3"
+        className="fixed bottom-4 right-4 z-[65] flex items-center gap-2.5 rounded-2xl border border-[#ea0053]/45 bg-[#131116] px-4 py-2.5 text-xs font-semibold text-[#f3eff2] shadow-[0_18px_50px_rgba(0,0,0,0.92),0_0_32px_-10px_rgba(234,0,83,0.55)] transition hover:scale-[1.03] hover:border-[#ff2e63] sm:bottom-6 sm:right-5 sm:py-3"
       >
-        <span
-          className="flex h-8 w-8 items-center justify-center rounded-xl text-[#050508]"
-          style={{ backgroundColor: "var(--adba-accent)" }}
-        >
+        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#ea0053] text-white shadow-[0_6px_18px_-4px_rgba(234,0,83,0.75)]">
           {open ? <X className="h-4 w-4" /> : <Compass className="h-4 w-4" />}
         </span>
         <div className="text-left">
           <span className="block leading-none">
             {open ? "Cerrar asesor" : assistantConfig.assistantName}
           </span>
-          <span className="mt-0.5 block text-[10px] font-normal text-slate-300">
+          <span className="mt-0.5 block text-[10px] font-normal text-[#a9a2aa]">
             {open ? "Ocultar ventana" : "Precios y cotizaciones"}
           </span>
         </div>
       </button>
 
-      {/* Expandable Assistant Drawer — responsive height for short viewports (iPhone SE / tablets) */}
+      {/* Expandable Assistant Drawer — Unified ArtStock Obsidian + Crimson */}
       <AnimatePresence>
         {open ? (
           <motion.div
@@ -235,24 +232,23 @@ export function AdbaAssistant() {
             initial={{ opacity: 0, y: 20, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
-            className="fixed bottom-20 right-4 z-[65] flex h-[min(520px,calc(100dvh-6rem))] max-h-[calc(100dvh-6rem)] w-[calc(100vw-2rem)] max-w-md flex-col overflow-hidden rounded-3xl border border-white/20 bg-[#080a10] shadow-[0_32px_95px_rgba(0,0,0,0.98)] sm:bottom-24 sm:right-6"
+            className="fixed bottom-20 right-4 z-[65] flex h-[min(520px,calc(100dvh-6rem))] max-h-[calc(100dvh-6rem)] w-[calc(100vw-2rem)] max-w-md flex-col overflow-hidden rounded-3xl border border-[#ea0053]/35 bg-[#09080b] shadow-[0_32px_95px_rgba(0,0,0,0.98),0_0_50px_-20px_rgba(234,0,83,0.45)] sm:bottom-24 sm:right-6"
           >
             {/* Header */}
-            <div className="border-b border-white/12 bg-[#0d1019] p-4">
+            <div className="border-b border-white/10 bg-[#131116] p-4">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <Compass
-                    className="h-5 w-5"
-                    style={{ color: "var(--adba-accent)" }}
-                  />
+                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#ea0053]/15 text-[#ff2e63] ring-1 ring-[#ea0053]/40">
+                    <Compass className="h-4 w-4" />
+                  </span>
                   <div>
                     <p
                       id="adba-assistant-title"
-                      className="font-display text-sm font-semibold text-white"
+                      className="font-display text-sm font-bold text-[#f3eff2]"
                     >
                       {assistantConfig.assistantName}
                     </p>
-                    <p className="text-[10px] text-slate-400">
+                    <p className="text-[10px] text-[#a9a2aa]">
                       Precios reales · Calculadora instantánea
                     </p>
                   </div>
@@ -262,14 +258,14 @@ export function AdbaAssistant() {
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Cerrar asesor"
-                  className="rounded-full bg-white/10 p-1.5 text-white/70 hover:bg-white/20 hover:text-white"
+                  className="rounded-full border border-white/10 bg-white/[0.05] p-1.5 text-white/70 transition hover:border-[#ea0053] hover:bg-[#ea0053] hover:text-white"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
               </div>
 
               {/* 3 Clean Capability Tabs (SIN Llamadas) */}
-              <div className="mt-3 grid grid-cols-3 gap-1 rounded-xl bg-white/[0.04] p-1 text-[11px]">
+              <div className="mt-3 grid grid-cols-3 gap-1 rounded-xl border border-white/[0.08] bg-[#09080b] p-1 text-[11px]">
                 {[
                   { id: "chat", label: "Precios & Chat", icon: Compass },
                   { id: "whatsapp", label: "WhatsApp", icon: MessageCircle },
@@ -282,10 +278,10 @@ export function AdbaAssistant() {
                       key={item.id}
                       type="button"
                       onClick={() => setTab(item.id as AssistantTab)}
-                      className={`flex items-center justify-center gap-1.5 rounded-lg py-1.5 font-medium transition ${
+                      className={`flex items-center justify-center gap-1.5 rounded-lg py-1.5 font-semibold transition ${
                         active
-                          ? "bg-white font-semibold text-[#050508]"
-                          : "text-slate-300 hover:text-white"
+                          ? "bg-[#ea0053] text-white shadow-[0_6px_18px_-6px_rgba(234,0,83,0.75)]"
+                          : "text-[#a9a2aa] hover:text-white"
                       }`}
                     >
                       <Icon className="h-3 w-3" />
@@ -302,8 +298,8 @@ export function AdbaAssistant() {
                 <div className="space-y-3">
                   {/* ONLY show activePromo if Artur explicitly configured one in /admin */}
                   {assistantConfig.activePromo.trim() ? (
-                    <div className="flex items-start gap-2 rounded-xl border border-[#f7c624]/30 bg-[#f7c624]/10 px-3 py-2 text-[11px] text-amber-100">
-                      <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#f7c624]" />
+                    <div className="flex items-start gap-2 rounded-xl border border-[#ea0053]/40 bg-[#ea0053]/12 px-3 py-2 text-[11px] text-[#f3eff2]">
+                      <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#ff2e63]" />
                       <span>{assistantConfig.activePromo}</span>
                     </div>
                   ) : null}
@@ -316,21 +312,16 @@ export function AdbaAssistant() {
                       }`}
                     >
                       {m.badge ? (
-                        <span className="mb-1 text-[10px] text-slate-400">
+                        <span className="font-mono-tech mb-1 text-[10px] uppercase tracking-wider text-[#a9a2aa]">
                           {m.badge}
                         </span>
                       ) : null}
                       <div
                         className={`max-w-[90%] whitespace-pre-line rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
                           m.sender === "user"
-                            ? "font-semibold text-[#050508]"
-                            : "border border-white/14 bg-[#121622] text-white"
+                            ? "bg-[#ea0053] font-semibold text-white shadow-[0_8px_22px_-8px_rgba(234,0,83,0.7)]"
+                            : "border border-white/10 bg-[#131116] text-[#f3eff2]"
                         }`}
-                        style={
-                          m.sender === "user"
-                            ? { backgroundColor: "var(--adba-accent)" }
-                            : undefined
-                        }
                       >
                         {m.text}
                       </div>
@@ -342,7 +333,7 @@ export function AdbaAssistant() {
 
               {tab === "whatsapp" ? (
                 <div className="space-y-4 text-xs">
-                  <p className="text-slate-300">
+                  <p className="text-[#a9a2aa]">
                     Envíanos tu cotización directo a nuestro WhatsApp (55 8393
                     8608):
                   </p>
@@ -350,7 +341,7 @@ export function AdbaAssistant() {
                   <div>
                     <label
                       htmlFor="adba-wa-qty-hint"
-                      className="text-[11px] font-semibold uppercase tracking-wider text-slate-300"
+                      className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#a9a2aa]"
                     >
                       Cantidad o detalle (opcional)
                     </label>
@@ -360,18 +351,18 @@ export function AdbaAssistant() {
                       value={qtyHint}
                       onChange={(e) => setQtyHint(e.target.value)}
                       placeholder="Ej. 30 termos DTF UV o paquete web"
-                      className="mt-1.5 w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2 text-xs text-white placeholder:text-slate-400 focus:outline-none"
+                      className="mt-1.5 w-full rounded-xl border border-white/12 bg-[#131116] px-3 py-2 text-xs text-white placeholder:text-[#a9a2aa]/60 focus:border-[#ea0053] focus:outline-none"
                     />
                   </div>
 
-                  <div className="rounded-2xl border border-white/15 bg-[#070910] p-3.5 leading-relaxed text-slate-200">
+                  <div className="rounded-2xl border border-white/10 bg-[#131116] p-3.5 leading-relaxed text-[#f3eff2]">
                     {smartWhatsAppText}
                   </div>
 
                   <button
                     type="button"
                     onClick={handleLaunchWhatsApp}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 text-xs font-bold text-[#042411] transition hover:brightness-110"
+                    className="as-btn-primary flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold text-white"
                   >
                     <MessageCircle className="h-4 w-4" />
                     <span>Enviar por WhatsApp</span>
@@ -381,20 +372,17 @@ export function AdbaAssistant() {
 
               {tab === "upload" ? (
                 <div className="space-y-4 text-xs">
-                  <p className="text-slate-300">
+                  <p className="text-[#a9a2aa]">
                     Valida al instante si tu logotipo o archivo está listo para
                     producción (AI, PDF, SVG, EPS, PSD o PNG 300 DPI).
                   </p>
 
-                  <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-white/20 bg-white/[0.02] p-6 text-center transition hover:border-white/40 hover:bg-white/[0.05]">
-                    <Upload
-                      className="h-6 w-6"
-                      style={{ color: "var(--adba-accent)" }}
-                    />
+                  <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-white/18 bg-[#131116] p-6 text-center transition hover:border-[#ea0053] hover:bg-[#19161c]">
+                    <Upload className="h-6 w-6 text-[#ff2e63]" />
                     <span className="font-semibold text-white">
                       Selecciona tu archivo de diseño
                     </span>
-                    <span className="text-[11px] text-slate-500">
+                    <span className="text-[11px] text-[#a9a2aa]">
                       Validación local instantánea · Máx. 50 MB
                     </span>
                     <input
@@ -408,12 +396,14 @@ export function AdbaAssistant() {
                     <div
                       className={`rounded-2xl border p-3.5 ${
                         uploadStatus.valid
-                          ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-200"
-                          : "border-rose-400/30 bg-rose-400/10 text-rose-200"
+                          ? "border-[#ea0053]/45 bg-[#ea0053]/12 text-[#f3eff2]"
+                          : "border-rose-400/35 bg-rose-500/12 text-rose-200"
                       }`}
                     >
                       <p className="font-semibold">{uploadStatus.fileName}</p>
-                      <p className="mt-1 text-[11px]">{uploadStatus.message}</p>
+                      <p className="mt-1 text-[11px] text-[#f3eff2]/85">
+                        {uploadStatus.message}
+                      </p>
                     </div>
                   ) : null}
                 </div>
@@ -422,7 +412,7 @@ export function AdbaAssistant() {
 
             {/* Footer Chat Input + Quick Chips */}
             {tab === "chat" ? (
-              <div className="border-t border-white/12 bg-[#0d1019] p-3">
+              <div className="border-t border-white/10 bg-[#131116] p-3">
                 <div className="mb-2 flex flex-wrap gap-1.5">
                   {[
                     "Precios Web",
@@ -438,7 +428,7 @@ export function AdbaAssistant() {
                       key={chip}
                       type="button"
                       onClick={() => handleSendMessage(chip)}
-                      className="rounded-full border border-white/18 bg-[#151a28] px-2.5 py-1 text-[10px] font-medium text-white/90 transition hover:border-[#56b4e9]/60 hover:bg-[#1d2538] hover:text-white"
+                      className="rounded-full border border-white/12 bg-[#19161c] px-2.5 py-1 text-[10px] font-medium text-[#f3eff2]/90 transition hover:border-[#ea0053] hover:bg-[#ea0053]/20 hover:text-white"
                     >
                       {chip}
                     </button>
@@ -455,13 +445,12 @@ export function AdbaAssistant() {
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
                     placeholder="Ej: ¿cuánto salen 20 termos? o 15 * 180"
-                    className="flex-1 rounded-xl border border-white/15 bg-white/[0.05] px-3 py-2 text-xs text-white placeholder:text-slate-400 focus:outline-none"
+                    className="flex-1 rounded-xl border border-white/12 bg-[#09080b] px-3 py-2 text-xs text-white placeholder:text-[#a9a2aa]/60 focus:border-[#ea0053] focus:outline-none"
                   />
                   <button
                     type="submit"
                     aria-label="Enviar mensaje"
-                    className="flex h-9 w-9 items-center justify-center rounded-xl text-[#050508]"
-                    style={{ backgroundColor: "var(--adba-accent)" }}
+                    className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#ea0053] text-white transition hover:bg-[#ff2e63]"
                   >
                     <Send className="h-4 w-4" />
                   </button>

@@ -108,21 +108,21 @@ const SERVICE_CHARACTER_MAP: Record<
   impresion: {
     image: "/images/char-impresion.png",
     alt: "Especialista 3D sacando impresiones a todo color de prensa Konica Minolta",
-    tintRgb: "255 130 40",
+    tintRgb: "234 0 83",
     bubble: "Konica 33–120 cm",
     chip: "Prensa Digital CMYK",
   },
   uv: {
     image: "/images/char-uv.png",
     alt: "Especialista 3D sosteniendo un termo negro personalizado con DTF UV relieve 3D",
-    tintRgb: "160 84 255",
+    tintRgb: "214 79 208",
     bubble: "Relieve 3D UV",
     chip: "Termos · Tazas · Rígidos",
   },
   textil: {
     image: "/images/char-textil.png",
     alt: "Especialista 3D mostrando una playera negra con estampado DTF Textil HD",
-    tintRgb: "40 214 140",
+    tintRgb: "255 46 99",
     bubble: "DTF Textil HD",
     chip: "Playeras · Gorras · Mandiles",
   },
@@ -136,7 +136,7 @@ const SERVICE_CHARACTER_MAP: Record<
   soporte: {
     image: "/images/char-soporte.png",
     alt: "Técnico 3D de soporte PC sosteniendo laptop y disco SSD NVMe",
-    tintRgb: "56 180 255",
+    tintRgb: "234 0 83",
     bubble: "SSD · RAM · Software",
     chip: "Diagnóstico en Taller",
   },
@@ -706,21 +706,21 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                   style={
                     {
                       "--card-glow": pkg.featured
-                        ? "rgba(225, 29, 116, 0.55)"
-                        : state.glowRgba,
+                        ? "rgba(234, 0, 83, 0.55)"
+                        : "rgba(234, 0, 83, 0.28)",
                     } as React.CSSProperties
                   }
-                  className={`apple-glass flex flex-col justify-between rounded-[28px] p-6 ${
-                    pkg.featured ? "border-white/40 ring-1 ring-[#56b4e9]/40" : ""
+                  className={`apple-glass flex flex-col justify-between rounded-[26px] p-6 ${
+                    pkg.featured ? "border-[#ea0053]/60 ring-1 ring-[#ea0053]/40" : ""
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider ${
+                        className={`font-mono-tech inline-flex items-center gap-1 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider ${
                           pkg.featured
-                            ? "adba-spectrum-btn text-white"
-                            : "border border-white/18 bg-black/55 text-[#56b4e9]"
+                            ? "as-btn-primary text-white"
+                            : "border border-[#ea0053]/35 bg-[#ea0053]/12 text-[#ff4f9a]"
                         }`}
                       >
                         {pkg.featured ? <Star className="h-3 w-3" /> : null}
@@ -732,7 +732,7 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                       </span>
                     </div>
 
-                    <h3 className="font-display mt-4 text-xl font-semibold text-white">
+                    <h3 className="font-display mt-4 text-xl font-bold text-[#f3eff2]">
                       <LiveText
                         id={`web.pkg.${pIdx}.name`}
                         fallback={pkg.name}
@@ -741,14 +741,14 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                     </h3>
 
                     <div className="mt-3 flex items-baseline gap-1.5">
-                      <span className="font-display text-3xl font-bold text-white">
+                      <span className="font-display text-3xl font-bold text-[#f3eff2]">
                         <LiveText
                           id={`web.pkg.${pIdx}.price`}
                           fallback={pkg.price}
                           label={`Paquete Web #${pIdx + 1} · Precio`}
                         />
                       </span>
-                      <span className="text-xs font-semibold text-[#56b4e9]">
+                      <span className="text-xs font-semibold text-[#ff2e63]">
                         <LiveText
                           id={`web.pkg.${pIdx}.currency`}
                           fallback={pkg.currency}
@@ -757,7 +757,7 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                       </span>
                     </div>
 
-                    <p className="mt-2 text-xs text-white/65">
+                    <p className="mt-2 text-xs text-[#a9a2aa]">
                       <LiveText
                         id={`web.pkg.${pIdx}.idealFor`}
                         fallback={pkg.idealFor}
@@ -766,13 +766,10 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                       />
                     </p>
 
-                    <ul className="mt-4 space-y-2 border-t border-white/10 pt-4 text-xs text-white/85">
+                    <ul className="mt-4 space-y-2 border-t border-white/10 pt-4 text-xs text-[#f3eff2]/85">
                       {pkg.features.map((feat) => (
                         <li key={feat} className="flex items-start gap-2">
-                          <CheckCircle2
-                            className="mt-0.5 h-3.5 w-3.5 shrink-0"
-                            style={{ color: state.accent }}
-                          />
+                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#ff2e63]" />
                           <span>{feat}</span>
                         </li>
                       ))}
@@ -784,10 +781,10 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                     onClick={() =>
                       handleStateWhatsApp(`${pkg.name} (${pkg.price} ${pkg.currency})`)
                     }
-                    className={`mt-6 flex w-full items-center justify-center gap-2 rounded-full py-3 text-xs font-bold transition hover:brightness-110 ${
+                    className={`mt-6 flex w-full items-center justify-center gap-2 rounded-full py-3 text-xs font-semibold transition ${
                       pkg.featured
-                        ? "adba-spectrum-btn text-white"
-                        : "bg-[#25D366] text-[#042411]"
+                        ? "as-btn-primary text-white"
+                        : "border border-[#ea0053]/50 bg-[#ea0053]/15 text-[#f3eff2] hover:bg-[#ea0053] hover:text-white"
                     }`}
                   >
                     <MessageCircle className="h-3.5 w-3.5" />
@@ -798,16 +795,16 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
             </div>
 
             {/* TRANSPARENT COMMERCIAL TERMS FOR WEB PACKAGES */}
-            <div className="mt-6 grid gap-3 rounded-[24px] border border-white/14 bg-black/55 p-5 text-xs text-white/75 md:grid-cols-3">
+            <div className="mt-6 grid gap-3 rounded-[24px] border border-white/10 bg-[#131116] p-5 text-xs text-[#a9a2aa] md:grid-cols-3">
               <div>
-                <p className="font-semibold text-white">Precios + IVA y pagos</p>
+                <p className="font-semibold text-[#f3eff2]">Precios + IVA y pagos</p>
                 <p className="mt-1 leading-relaxed">
                   Todos los paquetes son más IVA (facturación CFDI disponible).
                   Trabajamos con 50% de anticipo al iniciar y 50% al entregar.
                 </p>
               </div>
               <div>
-                <p className="font-semibold text-white">
+                <p className="font-semibold text-[#f3eff2]">
                   Renovación a partir del 2.º año
                 </p>
                 <p className="mt-1 leading-relaxed">
@@ -818,7 +815,7 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                 </p>
               </div>
               <div>
-                <p className="font-semibold text-white">
+                <p className="font-semibold text-[#f3eff2]">
                   Suscripciones de terceros
                 </p>
                 <p className="mt-1 leading-relaxed">
@@ -833,17 +830,14 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
             <div className="mt-10">
               <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
                 <div>
-                  <p
-                    className="text-xs font-semibold uppercase tracking-[0.18em]"
-                    style={{ color: state.accent }}
-                  >
+                  <p className="as-kicker">
                     Pólizas Opcionales · Continuidad y Seguridad
                   </p>
-                  <h3 className="font-display mt-1 text-2xl font-semibold text-white">
+                  <h3 className="font-display mt-2 text-2xl font-bold text-[#f3eff2]">
                     Mantenimiento y Soporte Web.
                   </h3>
                 </div>
-                <span className="text-xs text-white/65">
+                <span className="text-xs text-[#a9a2aa]">
                   Precios + IVA · Renovación de hosting y dominio del 2.º año se cotiza aparte
                 </span>
               </div>
@@ -855,27 +849,27 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                     style={
                       {
                         "--card-glow": plan.featured
-                          ? "rgba(86, 180, 233, 0.5)"
-                          : state.glowRgba,
+                          ? "rgba(234, 0, 83, 0.5)"
+                          : "rgba(234, 0, 83, 0.25)",
                       } as React.CSSProperties
                     }
                     className={`apple-glass flex flex-col justify-between rounded-[26px] p-6 ${
-                      plan.featured ? "border-white/35 ring-1 ring-[#56b4e9]/40" : ""
+                      plan.featured ? "border-[#ea0053]/60 ring-1 ring-[#ea0053]/40" : ""
                     }`}
                   >
                     <div>
                       <span
-                        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider ${
+                        className={`font-mono-tech inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider ${
                           plan.featured
-                            ? "adba-spectrum-btn text-white"
-                            : "border border-white/18 bg-black/55 text-[#56b4e9]"
+                            ? "as-btn-primary text-white"
+                            : "border border-[#ea0053]/35 bg-[#ea0053]/12 text-[#ff4f9a]"
                         }`}
                       >
                         <ShieldCheck className="h-3 w-3" />
                         {plan.tag}
                       </span>
 
-                      <h4 className="font-display mt-4 text-lg font-semibold text-white">
+                      <h4 className="font-display mt-4 text-lg font-bold text-[#f3eff2]">
                         <LiveText
                           id={`web.maint.${mIdx}.name`}
                           fallback={plan.name}
@@ -884,26 +878,26 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                       </h4>
 
                       <div className="mt-2.5 flex items-baseline gap-1.5">
-                        <span className="font-display text-3xl font-bold text-white">
+                        <span className="font-display text-3xl font-bold text-[#f3eff2]">
                           <LiveText
                             id={`web.maint.${mIdx}.price`}
                             fallback={plan.price}
                             label={`Mantenimiento #${mIdx + 1} · Precio`}
                           />
                         </span>
-                        <span className="text-xs font-semibold text-[#56b4e9]">
+                        <span className="text-xs font-semibold text-[#ff2e63]">
                           {plan.period}
                         </span>
                       </div>
-                      <p className="mt-1 text-[11px] font-medium text-emerald-300/90">
+                      <p className="mt-1 text-[11px] font-medium text-[#ff4f9a]">
                         {plan.annualNote}
                       </p>
-                      <p className="mt-2 text-xs text-white/65">{plan.idealFor}</p>
+                      <p className="mt-2 text-xs text-[#a9a2aa]">{plan.idealFor}</p>
 
-                      <ul className="mt-4 space-y-2 border-t border-white/10 pt-4 text-xs text-white/80">
+                      <ul className="mt-4 space-y-2 border-t border-white/10 pt-4 text-xs text-[#f3eff2]/85">
                         {plan.highlights.map((h) => (
                           <li key={h} className="flex items-start gap-2">
-                            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#ff2e63]" />
                             <span>{h}</span>
                           </li>
                         ))}
@@ -915,10 +909,10 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                       onClick={() =>
                         handleStateWhatsApp(`${plan.name} (${plan.price} ${plan.period})`)
                       }
-                      className={`mt-5 flex w-full items-center justify-center gap-2 rounded-full py-2.5 text-xs font-bold transition hover:brightness-110 ${
+                      className={`mt-5 flex w-full items-center justify-center gap-2 rounded-full py-2.5 text-xs font-semibold transition ${
                         plan.featured
-                          ? "adba-spectrum-btn text-white"
-                          : "bg-[#25D366] text-[#042411]"
+                          ? "as-btn-primary text-white"
+                          : "border border-[#ea0053]/50 bg-[#ea0053]/15 text-[#f3eff2] hover:bg-[#ea0053] hover:text-white"
                       }`}
                     >
                       <MessageCircle className="h-3.5 w-3.5" />
@@ -928,32 +922,32 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                 ))}
               </div>
 
-              {/* CLEAR SCOPE: WHAT IS INCLUDED VS NOT INCLUDED */}
+              {/* CLEAR SCOPE: WHAT IS INCLUDED VS NOT INCLUDED (UNIFIED ARTSTOCK PALETTE) */}
               <div className="mt-5 grid gap-5 md:grid-cols-2">
-                <div className="rounded-[24px] border border-emerald-400/25 bg-emerald-950/20 p-5">
-                  <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-300">
-                    <CheckCircle2 className="h-4 w-4 shrink-0" />
+                <div className="rounded-[24px] border border-[#ea0053]/30 bg-[#131116] p-5">
+                  <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#ff4f9a]">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#ea0053]" />
                     <span>Qué SÍ incluye el mantenimiento</span>
                   </p>
-                  <ul className="mt-3.5 space-y-2.5 text-xs leading-relaxed text-white/80">
+                  <ul className="mt-3.5 space-y-2.5 text-xs leading-relaxed text-[#f3eff2]/85">
                     {MAINTENANCE_INCLUDED.map((item) => (
                       <li key={item} className="flex items-start gap-2">
-                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#ff2e63]" />
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="rounded-[24px] border border-rose-400/25 bg-rose-950/20 p-5">
-                  <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-300">
-                    <XCircle className="h-4 w-4 shrink-0" />
+                <div className="rounded-[24px] border border-white/12 bg-[#131116] p-5">
+                  <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#a9a2aa]">
+                    <XCircle className="h-4 w-4 shrink-0 text-[#a9a2aa]" />
                     <span>Qué NO incluye (se cotiza aparte)</span>
                   </p>
-                  <ul className="mt-3.5 space-y-2.5 text-xs leading-relaxed text-white/80">
+                  <ul className="mt-3.5 space-y-2.5 text-xs leading-relaxed text-[#a9a2aa]">
                     {MAINTENANCE_EXCLUDED.map((item) => (
                       <li key={item} className="flex items-start gap-2">
-                        <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rose-400" />
+                        <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-white/40" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -1080,7 +1074,7 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                 <button
                   type="button"
                   onClick={() => handleStateWhatsApp(item.title)}
-                  className="mt-6 flex w-full items-center justify-center gap-2 rounded-full border border-white/18 bg-white/[0.08] px-4 py-2.5 text-xs font-semibold text-white transition hover:border-[#25D366] hover:bg-[#25D366]"
+                  className="mt-6 flex w-full items-center justify-center gap-2 rounded-full border border-[#ea0053]/45 bg-[#ea0053]/12 px-4 py-2.5 text-xs font-semibold text-[#f3eff2] transition hover:border-[#ea0053] hover:bg-[#ea0053] hover:text-white"
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
                   <span>Cotizar esta opción</span>

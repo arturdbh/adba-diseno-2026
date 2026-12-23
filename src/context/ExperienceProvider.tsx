@@ -490,20 +490,30 @@ export function ExperienceProvider({
     [sessionContext.visitorId, eventLog.length]
   );
 
-  // Keep unified pure deep black (#000000) across every page
+  // Keep unified ArtStock Obsidian + Crimson palette across every page
   useEffect(() => {
     const vars = experienceDirector.visualGenomeEngine.toCssVariables(
       profile.genome
     );
     const root = document.documentElement;
     for (const [k, v] of Object.entries(vars)) {
-      if (k === "--adba-base" || k === "--adba-surface" || k === "--adba-beam") {
+      if (
+        k === "--adba-base" ||
+        k === "--adba-surface" ||
+        k === "--adba-beam" ||
+        k === "--adba-accent" ||
+        k === "--adba-accent-secondary" ||
+        k === "--adba-glow"
+      ) {
         continue;
       }
       root.style.setProperty(k, v);
     }
-    root.style.setProperty("--adba-base", "#000000");
-    root.style.setProperty("--adba-surface", "#0b0b10");
+    root.style.setProperty("--adba-base", "#09080b");
+    root.style.setProperty("--adba-surface", "#131116");
+    root.style.setProperty("--adba-accent", "#ea0053");
+    root.style.setProperty("--adba-accent-secondary", "#ff2e63");
+    root.style.setProperty("--adba-glow", "rgba(234, 0, 83, 0.35)");
   }, [profile.genome]);
 
   const toggleAudio = useCallback(() => {
