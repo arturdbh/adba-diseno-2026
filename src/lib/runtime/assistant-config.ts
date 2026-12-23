@@ -32,28 +32,28 @@ export interface AssistantConfig {
 export const DEFAULT_ASSISTANT_CONFIG: AssistantConfig = {
   assistantName: "Asesor ADBA",
   greeting:
-    "Hola, soy el Asesor de ADBA Diseño. Pregúntame precios (ej. 'precio web', 'dtf uv', 'tarjetas') o dime cantidades (ej. '20 termos' o '5 metros dtf textil') y te hago la cuenta al instante.",
+    "¡Hola! Qué gusto saludarte 👋 Cuéntame qué proyecto tienes en mente — puedo darte precios al momento, hacerte cuentas (ej. '20 termos' o '5 metros dtf textil') o pasarte directo a WhatsApp con el equipo.",
   activePromo: "",
   hours: "Lunes a Sábado de 09:00 a 19:00 hrs.",
   address: "José T. Cuellar 79A Local H, Col. Obrera, 06800, CDMX.",
-  depositPolicy: "50% de anticipo al autorizar diseño y 50% contra entrega.",
+  depositPolicy: "50% de anticipo al autorizar tu diseño y 50% contra entrega.",
   deliveryTime: "24 a 48 horas hábiles en producción regular.",
   fallbackMessage:
-    "Para darte una cotización exacta de este trabajo especial, escríbenos directo por WhatsApp al 55 8393 8608 y te atendemos personalmente.",
+    "¡Con mucho gusto te ayudamos con ese proyecto! Como requiere revisar medidas o acabados especiales, dale clic aquí abajo y te atiendo personalmente en WhatsApp en unos minutos.",
   customRules: [
     {
       id: "rule-archivos",
       keywords: "formato, formatos, vector, vectores, png, pdf, dpi, resolucion, fondo blanco, archivo",
-      title: "Formatos de archivo aceptados",
+      title: "Formatos de archivo",
       answer:
-        "Recibimos vectores (AI, PDF, SVG, EPS) o PNG sin fondo a 300 DPI. Si tu imagen trae fondo blanco, nosotros te apoyamos a limpiarla o vectorizarla antes de producir.",
+        "¡Sin problema! Lo ideal es enviarnos tu archivo en vector (AI, PDF, SVG o EPS) o en PNG sin fondo a 300 DPI. Y si solo lo tienes en JPG o con fondo blanco, no te preocupes: aquí en el taller te ayudamos a limpiarlo o vectorizarlo antes de producir.",
     },
     {
       id: "rule-envios",
       keywords: "envio, envios, paqueteria, domicilio, uber flash",
       title: "Entregas y envíos",
       answer:
-        "Puedes recoger directo en nuestro taller en Col. Obrera, CDMX o coordinar envío por Uber Flash en CDMX y paquetería a todo México.",
+        "Puedes pasar a recoger directo a nuestro taller en Col. Obrera (CDMX), o si prefieres te lo mandamos por Uber Flash en CDMX o por paquetería a cualquier parte de México.",
     },
   ],
 };
@@ -399,10 +399,16 @@ function extractQuantity(segment: string): number | null {
   return Number.isFinite(qty) && qty > 0 && qty <= 100000 ? qty : null;
 }
 
+export interface SmartReplyWhatsappCta {
+  label: string;
+  prefill: string;
+}
+
 export interface SmartReplyResult {
   badge: string;
   text: string;
   escalateToHuman: boolean;
+  whatsappCta?: SmartReplyWhatsappCta;
 }
 
 export function resolveSmartAssistantReply(
@@ -418,6 +424,25 @@ export function resolveSmartAssistantReply(
       norm
     ) || /\b\d+\b/.test(norm);
 
+  // 0. Direct request to talk to a human / open WhatsApp
+  if (
+    /\b(hablar con|asesor humano|persona real|contactar|quiero whatsapp|ir a whatsapp|mandar mensaje|atencion personal)\b/.test(
+      norm
+    ) ||
+    /^(whatsapp|wa|contacto|cotizar)$/.test(norm)
+  ) {
+    return {
+      badge: "Atención Directa",
+      text: "¡Claro que sí! Dale clic al botón de abajo y te comunicas directo con nosotros por WhatsApp para revisar tu proyecto paso a paso.",
+      escalateToHuman: true,
+      whatsappCta: {
+        label: "Abrir WhatsApp ahora",
+        prefill:
+          "Hola ADBA Diseño, vengo de la página web y me gustaría platicar sobre un proyecto.",
+      },
+    };
+  }
+
   // 1. Check Admin Custom Rules FIRST (only bypass file-format rule if user is asking for prices/quantities)
   for (const rule of config.customRules || []) {
     if (rule.id === "rule-archivos" && hasPriceSignal) continue;
@@ -430,6 +455,14 @@ export function resolveSmartAssistantReply(
         badge: rule.title || config.assistantName,
         text: rule.answer,
         escalateToHuman: false,
+        whatsappCta:
+          rule.id === "rule-archivos"
+            ? {
+                label: "Enviar mi archivo por WhatsApp",
+                prefill:
+                  "Hola ADBA Diseño, quiero compartirles mi archivo/logo para revisar si está listo para producción.",
+              }
+            : undefined,
       };
     }
   }
@@ -440,14 +473,23 @@ export function resolveSmartAssistantReply(
     if (config.activePromo.trim()) {
       return {
         badge: "Promoción Vigente",
-        text: `${config.activePromo.trim()}\n\nEscríbenos por WhatsApp al 55 8393 8608 para aplicarla a tu pedido.`,
+        text: `¡Sí tenemos algo activo! ${config.activePromo.trim()}\n\nToca el botón de abajo y te la aplicamos directo en tu pedido.`,
         escalateToHuman: false,
+        whatsappCta: {
+          label: "Aplicar promoción por WhatsApp",
+          prefill: `Hola ADBA Diseño, me interesa aplicar la promoción vigente: "${config.activePromo.trim()}".`,
+        },
       };
     }
     return {
       badge: config.assistantName,
-      text: "Por el momento trabajamos con nuestros precios directos de taller (sin promociones adicionales vigentes). Si tu pedido es por volumen, podemos revisarte un precio especial por WhatsApp al 55 8393 8608.",
+      text: "Ahorita manejamos nuestros precios directos de taller (ya sin intermediarios). Pero si tienes un pedido por volumen, con gusto te armamos un precio especial aquí por WhatsApp.",
       escalateToHuman: false,
+      whatsappCta: {
+        label: "Pedir precio por volumen en WhatsApp",
+        prefill:
+          "Hola ADBA Diseño, tengo un pedido por volumen y me gustaría cotizar un precio especial.",
+      },
     };
   }
 
@@ -455,9 +497,13 @@ export function resolveSmartAssistantReply(
   const mathReply = tryDirectArithmetic(message);
   if (mathReply) {
     return {
-      badge: "Calculadora ADBA",
-      text: mathReply,
+      badge: "Cálculo rápido",
+      text: `Aquí tienes la cuenta:\n${mathReply}\n\nSi quieres que lo pasemos a una cotización formal o confirmar tu pedido, solo toca abajo.`,
       escalateToHuman: false,
+      whatsappCta: {
+        label: "Confirmar pedido en WhatsApp",
+        prefill: `Hola ADBA Diseño, estuve calculando un estimado (${message}) y me gustaría confirmar los detalles de mi pedido.`,
+      },
     };
   }
 
@@ -519,20 +565,28 @@ export function resolveSmartAssistantReply(
       )
       .join("\n");
 
+    const summaryForWa = lineItems
+      .map((li) => `${li.qty}x ${li.item.name}`)
+      .join(", ");
+
     const lines = [
-      "Estimado en vivo:",
+      "¡Listo! Aquí tienes tu estimado aproximado:",
       breakdown,
       wantsIva ? `• IVA (16%): ${formatMxn(iva)}` : null,
       `Total estimado: ${formatMxn(total)}${wantsIva ? " (IVA incluido)" : " (antes de IVA)"}`,
-      `Anticipo 50%: ${formatMxn(anticipo)} · 50% al entregar.`,
+      `Trabajamos con 50% de anticipo (${formatMxn(anticipo)}) y el resto al entregar.`,
       config.activePromo.trim() ? `Nota: ${config.activePromo.trim()}` : null,
-      "Si deseas ajustar volumen o confirmar tu orden, escríbenos por WhatsApp al 55 8393 8608.",
+      "¿Te late? Si quieres apartar fecha o ajustar cantidades, mándamelo directo por WhatsApp aquí abajo.",
     ].filter(Boolean);
 
     return {
-      badge: "Cálculo de Cotización",
+      badge: "Tu Estimado",
       text: lines.join("\n"),
       escalateToHuman: false,
+      whatsappCta: {
+        label: "Enviar este estimado por WhatsApp",
+        prefill: `Hola ADBA Diseño, me gustaría confirmar esta cotización: ${summaryForWa} (estimado ${formatMxn(total)}).`,
+      },
     };
   }
 
@@ -558,9 +612,14 @@ export function resolveSmartAssistantReply(
       summaryLines.push(`• ${cat}: ${sample}`);
     }
     return {
-      badge: "Lista de Precios ADBA",
-      text: `Precios de referencia por área:\n${summaryLines.join("\n")}\n\nEscribe el servicio (ej. "web", "dtf uv", "impresión", "termos") o una cantidad (ej. "20 termos") y te doy el desglose exacto.`,
+      badge: "Referencia de Precios",
+      text: `¡Claro! Te comparto un resumen rápido de nuestros servicios:\n${summaryLines.join("\n")}\n\nDime qué área te interesa (ej. "web", "dtf uv", "impresión" o "20 termos") y te doy el dato exacto o lo revisamos directo por WhatsApp.`,
       escalateToHuman: false,
+      whatsappCta: {
+        label: "Cotizar mi proyecto en WhatsApp",
+        prefill:
+          "Hola ADBA Diseño, estuve viendo sus servicios en la web y quiero cotizar un proyecto.",
+      },
     };
   }
 
@@ -606,8 +665,12 @@ export function resolveSmartAssistantReply(
 
       return {
         badge: `Precios · ${requestedCategory}`,
-        text: `Precios vigentes de ${requestedCategory}:\n${list}\n\nDime cuántas piezas o metros necesitas y te calculo el total al instante.`,
+        text: `¡Claro! Estos son nuestros precios vigentes en ${requestedCategory}:\n${list}\n\nSi quieres, dime cuántas piezas o metros necesitas y te saco el total aquí mismo, o mándame mensaje directo por WhatsApp.`,
         escalateToHuman: false,
+        whatsappCta: {
+          label: `Cotizar ${requestedCategory} por WhatsApp`,
+          prefill: `Hola ADBA Diseño, vi sus precios de ${requestedCategory} y me gustaría cotizar un pedido.`,
+        },
       };
     }
   }
@@ -622,8 +685,12 @@ export function resolveSmartAssistantReply(
       .join("\n");
     return {
       badge: "Precios ADBA",
-      text: `Precios vigentes en ADBA Diseño:\n${list}\n\nDime cuántas piezas o metros necesitas y te calculo el total al momento.`,
+      text: `Aquí tienes lo que encontré para ti:\n${list}\n\nDime cuántas piezas o metros necesitas y te hago la cuenta al momento, o lo vemos directo en WhatsApp.`,
       escalateToHuman: false,
+      whatsappCta: {
+        label: "Consultar en WhatsApp",
+        prefill: `Hola ADBA Diseño, me gustaría cotizar: "${message}".`,
+      },
     };
   }
 
@@ -631,39 +698,71 @@ export function resolveSmartAssistantReply(
   if (/\b(horario|horarios|hora|abren|cierran|sabado|domingo)\b/.test(norm)) {
     return {
       badge: "Horarios",
-      text: `Nuestro horario es: ${config.hours}\nUbicación: ${config.address}`,
+      text: `Te atendemos en horario de ${config.hours}\nEstamos en ${config.address} ¡Será un gusto recibirte!`,
       escalateToHuman: false,
+      whatsappCta: {
+        label: "Confirmar visita por WhatsApp",
+        prefill: "Hola ADBA Diseño, quisiera pasar al taller a ver un proyecto.",
+      },
     };
   }
 
   if (/\b(ubicacion|direccion|donde estan|donde quedan|mapa|obrera|local)\b/.test(norm)) {
     return {
       badge: "Ubicación",
-      text: `Estamos en ${config.address}\nHorario: ${config.hours}`,
+      text: `Nuestro taller está en ${config.address}\nHorario: ${config.hours}\nSi quieres te mando la ubicación directo por WhatsApp.`,
       escalateToHuman: false,
+      whatsappCta: {
+        label: "Pedir ubicación por WhatsApp",
+        prefill: "Hola ADBA Diseño, ¿me comparten su ubicación para pasar al taller?",
+      },
     };
   }
 
   if (/\b(anticipo|pago|pagos|transferencia|tiempo|entrega|tardan|factura)\b/.test(norm)) {
     return {
       badge: "Entregas y Pagos",
-      text: `• Forma de pago: ${config.depositPolicy}\n• Tiempo de entrega: ${config.deliveryTime}\n• Facturación CFDI disponible (+ IVA).`,
+      text: `Te platico cómo trabajamos:\n• Pagos: ${config.depositPolicy}\n• Entrega: ${config.deliveryTime}\n• Facturamos CFDI (+ IVA) si lo necesitas.\n\n¿Tienes fecha límite para tu proyecto? Escríbenos por WhatsApp y lo coordinamos.`,
       escalateToHuman: false,
+      whatsappCta: {
+        label: "Coordinar entrega en WhatsApp",
+        prefill: "Hola ADBA Diseño, necesito revisar tiempos de entrega para un proyecto.",
+      },
     };
   }
 
-  if (/^(hola|buenas|buenos dias|buenas tardes|buenas noches|hey|que tal)\b/.test(norm)) {
+  if (/\b(gracias|muchas gracias|te agradezco|excelente|perfecto|super|genial|ok|vale)\b/.test(norm)) {
     return {
       badge: config.assistantName,
-      text: "¡Hola! Pregúntame por precios de Páginas Web, Diseño Gráfico, Impresión Konica Minolta, DTF UV, DTF Textil, Promocionales o Soporte PC — o dime una cantidad (ej. '20 termos' o '5 metros dtf textil') y te hago la cuenta al instante.",
+      text: "¡Al contrario, para eso estamos! Cuando gustes dar el siguiente paso o enviarnos tu diseño, aquí te dejo el acceso directo a nuestro WhatsApp.",
+      escalateToHuman: false,
+      whatsappCta: {
+        label: "Ir a WhatsApp",
+        prefill: "Hola ADBA Diseño, vengo del chat de la página y quisiera continuar mi cotización.",
+      },
+    };
+  }
+
+  if (/^(hola|buenas|buenos dias|buenas tardes|buenas noches|hey|que tal|como estas)\b/.test(norm)) {
+    return {
+      badge: config.assistantName,
+      text: "¡Hola! Qué gusto tenerte por aquí 😊 ¿En qué te ayudo hoy? Puedo cotizarte Páginas Web, Diseño Gráfico, Impresión Digital, DTF UV, DTF Textil, Promocionales o Soporte PC. Si ya sabes cuántas piezas necesitas, dímelo y te hago la cuenta al instante.",
       escalateToHuman: false,
     };
   }
 
-  // 8. Honest fallback → escalate to Artur on WhatsApp ONLY for truly unknown custom requests
+  // 8. Honest, warm fallback → direct WhatsApp CTA button (no raw phone number)
+  const cleanFallback = config.fallbackMessage.includes("55 8393 8608")
+    ? DEFAULT_ASSISTANT_CONFIG.fallbackMessage
+    : config.fallbackMessage;
+
   return {
     badge: "Atención Personalizada",
-    text: config.fallbackMessage,
+    text: cleanFallback,
     escalateToHuman: true,
+    whatsappCta: {
+      label: "Hablar directo por WhatsApp",
+      prefill: `Hola ADBA Diseño, te escribo desde la página web sobre: "${message}". ¿Me ayudas a cotizarlo?`,
+    },
   };
 }

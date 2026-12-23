@@ -15,6 +15,7 @@ import {
   AssistantConfig,
   DEFAULT_ASSISTANT_CONFIG,
   resolveSmartAssistantReply,
+  SmartReplyWhatsappCta,
 } from "@/lib/runtime/assistant-config";
 import {
   DEFAULT_PRICE_CATALOG,
@@ -40,6 +41,7 @@ interface MiniMessage {
   sender: "user" | "assistant";
   badge?: string;
   text: string;
+  whatsappCta?: SmartReplyWhatsappCta;
 }
 
 export function AdbaAssistant() {
@@ -166,10 +168,20 @@ export function AdbaAssistant() {
         sender: "assistant",
         badge: result.badge,
         text: result.text,
+        whatsappCta: result.whatsappCta,
       },
     ]);
     setInput("");
     trackQuoteAction();
+  };
+
+  const handleOpenWhatsAppPrefill = (prefill: string) => {
+    trackWhatsappClick();
+    window.open(
+      `https://wa.me/525583938608?text=${encodeURIComponent(prefill)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
   };
 
   const handleChatSubmit = (e: React.FormEvent) => {
@@ -325,6 +337,19 @@ export function AdbaAssistant() {
                       >
                         {m.text}
                       </div>
+                      {m.sender === "assistant" && m.whatsappCta ? (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleOpenWhatsAppPrefill(m.whatsappCta!.prefill)
+                          }
+                          className="mt-2 inline-flex items-center gap-2 rounded-full bg-[#ea0053] px-3.5 py-2 text-[11px] font-semibold text-white shadow-[0_10px_24px_-8px_rgba(234,0,83,0.75)] transition hover:bg-[#ff2e63]"
+                        >
+                          <MessageCircle className="h-3.5 w-3.5 shrink-0" />
+                          <span>{m.whatsappCta.label}</span>
+                          <span aria-hidden="true">→</span>
+                        </button>
+                      ) : null}
                     </div>
                   ))}
                   <div ref={chatEndRef} />
@@ -334,8 +359,8 @@ export function AdbaAssistant() {
               {tab === "whatsapp" ? (
                 <div className="space-y-4 text-xs">
                   <p className="text-[#a9a2aa]">
-                    Envíanos tu cotización directo a nuestro WhatsApp (55 8393
-                    8608):
+                    Cuéntanos brevemente qué necesitas y te abrimos el chat
+                    directo de WhatsApp con el mensaje ya listo:
                   </p>
 
                   <div>

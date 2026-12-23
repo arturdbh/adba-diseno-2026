@@ -97,7 +97,7 @@ if (count($matches) > 0) {
         $total = $wantsIva ? $subtotal * 1.16 : $subtotal;
         $anticipo = $total * 0.5;
         $reply = sprintf(
-            "Estimado en vivo:\n• %s × %s ($%s c/u) = $%s MXN\n%sTotal estimado: $%s MXN\nAnticipo 50%%: $%s MXN.",
+            "¡Listo! Aquí tienes tu estimado aproximado:\n• %s × %s ($%s c/u) = $%s MXN\n%sTotal estimado: $%s MXN\nTrabajamos con 50%% de anticipo ($%s MXN) y el resto al entregar.",
             $qty,
             $top['name'],
             number_format($unitPrice, 0, '.', ','),
@@ -113,7 +113,7 @@ if (count($matches) > 0) {
                 'reply' => $reply,
                 'matchedPrices' => [$top],
                 'escalateToHuman' => false,
-                'whatsappUrl' => 'https://wa.me/525583938608?text=' . rawurlencode('Hola ADBA ad, coticé: ' . $message),
+                'whatsappUrl' => 'https://wa.me/525583938608?text=' . rawurlencode('Hola ADBA Diseño, estuve cotizando: ' . $message),
             ],
         ]);
     }
@@ -129,15 +129,15 @@ if (count($matches) > 0) {
         'ok' => true,
         'data' => [
             'source' => 'price_catalog',
-            'reply' => "Precios vigentes en ADBA Diseño:\n" . implode("\n", $lines) . "\n\nDime cantidad y te calculo el total al instante.",
+            'reply' => "¡Claro! Aquí tienes los precios vigentes:\n" . implode("\n", $lines) . "\n\nSi me dices cuántas piezas o metros necesitas, te saco el total aquí mismo o lo vemos directo en WhatsApp.",
             'matchedPrices' => $slice,
             'escalateToHuman' => false,
-            'whatsappUrl' => 'https://wa.me/525583938608?text=' . rawurlencode('Hola ADBA ad, consulté precios sobre: ' . $message),
+            'whatsappUrl' => 'https://wa.me/525583938608?text=' . rawurlencode('Hola ADBA Diseño, consulté precios sobre: ' . $message),
         ],
     ]);
 }
 
-$fallback = (string)($config['fallbackMessage'] ?? 'Gracias por escribir a ADBA Diseño (Col. Obrera, CDMX). Para darte una cotización exacta, te comunico directamente con Artur por WhatsApp al 55 8393 8608.');
+$fallback = (string)($config['fallbackMessage'] ?? '¡Con mucho gusto te ayudamos con ese proyecto! Como requiere revisar medidas o acabados especiales, dale clic aquí abajo y te atiendo personalmente en WhatsApp en unos minutos.');
 adba_json_response([
     'ok' => true,
     'data' => [
@@ -145,6 +145,6 @@ adba_json_response([
         'reply' => $fallback,
         'matchedPrices' => [],
         'escalateToHuman' => true,
-        'whatsappUrl' => 'https://wa.me/525583938608?text=' . rawurlencode('Hola ADBA ad, necesito cotización personalizada: ' . $message),
+        'whatsappUrl' => 'https://wa.me/525583938608?text=' . rawurlencode('Hola ADBA Diseño, te escribo desde la página web sobre: ' . $message),
     ],
 ]);

@@ -7,80 +7,23 @@ import {
   Check,
   ExternalLink,
   MessageCircle,
+  Sparkles,
 } from "lucide-react";
 
 /* ============================================================
    PORTAFOLIO INTERACTIVO DE PÁGINAS WEB — 5 SITIOS DEMO COMPLETOS
-   Cada botón "Abrir Sitio Demo" navega a una aplicación web real,
-   completa y funcional creada específicamente para cada paquete.
+   Integrado al lenguaje visual ArtStock (Obsidiana #131116 + Carmesí #ea0053).
+   Sin texto encimado sobre imágenes, sin acentos arcoíris ni botones verdes.
    ============================================================ */
-
-function parseHexColor(hex: string): [number, number, number] {
-  const clean = hex.replace("#", "").trim();
-  const full =
-    clean.length === 3
-      ? clean
-          .split("")
-          .map((c) => c + c)
-          .join("")
-      : clean;
-  return [
-    parseInt(full.slice(0, 2), 16) || 0,
-    parseInt(full.slice(2, 4), 16) || 0,
-    parseInt(full.slice(4, 6), 16) || 0,
-  ];
-}
-
-function channelLuminance(value: number): number {
-  const v = value / 255;
-  return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
-}
-
-function relativeLuminance(hex: string): number {
-  const [r, g, b] = parseHexColor(hex);
-  return (
-    0.2126 * channelLuminance(r) +
-    0.7152 * channelLuminance(g) +
-    0.0722 * channelLuminance(b)
-  );
-}
-
-function contrastRatio(a: string, b: string): number {
-  const la = relativeLuminance(a);
-  const lb = relativeLuminance(b);
-  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
-}
-
-function readableTextOn(background: string): string {
-  return contrastRatio(background, "#000000") >=
-    contrastRatio(background, "#ffffff")
-    ? "#000000"
-    : "#ffffff";
-}
-
-function readableAccentOnDark(accent: string): string {
-  let [r, g, b] = parseHexColor(accent);
-  for (let i = 0; i < 20; i++) {
-    const hex = `#${[r, g, b]
-      .map((v) => Math.round(v).toString(16).padStart(2, "0"))
-      .join("")}`;
-    if (contrastRatio(hex, "#000000") >= 4.5) return hex;
-    r += (255 - r) * 0.15;
-    g += (255 - g) * 0.15;
-    b += (255 - b) * 0.15;
-  }
-  return "#ffffff";
-}
 
 interface WebDemoProject {
   id: "inicial" | "wordpress" | "pyme_ia" | "tienda" | "medida";
+  num: string;
   href: string;
   packageName: string;
   price: string;
   clientName: string;
   domain: string;
-  accent: string;
-  glowRgba: string;
   coverImage: string;
   summary: string;
   interactiveTip: string;
@@ -90,14 +33,13 @@ interface WebDemoProject {
 const WEB_DEMOS: WebDemoProject[] = [
   {
     id: "inicial",
+    num: "01",
     href: "/demos/inicial",
     packageName: "Paquete Inicial / Emprendedor",
     price: "$3,500 + IVA",
     clientName: "Clínica Dental Sonrisa CDMX",
     domain: "sonrisacdmx.com",
-    accent: "#56b4e9",
-    glowRgba: "rgba(86, 180, 233, 0.45)",
-    coverImage: "/images/rel-web-1.jpg",
+    coverImage: "/images/svc3d-web-1.jpg",
     summary:
       "Landing page directa de 1 sección optimizada para móvil con selector de tratamientos y agendador real de citas.",
     interactiveTip: "Prueba agendar una cita real con folio automático",
@@ -105,14 +47,13 @@ const WEB_DEMOS: WebDemoProject[] = [
   },
   {
     id: "wordpress",
+    num: "02",
     href: "/demos/wordpress",
     packageName: "Gestor Autoadministrable WordPress",
     price: "$5,500 + IVA",
     clientName: "Noma Arquitectura & Remodelación",
     domain: "nomaarquitectura.com",
-    accent: "#6bb34a",
-    glowRgba: "rgba(107, 179, 74, 0.45)",
-    coverImage: "/images/rel-web-3.jpg",
+    coverImage: "/images/svc3d-asesor-1.jpg",
     summary:
       "Sitio autoadministrable con portafolio filtrable, blog SEO y modo editor CMS para cambiar textos sin programar.",
     interactiveTip: "Prueba el Editor CMS en vivo y el portafolio filtrable",
@@ -120,14 +61,13 @@ const WEB_DEMOS: WebDemoProject[] = [
   },
   {
     id: "pyme_ia",
+    num: "03",
     href: "/demos/pyme_ia",
     packageName: "Paquete Completo / Pyme Pro con IA",
     price: "$7,500 + IVA",
     clientName: "Café Aurora · Tostadores CDMX",
     domain: "cafeaurora.com",
-    accent: "#e11d74",
-    glowRgba: "rgba(225, 29, 116, 0.48)",
-    coverImage: "/images/rel-web-1.jpg",
+    coverImage: "/images/svc3d-marca-3.jpg",
     summary:
       "Sitio multi-sección de 5 pestañas con menú filtrable y Agente de Inteligencia Artificial en vivo 24/7.",
     interactiveTip: "Chatea en tiempo real con el Agente IA de Café Aurora",
@@ -135,14 +75,13 @@ const WEB_DEMOS: WebDemoProject[] = [
   },
   {
     id: "tienda",
+    num: "04",
     href: "/demos/tienda",
     packageName: "Tienda Virtual Pyme",
     price: "$10,500 + IVA",
     clientName: "Kova Streetwear MX",
     domain: "kovamx.com",
-    accent: "#f58220",
-    glowRgba: "rgba(245, 130, 32, 0.48)",
-    coverImage: "/images/rel-web-2.jpg",
+    coverImage: "/images/svc3d-web-2.jpg",
     summary:
       "Tienda en línea completa con buscador, tallas, carrito lateral, barra de envío gratis y cupón ADBA10.",
     interactiveTip: "Agrega prendas al carrito y aplica el cupón ADBA10",
@@ -150,14 +89,13 @@ const WEB_DEMOS: WebDemoProject[] = [
   },
   {
     id: "medida",
+    num: "05",
     href: "/demos/medida",
     packageName: "Shopify / Sistemas a Medida",
     price: "Desde $14,500 + IVA",
     clientName: "ReservaPro · Casa Aura Boutique Spa",
     domain: "reservapro.mx",
-    accent: "#7c3aed",
-    glowRgba: "rgba(124, 58, 237, 0.48)",
-    coverImage: "/images/rel-web-3.jpg",
+    coverImage: "/images/svc3d-web-3.jpg",
     summary:
       "Sistema web personalizado con motor de tarifas dinámico por suite, noches, huéspedes, extras y desglose fiscal.",
     interactiveTip: "Cotiza noches, suites y extras con cálculo de IVA en vivo",
@@ -167,7 +105,7 @@ const WEB_DEMOS: WebDemoProject[] = [
 
 export function WebPortfolioShowcase() {
   const handleQuoteDemo = (demo: WebDemoProject) => {
-    const msg = `Hola ADBA ad [Páginas Web] Vi el sitio demo "${demo.clientName}" del ${demo.packageName} (${demo.price}) y quiero una página similar para mi negocio.`;
+    const msg = `Hola ADBA Diseño, vi el sitio demo "${demo.clientName}" del ${demo.packageName} (${demo.price}) y me gustaría cotizar uno similar para mi negocio.`;
     window.open(
       `https://wa.me/525583938608?text=${encodeURIComponent(msg)}`,
       "_blank",
@@ -175,19 +113,25 @@ export function WebPortfolioShowcase() {
     );
   };
 
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
+  };
+
   return (
-    <section className="mt-14">
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <section className="mt-16">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#56b4e9]">
+          <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.2em] text-[#ff2e63]">
             Portafolio Funcional · 5 Sitios Demo Reales
           </p>
-          <h2 className="font-display mt-1 text-2xl font-semibold text-white sm:text-3xl">
+          <h2 className="font-display mt-1.5 text-2xl font-extrabold tracking-tight text-[#f3eff2] sm:text-3xl">
             Abre y navega un sitio completo por cada paquete.
           </h2>
         </div>
-        <span className="text-xs text-white/60">
-          Todos los sitios demo son 100% interactivos (agenda, carrito, IA y cotizador)
+        <span className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#a9a2aa]">
+          100% interactivos · Agenda, carrito, IA y cotizador
         </span>
       </div>
 
@@ -195,75 +139,71 @@ export function WebPortfolioShowcase() {
         {WEB_DEMOS.map((demo) => (
           <div
             key={demo.id}
-            style={{ "--card-glow": demo.glowRgba } as React.CSSProperties}
-            className="apple-glass group flex flex-col justify-between overflow-hidden rounded-[28px] transition duration-300 hover:-translate-y-1.5"
+            onPointerMove={handlePointerMove}
+            className="as-spotlight-card group flex flex-col justify-between overflow-hidden rounded-[22px] border border-white/[0.08] bg-[#131116] transition duration-300 hover:-translate-y-1 hover:border-[#ea0053]/45"
           >
             <div>
-              {/* Browser Chrome Header */}
-              <div className="flex items-center justify-between border-b border-white/10 bg-black/60 px-4 py-2.5">
-                <div className="flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+              {/* Top Meta Strip (clean monospace, zero fake browser traffic lights) */}
+              <div className="flex items-center justify-between gap-2 border-b border-white/[0.07] bg-[#0d0b10] px-4 py-2.5">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="font-mono-tech text-[10px] font-bold tracking-[0.14em] text-[#ff2e63]">
+                    {demo.num}
+                  </span>
+                  <span className="truncate font-mono-tech text-[10px] text-[#a9a2aa]">
+                    {demo.domain}
+                  </span>
                 </div>
-                <span className="font-mono text-[10px] text-white/55">
-                  https://{demo.domain}
-                </span>
-                <span
-                  className="rounded-full px-2 py-0.5 text-[9px] font-bold"
-                  style={{
-                    backgroundColor: demo.accent,
-                    color: readableTextOn(demo.accent),
-                  }}
-                >
+                <span className="shrink-0 rounded-full border border-[#ea0053]/40 bg-[#ea0053]/15 px-2.5 py-0.5 font-mono-tech text-[10px] font-bold text-[#ff7096]">
                   {demo.price}
                 </span>
               </div>
 
-              <Link href={demo.href} className="block">
-                <div className="relative h-44 overflow-hidden bg-black">
-                  <img
-                    src={demo.coverImage}
-                    alt={demo.clientName}
-                    width={1200}
-                    height={675}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-105 group-hover:opacity-100"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent" />
-                  <div className="absolute bottom-3 left-4 right-4">
-                    <span
-                      className="text-[10px] font-bold uppercase tracking-wider"
-                      style={{ color: readableAccentOnDark(demo.accent) }}
-                    >
-                      {demo.packageName}
-                    </span>
-                    <h3 className="font-display mt-0.5 flex items-center gap-1 text-lg font-semibold text-white">
-                      <span>{demo.clientName}</span>
-                      <ArrowUpRight className="h-4 w-4 shrink-0 opacity-75 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </h3>
-                  </div>
-                </div>
+              {/* Clean 16:10 3D Preview — ZERO text overlapped on top */}
+              <Link
+                href={demo.href}
+                className="relative block aspect-[16/10] w-full overflow-hidden bg-[#09080b]"
+              >
+                <img
+                  src={demo.coverImage}
+                  alt={`${demo.clientName} — ${demo.packageName}`}
+                  width={960}
+                  height={600}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
+                />
+                <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#09080b]/80 text-[#f3eff2] backdrop-blur-md transition group-hover:border-[#ea0053] group-hover:bg-[#ea0053] group-hover:text-white">
+                  <ArrowUpRight className="h-4 w-4" />
+                </span>
               </Link>
 
-              <div className="p-5 pb-3">
-                <p className="text-xs leading-relaxed text-white/75">
+              {/* Dedicated Editorial Card Body below image */}
+              <div className="p-5 pb-4">
+                <p className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.14em] text-[#ff2e63]">
+                  {demo.packageName}
+                </p>
+                <Link href={demo.href} className="mt-1 block">
+                  <h3 className="font-display text-lg font-bold tracking-tight text-[#f3eff2] transition group-hover:text-white">
+                    {demo.clientName}
+                  </h3>
+                </Link>
+
+                <p className="mt-2 text-xs leading-relaxed text-[#a9a2aa]">
                   {demo.summary}
                 </p>
-                <p
-                  className="mt-2.5 text-[11px] font-semibold"
-                  style={{ color: readableAccentOnDark(demo.accent) }}
-                >
-                  ★ {demo.interactiveTip}
+
+                <p className="mt-3 flex items-center gap-1.5 text-[11px] font-medium text-[#f3eff2]/90">
+                  <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#ff2e63]" />
+                  <span>{demo.interactiveTip}</span>
                 </p>
-                <div className="mt-3 flex flex-wrap gap-1.5">
+
+                <div className="mt-3.5 flex flex-wrap gap-1.5">
                   {demo.highlights.map((h) => (
                     <span
                       key={h}
-                      className="inline-flex items-center gap-1 rounded-full border border-white/14 bg-white/[0.06] px-2.5 py-0.5 text-[10px] font-medium text-white/85"
+                      className="inline-flex items-center gap-1 rounded-full border border-white/[0.09] bg-[#19161c] px-2.5 py-0.5 text-[10px] font-medium text-[#f3eff2]/85"
                     >
-                      <Check className="h-2.5 w-2.5 text-emerald-400" />
+                      <Check className="h-2.5 w-2.5 text-[#ff2e63]" />
                       {h}
                     </span>
                   ))}
@@ -271,22 +211,23 @@ export function WebPortfolioShowcase() {
               </div>
             </div>
 
-            <div className="flex items-center gap-2 border-t border-white/10 p-5 pt-3.5">
+            {/* Unified ArtStock Action Bar */}
+            <div className="flex items-center gap-2 border-t border-white/[0.07] bg-[#0f0d13] p-4">
               <Link
                 href={demo.href}
-                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-white px-4 py-2.5 text-xs font-bold text-black transition hover:brightness-95"
+                className="as-btn-primary inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold text-white"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
-                <span>Abrir Sitio Demo</span>
+                <span>Abrir Demo</span>
               </Link>
 
               <button
                 type="button"
                 onClick={() => handleQuoteDemo(demo)}
-                className="inline-flex items-center justify-center gap-1 rounded-full bg-[#25D366] px-3.5 py-2.5 text-xs font-bold text-[#042411] transition hover:brightness-110"
-                title="Cotizar un sitio como este"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/14 bg-[#19161c] px-3.5 py-2.5 text-xs font-semibold text-[#f3eff2] transition hover:border-[#ea0053] hover:bg-[#ea0053]/15 hover:text-white"
+                title="Cotizar un sitio como este por WhatsApp"
               >
-                <MessageCircle className="h-3.5 w-3.5" />
+                <MessageCircle className="h-3.5 w-3.5 text-[#ff2e63]" />
                 <span>Cotizar</span>
               </button>
             </div>
