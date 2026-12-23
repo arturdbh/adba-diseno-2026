@@ -90,7 +90,7 @@ export function FaqMapScene() {
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:sticky lg:top-24 lg:col-span-5">
             <p className="as-kicker">Preguntas y Respuestas</p>
-            <h2 className="font-display mt-3 text-3xl font-extrabold uppercase leading-[0.96] tracking-[-0.035em] text-[#f3eff2] sm:text-5xl">
+            <h2 className="font-display mt-2.5 text-2xl font-extrabold uppercase leading-[1.02] tracking-[-0.03em] text-[#f3eff2] sm:text-3xl lg:text-[2.35rem]">
               <LiveText
                 id="home.faq.title"
                 fallback="Resuelve tus dudas en segundos."
@@ -185,7 +185,7 @@ export function FaqMapScene() {
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="as-kicker">Visítanos en Col. Obrera, CDMX</p>
-              <h2 className="font-display mt-2 text-2xl font-extrabold uppercase tracking-[-0.03em] text-[#f3eff2] sm:text-4xl">
+              <h2 className="font-display mt-2 text-xl font-extrabold uppercase tracking-[-0.025em] text-[#f3eff2] sm:text-3xl">
                 <LiveText
                   id="map.company"
                   fallback="Arte Digital Impresión Digital y Pre-prensa"

@@ -111,7 +111,7 @@ export function HomeProcessSection() {
               by="word"
               each={0.045}
               text="De tu idea al producto terminado en 3 pasos."
-              className="font-display text-3xl font-extrabold uppercase tracking-[-0.035em] text-[#f3eff2] sm:text-5xl"
+              className="font-display text-2xl font-extrabold uppercase tracking-[-0.03em] text-[#f3eff2] sm:text-3xl lg:text-[2.35rem]"
             />
           </div>
         </div>

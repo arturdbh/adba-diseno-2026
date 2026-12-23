@@ -3,13 +3,14 @@
 import React from "react";
 import { ArtStockIntro } from "@/components/ArtStockIntro";
 import { BouncingOrbsCanvas } from "@/components/BouncingOrbsCanvas";
+import { CursorGlow } from "@/components/CursorGlow";
 import { ScrollProgressBar } from "@/components/editorial/ScrollProgressBar";
 import { LivePromoBanner } from "@/components/LivePromoBanner";
 
 /* ============================================================
-   EXPERIENCE SHELL — ARTSTOCK OBSIDIAN (#09080b) + ORBES SUTILES
-   Incluye ArtStockIntro (1 vez por sesión), ScrollProgressBar y
-   Cintillo Promocional editable en vivo.
+   EXPERIENCE SHELL — ARTSTOCK OBSIDIAN (#09080b) + 100% EFECTOS
+   Incluye ArtStockIntro, CursorGlow reactivo, ScrollProgressBar,
+   Orbes armonizados y Cintillo Promocional editable en vivo.
    ============================================================ */
 
 export function ExperienceShell({ children }: { children: React.ReactNode }) {
@@ -18,6 +19,7 @@ export function ExperienceShell({ children }: { children: React.ReactNode }) {
       <ArtStockIntro />
       <ScrollProgressBar />
       <BouncingOrbsCanvas />
+      <CursorGlow />
       <div className="relative z-10">
         <LivePromoBanner />
         {children}

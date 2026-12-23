@@ -81,7 +81,7 @@ export function ScrollIlluminateText({
   return (
     <div ref={containerRef} className="mb-14 max-w-4xl">
       <p className="as-kicker">{kicker}</p>
-      <p className="font-display mt-5 text-2xl font-bold leading-[1.16] tracking-[-0.03em] sm:text-4xl lg:text-[2.85rem]">
+      <p className="font-display mt-4 text-xl font-bold leading-[1.2] tracking-[-0.025em] sm:text-2xl lg:text-[2.15rem]">
         {words.map((item, idx) => {
           const start = idx / words.length;
           const end = Math.min(1, start + 1.6 / words.length);

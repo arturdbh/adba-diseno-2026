@@ -81,6 +81,74 @@ const SPACE_ICON_MAP: Record<
   asesor: { name: "compass", variant: "spectrum" },
 };
 
+const SERVICE_CHARACTER_MAP: Record<
+  CityStateId,
+  {
+    image: string;
+    alt: string;
+    tintRgb: string;
+    bubble: string;
+    chip: string;
+  }
+> = {
+  marca: {
+    image: "/images/char-diseno.png",
+    alt: "Diseñador gráfico 3D de ADBA con tableta y lápiz digital",
+    tintRgb: "255 64 170",
+    bubble: "Vectores · Pantone",
+    chip: "Identidad y Branding",
+  },
+  web: {
+    image: "/images/char-web.png",
+    alt: "Diseñador web 3D de ADBA con laptop e interfaces digitales",
+    tintRgb: "234 0 83",
+    bubble: "5 Paquetes + IVA",
+    chip: "Dominio y Hosting 1er Año",
+  },
+  impresion: {
+    image: "/images/char-impresion.png",
+    alt: "Especialista 3D sacando impresiones a todo color de prensa Konica Minolta",
+    tintRgb: "255 130 40",
+    bubble: "Konica 33–120 cm",
+    chip: "Prensa Digital CMYK",
+  },
+  uv: {
+    image: "/images/char-uv.png",
+    alt: "Especialista 3D sosteniendo un termo negro personalizado con DTF UV relieve 3D",
+    tintRgb: "160 84 255",
+    bubble: "Relieve 3D UV",
+    chip: "Termos · Tazas · Rígidos",
+  },
+  textil: {
+    image: "/images/char-textil.png",
+    alt: "Especialista 3D mostrando una playera negra con estampado DTF Textil HD",
+    tintRgb: "40 214 140",
+    bubble: "DTF Textil HD",
+    chip: "Playeras · Gorras · Mandiles",
+  },
+  promocionales: {
+    image: "/images/char-promos.png",
+    alt: "Especialista 3D sosteniendo taza y libreta promocional personalizada",
+    tintRgb: "234 0 83",
+    bubble: "Con tu logotipo",
+    chip: "Entregas 24–48h CDMX",
+  },
+  soporte: {
+    image: "/images/char-soporte.png",
+    alt: "Técnico 3D de soporte PC sosteniendo laptop y disco SSD NVMe",
+    tintRgb: "56 180 255",
+    bubble: "SSD · RAM · Software",
+    chip: "Diagnóstico en Taller",
+  },
+  asesor: {
+    image: "/images/char-web.png",
+    alt: "Asesor digital 3D de ADBA Diseño",
+    tintRgb: "234 0 83",
+    bubble: "Precios al instante",
+    chip: "Asesor ADBA 24/7",
+  },
+};
+
 interface EditorialSummary {
   eyebrow: string;
   headline: string;
@@ -481,7 +549,7 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
   return (
     <main className="relative pb-20 pt-6 text-[#f5f5f7]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* IMPACTFUL SCROLL-PARALLAX HERO IMAGE DEDICATED TO THIS SERVICE */}
+        {/* ARTSTOCK ANIMATED 3D CHARACTER HERO DEDICATED TO THIS SERVICE */}
         <ParallaxHeroBanner
           image={state.image}
           imageAlt={state.name}
@@ -489,8 +557,13 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
           imageHeight={675}
           icon3D={iconMeta}
           badge={`${state.name} · ${promoPackage.localOfferBadge}`}
-          accentHex={state.accent}
-          glowRgba={state.glowRgba}
+          accentHex="#ff2e63"
+          glowRgba="rgba(234, 0, 83, 0.36)"
+          characterImage={SERVICE_CHARACTER_MAP[stateId].image}
+          characterAlt={SERVICE_CHARACTER_MAP[stateId].alt}
+          characterTintRgb={SERVICE_CHARACTER_MAP[stateId].tintRgb}
+          characterBubble={SERVICE_CHARACTER_MAP[stateId].bubble}
+          characterChip={SERVICE_CHARACTER_MAP[stateId].chip}
           title={
             <LiveText
               id={`state.${stateId}.heroHeadline`}
@@ -510,8 +583,7 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
             <button
               type="button"
               onClick={() => handleStateWhatsApp()}
-              className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-bold text-black shadow-lg transition hover:brightness-110 sm:text-sm"
-              style={{ backgroundColor: state.accent }}
+              className="as-btn-primary inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 py-2.5 text-xs font-semibold text-white sm:text-sm"
             >
               <MessageCircle className="h-4 w-4" />
               <span>Cotizar {state.name}</span>
@@ -524,19 +596,16 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
         <section className="mt-12">
           <div
             style={{ "--card-glow": state.glowRgba } as React.CSSProperties}
-            className="apple-glass rounded-[30px] p-6 sm:p-10"
+            className="apple-glass rounded-[28px] p-6 sm:p-9"
           >
-            <p
-              className="text-xs font-semibold uppercase tracking-[0.18em]"
-              style={{ color: state.accent }}
-            >
+            <p className="as-kicker">
               <LiveText
                 id={`state.${stateId}.summaryEyebrow`}
                 fallback={summary.eyebrow}
                 label={`Resumen ${state.name} · Etiqueta`}
               />
             </p>
-            <h2 className="font-display mt-2 text-2xl font-semibold text-white sm:text-4xl">
+            <h2 className="font-display mt-2.5 text-xl font-bold text-[#f3eff2] sm:text-3xl">
               <LiveText
                 id={`state.${stateId}.summaryHeadline`}
                 fallback={summary.headline}

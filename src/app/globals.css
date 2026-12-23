@@ -21,7 +21,7 @@
   --as-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --as-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
-  /* Legacy ADBA Color Tokens (preserved for subpages / studios / admin) */
+  /* Legacy ADBA Color Tokens */
   --adba-sky: #56b4e9;
   --adba-indigo: #5b4b9e;
   --adba-violet: #7c3aed;
@@ -60,7 +60,7 @@
   h4,
   .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.035em;
+    letter-spacing: -0.03em;
   }
 
   .font-mono-tech {
@@ -69,8 +69,33 @@
 }
 
 /* ============================================================
-   ARTSTOCK SHARED SURFACES & COMPATIBILITY LAYER
+   ARTSTOCK SHARED SURFACES & CURSOR AMBIENT LIGHT
    ============================================================ */
+.as-cursor-glow {
+  position: fixed;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 560px;
+  height: 560px;
+  margin: -280px 0 0 -280px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 46 99 / 0.13),
+    rgb(194 48 111 / 0.055) 55%,
+    transparent 100%
+  );
+  transform: translate3d(-600px, -600px, 0);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.as-cursor-glow.on {
+  opacity: 1;
+}
+
 .apple-glass,
 .apple-card,
 .adba-glass {
@@ -120,7 +145,6 @@
     0 28px 70px -18px rgba(0, 0, 0, 0.95);
 }
 
-/* ArtStock Crimson Accent Text & Glossy Sweep Primary Button */
 .adba-spectrum-text {
   background: linear-gradient(95deg, #ff4f9a 0%, #ea0053 52%, #ff3b6b 100%);
   -webkit-background-clip: text;
@@ -179,13 +203,12 @@
     0 0 34px -8px rgba(234, 0, 83, 0.42);
 }
 
-/* ArtStock Monospace Kicker with Glowing Dot */
 .as-kicker {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -202,7 +225,7 @@
 }
 
 /* ============================================================
-   ARTSTOCK HERO — GRID, PERSPECTIVE FLOOR, VIEWFINDER & 5-CARD DECK
+   ARTSTOCK HERO — MOVING LOGO PORTAL, PARTICLES, FLOOR & POP-OUT DECK
    ============================================================ */
 @property --as-ang {
   syntax: "<angle>";
@@ -213,10 +236,97 @@
 .as-hero {
   position: relative;
   isolation: isolate;
-  padding: 28px 0 34px;
+  padding: 46px 0 32px;
   display: flex;
   flex-direction: column;
   overflow: clip;
+}
+
+/* Moving ADBA Neon Logo Silhouette Backdrop (ArtStock .hero-portal) */
+.as-hero-portal {
+  position: absolute;
+  z-index: -4;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(
+    ellipse 78% 72% at 50% 42%,
+    #000 28%,
+    transparent 82%
+  );
+  mask-image: radial-gradient(
+    ellipse 78% 72% at 50% 42%,
+    #000 28%,
+    transparent 82%
+  );
+}
+
+.as-hero-portal img {
+  width: min(1080px, 118vw);
+  max-width: none;
+  height: auto;
+  opacity: 0.52;
+  transform-origin: 50% 44%;
+  animation: as-portal 22s ease-in-out infinite alternate;
+}
+
+@keyframes as-portal {
+  0% {
+    transform: translateY(-4%) scale(1) rotate(0deg);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translateY(-7%) scale(1.09) rotate(-2.2deg);
+    opacity: 0.62;
+  }
+  100% {
+    transform: translateY(-2%) scale(1.14) rotate(2deg);
+    opacity: 0.48;
+  }
+}
+
+/* Drifting Sparkle Particles (ArtStock .particulas) */
+.as-particulas {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.58;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 22%, rgb(255 143 191 / 0.9), transparent 60%),
+    radial-gradient(1px 1px at 32% 68%, rgb(255 255 255 / 0.8), transparent 60%),
+    radial-gradient(1.5px 1.5px at 58% 38%, rgb(234 0 83 / 0.9), transparent 60%),
+    radial-gradient(1px 1px at 78% 82%, rgb(255 255 255 / 0.7), transparent 60%),
+    radial-gradient(2px 2px at 88% 16%, rgb(255 46 99 / 0.75), transparent 60%),
+    radial-gradient(1px 1px at 44% 8%, rgb(255 255 255 / 0.65), transparent 60%);
+  background-size: 420px 420px;
+  animation: as-particulas 36s linear infinite;
+}
+
+.as-particulas::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 20% 40%, rgb(255 255 255 / 0.7), transparent 60%),
+    radial-gradient(1.5px 1.5px at 70% 60%, rgb(255 122 89 / 0.85), transparent 60%),
+    radial-gradient(1px 1px at 50% 90%, rgb(255 143 191 / 0.75), transparent 60%);
+  background-size: 300px 300px;
+  animation: as-particulas2 24s linear infinite;
+}
+
+@keyframes as-particulas {
+  from { background-position: 0 0; }
+  to { background-position: 0 -420px; }
+}
+
+@keyframes as-particulas2 {
+  from { background-position: 0 0; }
+  to { background-position: 0 -300px; }
 }
 
 .as-hero-grid {
@@ -225,8 +335,8 @@
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgb(255 255 255 / 0.048) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.048) 1px, transparent 1px);
+    linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
   background-size: 64px 64px;
   background-position: center top;
   -webkit-mask-image: radial-gradient(
@@ -247,17 +357,17 @@
   left: -30%;
   right: -30%;
   bottom: 0;
-  height: 40%;
+  height: 42%;
   pointer-events: none;
   background-image:
-    linear-gradient(rgb(234 0 83 / 0.2) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(234 0 83 / 0.14) 1px, transparent 1px);
+    linear-gradient(rgb(234 0 83 / 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(234 0 83 / 0.16) 1px, transparent 1px);
   background-size: 64px 64px;
   transform: perspective(520px) rotateX(64deg);
   transform-origin: 50% 100%;
   -webkit-mask-image: linear-gradient(to top, #000, transparent 85%);
   mask-image: linear-gradient(to top, #000, transparent 85%);
-  animation: as-floor 3.6s linear infinite;
+  animation: as-floor 3.2s linear infinite;
 }
 
 @keyframes as-floor {
@@ -292,14 +402,8 @@
 }
 
 @keyframes as-glow {
-  from {
-    opacity: 0.72;
-    transform: scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1.05);
-  }
+  from { opacity: 0.72; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1.05); }
 }
 
 .as-hero-frame {
@@ -313,38 +417,26 @@
   position: absolute;
   width: 22px;
   height: 22px;
-  border: 0 solid rgb(255 255 255 / 0.26);
+  border: 0 solid rgb(255 255 255 / 0.28);
 }
 
-.as-hero-frame i:nth-child(1) {
-  top: 0;
-  left: 0;
-  border-width: 1.5px 0 0 1.5px;
-}
-.as-hero-frame i:nth-child(2) {
-  top: 0;
-  right: 0;
-  border-width: 1.5px 1.5px 0 0;
-}
-.as-hero-frame i:nth-child(3) {
-  bottom: 0;
-  left: 0;
-  border-width: 0 0 1.5px 1.5px;
-}
-.as-hero-frame i:nth-child(4) {
-  bottom: 0;
-  right: 0;
-  border-width: 0 1.5px 1.5px 0;
-}
+.as-hero-frame i:nth-child(1) { top: 0; left: 0; border-width: 1.5px 0 0 1.5px; }
+.as-hero-frame i:nth-child(2) { top: 0; right: 0; border-width: 1.5px 1.5px 0 0; }
+.as-hero-frame i:nth-child(3) { bottom: 0; left: 0; border-width: 0 0 1.5px 1.5px; }
+.as-hero-frame i:nth-child(4) { bottom: 0; right: 0; border-width: 0 1.5px 1.5px 0; }
 
-/* Interactive 5-Card Collectible Fan Deck */
+/* ============================================================
+   ARTSTOCK 5-CARD POP-OUT CHARACTER DECK (.as-deck & .as-card.as-pj)
+   Exact 100% ArtStock mechanic: card panel starts at top:16%,
+   transparent 3D character breaks out ABOVE the card top!
+   ============================================================ */
 .as-deck {
   --card-w: 256px;
   --kx: 1;
   --ky: 1;
   position: relative;
-  height: calc(var(--card-w) * 1.38 + 64px * var(--ky));
-  margin: 6px auto 0;
+  height: calc(var(--card-w) * 1.44 + 62px * var(--ky));
+  margin: 12px auto 0;
   width: 100%;
   perspective: 1400px;
 }
@@ -354,8 +446,8 @@
   position: absolute;
   z-index: 0;
   left: 50%;
-  top: calc(var(--card-w) * 0.68);
-  width: calc(var(--card-w) * 2.05);
+  top: calc(var(--card-w) * 0.7);
+  width: calc(var(--card-w) * 2.1);
   aspect-ratio: 1;
   translate: -50% -50%;
   border-radius: 50%;
@@ -364,19 +456,17 @@
     transparent 0 16%,
     rgb(234 0 83 / 0.55) 28%,
     transparent 42%,
-    rgb(226 90 110 / 0.42) 64%,
+    rgb(226 90 110 / 0.44) 64%,
     transparent 78%
   );
   filter: blur(30px);
-  opacity: 0.72;
+  opacity: 0.78;
   animation: as-halo 10s linear infinite;
   pointer-events: none;
 }
 
 @keyframes as-halo {
-  to {
-    --as-ang: 360deg;
-  }
+  to { --as-ang: 360deg; }
 }
 
 .as-deck::after {
@@ -384,17 +474,17 @@
   position: absolute;
   z-index: 0;
   left: 50%;
-  bottom: -8px;
+  bottom: -6px;
   width: calc(var(--card-w) * 3.4);
   height: 70px;
   translate: -50% 0;
-  background: radial-gradient(closest-side, rgb(0 0 0 / 0.78), transparent);
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.8), transparent);
   pointer-events: none;
 }
 
 .as-slot {
   position: absolute;
-  top: 0;
+  top: 10px;
   left: 50%;
   width: var(--card-w);
   margin-left: calc(var(--card-w) / -2);
@@ -405,72 +495,17 @@
   cursor: pointer;
 }
 
-.as-s1 {
-  --x: -320px;
-  --y: 44px;
-  --r: -7deg;
-  --s: 0.86;
-  --z: 1;
-  --d: 20;
-  --delay: 240ms;
-}
-.as-s2 {
-  --x: -166px;
-  --y: 12px;
-  --r: -3.5deg;
-  --s: 0.94;
-  --z: 3;
-  --d: 12;
-  --delay: 140ms;
-}
-.as-s3 {
-  --x: 0px;
-  --y: 0px;
-  --r: 0deg;
-  --s: 1.04;
-  --z: 5;
-  --d: 6;
-  --delay: 40ms;
-}
-.as-s4 {
-  --x: 166px;
-  --y: 20px;
-  --r: 3.5deg;
-  --s: 0.94;
-  --z: 3;
-  --d: 12;
-  --delay: 140ms;
-}
-.as-s5 {
-  --x: 320px;
-  --y: 54px;
-  --r: 7deg;
-  --s: 0.84;
-  --z: 1;
-  --d: 20;
-  --delay: 240ms;
-}
+.as-s1 { --x: -322px; --y: 44px; --r: -7deg; --s: 0.86; --z: 1; --d: 22; --delay: 240ms; }
+.as-s2 { --x: -168px; --y: 12px; --r: -3.5deg; --s: 0.94; --z: 3; --d: 13; --delay: 140ms; }
+.as-s3 { --x: 0px; --y: 0px; --r: 0deg; --s: 1.04; --z: 5; --d: 6; --delay: 40ms; }
+.as-s4 { --x: 168px; --y: 20px; --r: 3.5deg; --s: 0.94; --z: 3; --d: 13; --delay: 140ms; }
+.as-s5 { --x: 322px; --y: 54px; --r: 7deg; --s: 0.84; --z: 1; --d: 22; --delay: 240ms; }
 
-.as-slot:nth-child(1) {
-  --fd: 7.4s;
-  --sd: 3.6s;
-}
-.as-slot:nth-child(2) {
-  --fd: 6.6s;
-  --sd: 2.9s;
-}
-.as-slot:nth-child(3) {
-  --fd: 7s;
-  --sd: 2.2s;
-}
-.as-slot:nth-child(4) {
-  --fd: 6.2s;
-  --sd: 2.9s;
-}
-.as-slot:nth-child(5) {
-  --fd: 7.8s;
-  --sd: 3.6s;
-}
+.as-slot:nth-child(1) { --fd: 7.4s; --sd: 3.6s; }
+.as-slot:nth-child(2) { --fd: 6.6s; --sd: 2.9s; }
+.as-slot:nth-child(3) { --fd: 7s; --sd: 2.2s; }
+.as-slot:nth-child(4) { --fd: 6.2s; --sd: 2.9s; }
+.as-slot:nth-child(5) { --fd: 7.8s; --sd: 3.6s; }
 
 .as-slot:hover {
   z-index: 10;
@@ -486,18 +521,18 @@
 }
 
 .as-enter {
-  animation: as-deal 1.35s var(--as-ease-out) both;
+  animation: as-deal 1.4s var(--as-ease-out) both;
   animation-delay: calc(var(--delay) + 80ms);
 }
 
 @keyframes as-deal {
   0% {
     opacity: 0;
-    transform: translate(calc(var(--x) * var(--kx) * -1), 120px)
+    transform: translate(calc(var(--x) * var(--kx) * -1), 130px)
       rotate(calc(var(--r) * -1)) scale(0.86);
     filter: blur(8px);
   }
-  42% {
+  40% {
     opacity: 1;
     transform: translate(calc(var(--x) * var(--kx) * -1), 0)
       rotate(calc(var(--r) * -1)) scale(0.97);
@@ -515,17 +550,14 @@
 }
 
 .as-deck.is-paused .as-float,
-.as-deck.is-paused .as-card-sheen::after {
-  animation-play-state: paused;
+.as-deck.is-paused .as-card-sheen::after,
+.as-deck.is-paused .as-pj-img img {
+  animation-play-state: paused !important;
 }
 
 @keyframes as-float {
-  from {
-    transform: translateY(-6px);
-  }
-  to {
-    transform: translateY(8px);
-  }
+  from { transform: translateY(-7px); }
+  to { transform: translateY(8px); }
 }
 
 .as-tilt {
@@ -548,128 +580,122 @@
   scale: 1.05;
 }
 
-.as-card {
+/* POP-OUT CHARACTER CARD (.as-card.as-pj) */
+.as-card.as-pj {
+  --tinte: 234 0 83;
+  --top: 17%;
   position: relative;
   aspect-ratio: 896 / 1200;
+  overflow: visible;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  transition: filter 0.5s var(--as-ease-out);
+}
+
+.as-pj-panel {
+  position: absolute;
+  inset: var(--top) 0 0;
   border-radius: 18px;
   overflow: hidden;
-  background: var(--as-surface);
   border: 1px solid rgb(255 255 255 / 0.15);
+  background:
+    radial-gradient(120% 72% at 50% 0%, rgb(var(--tinte) / 0.56), transparent 64%),
+    radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.09) 1px, transparent 1.6px) 0 0 / 14px 14px,
+    linear-gradient(180deg, #17151c, #0b0a0e);
   box-shadow:
     0 34px 70px -24px rgb(0 0 0 / 0.88),
     0 10px 24px -10px rgb(0 0 0 / 0.65);
-  transition:
-    filter 0.5s var(--as-ease-out),
-    border-color 0.4s,
-    box-shadow 0.5s;
+  transition: border-color 0.4s, box-shadow 0.5s;
 }
 
-.as-card img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 28%;
-}
-
-.as-card::before {
+/* Subtle ADBA logo watermark inside every card panel */
+.as-pj-panel::before {
   content: "";
+  position: absolute;
+  left: 50%;
+  top: 10%;
+  width: 82%;
+  aspect-ratio: 512 / 198;
+  translate: -50% 0;
+  background: url("/images/adba-logo.png") center / contain no-repeat;
+  opacity: 0.1;
+  filter: brightness(0) invert(1);
+}
+
+.as-pj-panel::after {
+  content: "";
+  position: absolute;
+  inset: auto -30% -40%;
+  height: 70%;
+  background: radial-gradient(closest-side, rgb(var(--tinte) / 0.36), transparent);
+}
+
+/* Character Cutout Container — BREAKS OUT ABOVE THE TOP OF THE PANEL */
+.as-pj-img {
   position: absolute;
   z-index: 1;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgb(14 13 16 / 0.65) 0%,
-    transparent 24%,
-    transparent 56%,
-    rgb(14 13 16 / 0.94) 100%
-  );
+  clip-path: inset(-42% -16% 0 -16% round 0 0 18px 18px);
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
 }
 
-.as-card::after {
+.as-pj-img img {
+  width: 104%;
+  max-width: none;
+  height: auto;
+  max-height: 112%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  transform-origin: 50% 100%;
+  transition: transform 0.85s var(--as-ease-spring);
+  filter: drop-shadow(0 -8px 20px rgb(var(--tinte) / 0.3));
+}
+
+.as-s3 .as-card.as-pj .as-pj-img img {
+  transform: translateY(-4%) scale(1.05);
+}
+
+.as-slot:hover .as-card.as-pj .as-pj-img img {
+  transform: translateY(-7%) scale(1.08);
+}
+
+/* Dark bottom gradient scrim so card title stays ultra legible */
+.as-card.as-pj::before {
   content: "";
   position: absolute;
-  z-index: 3;
-  inset: 7px;
-  border-radius: 12px;
-  border: 1px solid rgb(255 255 255 / 0.16);
+  inset: var(--top) 0 0;
+  z-index: 2;
+  border-radius: 18px;
+  background: linear-gradient(
+    180deg,
+    transparent 46%,
+    rgb(12 9 12 / 0.62) 70%,
+    rgb(12 9 12 / 0.96) 100%
+  );
   pointer-events: none;
 }
 
-.as-card-name {
+/* Crisp inner hairline border */
+.as-card.as-pj::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: calc(var(--top) + 7px) 7px 7px;
+  border-radius: 12px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  pointer-events: none;
+}
+
+.as-card.as-pj .as-card-sheen {
   position: absolute;
   z-index: 2;
-  top: 15px;
-  left: 16px;
-  font-family: var(--font-display);
-  font-size: calc(var(--card-w) * 0.102);
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
-  line-height: 1;
-  color: #fff;
-  text-shadow: 0 2px 14px rgb(0 0 0 / 0.55);
-}
-
-.as-card-num {
-  position: absolute;
-  z-index: 2;
-  top: 15px;
-  right: 15px;
-  padding: 3px 8px;
-  border-radius: 99px;
-  border: 1px solid rgb(255 255 255 / 0.3);
-  background: rgb(14 13 16 / 0.48);
-  font-family: var(--font-mono);
-  font-size: calc(var(--card-w) * 0.036);
-  letter-spacing: 0.06em;
-  color: #fff;
-}
-
-.as-card-foot {
-  position: absolute;
-  z-index: 2;
-  left: 15px;
-  right: 15px;
-  bottom: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: calc(var(--card-w) * 0.036);
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: rgb(255 255 255 / 0.88);
-}
-
-.as-card-foot span:last-child {
-  text-align: right;
-}
-
-.as-barcode {
-  flex: none;
-  width: calc(var(--card-w) * 0.21);
-  height: calc(var(--card-w) * 0.065);
-  opacity: 0.82;
-  background: repeating-linear-gradient(
-    90deg,
-    #fff 0 2px,
-    transparent 2px 4px,
-    #fff 4px 5px,
-    transparent 5px 8px,
-    #fff 8px 11px,
-    transparent 11px 12px,
-    #fff 12px 13px,
-    transparent 13px 16px
-  );
-}
-
-.as-card-sheen {
-  position: absolute;
-  z-index: 2;
-  inset: 0;
+  inset: var(--top) 0 0;
+  border-radius: 18px;
+  overflow: hidden;
   pointer-events: none;
 }
 
@@ -703,7 +729,7 @@
   background: linear-gradient(
     115deg,
     transparent 42%,
-    rgb(255 255 255 / 0.16) 50%,
+    rgb(255 255 255 / 0.18) 50%,
     transparent 58%
   );
   transform: translateX(-70%);
@@ -712,53 +738,237 @@
 }
 
 @keyframes as-sweep {
-  0%,
-  72% {
-    transform: translateX(-70%);
-  }
-  100% {
-    transform: translateX(70%);
-  }
+  0%, 72% { transform: translateX(-70%); }
+  100% { transform: translateX(70%); }
 }
 
 .as-tilt.activa .as-card-sheen::before {
-  opacity: 0.5;
+  opacity: 0.55;
 }
 
-/* Keep outer labels visible even when overlapping in the fan */
-.as-s4 .as-card-name,
-.as-s5 .as-card-name {
-  left: auto;
+/* Card Typography at bottom of panel */
+.as-pj-tx {
+  position: absolute;
+  z-index: 4;
+  left: 16px;
   right: 16px;
+  bottom: 15px;
+  display: grid;
+  gap: 5px;
+  transition: opacity 0.25s ease;
 }
-.as-s4 .as-card-num,
-.as-s5 .as-card-num {
-  right: auto;
-  left: 15px;
+
+.as-pj-name {
+  font-family: var(--font-display);
+  font-size: calc(var(--card-w) * 0.112);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+  color: #ffffff;
+  text-shadow: 0 3px 16px rgb(0 0 0 / 0.7);
 }
-.as-s1 .as-card-foot,
-.as-s2 .as-card-foot {
+
+.as-pj-lema {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: calc(var(--card-w) * 0.036);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.88);
+  transition: opacity 0.3s ease;
+}
+
+.as-pj-lema::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgb(var(--tinte));
+  box-shadow: 0 0 10px rgb(var(--tinte));
+}
+
+.as-s4 .as-pj-tx,
+.as-s5 .as-pj-tx {
+  text-align: right;
+  justify-items: end;
+}
+
+.as-s4 .as-pj-lema,
+.as-s5 .as-pj-lema {
   flex-direction: row-reverse;
 }
-.as-s1 .as-card-foot span:last-child,
-.as-s2 .as-card-foot span:last-child {
-  text-align: left;
+
+/* Show tagline cleanly on center card (so neighbors never clip it) */
+.as-slot:not(.as-s3) .as-pj-lema {
+  opacity: 0;
 }
 
-.as-s3 .as-card {
-  border-color: rgb(234 0 83 / 0.65);
+.as-s3 .as-card.as-pj .as-pj-panel {
+  border-color: rgb(var(--tinte) / 0.65);
   box-shadow:
-    0 0 0 1px rgb(234 0 83 / 0.28),
-    0 40px 90px -26px rgb(234 0 83 / 0.52),
+    0 0 0 1px rgb(var(--tinte) / 0.28),
+    0 40px 90px -26px rgb(var(--tinte) / 0.56),
     0 34px 70px -24px rgb(0 0 0 / 0.88);
 }
 
-.as-deck:has(.as-slot:hover) .as-slot:not(:hover) .as-card {
-  filter: brightness(0.52) saturate(0.76);
+.as-deck:has(.as-slot:hover) .as-slot:not(:hover) .as-card.as-pj {
+  filter: brightness(0.5) saturate(0.76);
 }
 
-.as-slot:hover .as-card {
-  border-color: rgb(255 79 154 / 0.78);
+.as-slot:hover .as-card.as-pj .as-pj-panel {
+  border-color: rgb(var(--tinte) / 0.82);
+}
+
+/* ============================================================
+   SERVICE SUBPAGE ANIMATED 3D CHARACTER STAGE (ArtStock .mem-heroe)
+   ============================================================ */
+.as-svc-stage {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 310px;
+  perspective: 1100px;
+}
+
+.as-svc-card-wrap {
+  position: relative;
+  width: min(290px, 82vw);
+  aspect-ratio: 896 / 1120;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.45s var(--as-ease-out);
+}
+
+.as-svc-card-wrap.activa {
+  transition: transform 0.1s linear;
+}
+
+.as-svc-panel {
+  position: absolute;
+  inset: 16% 0 0;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgb(var(--tinte, 234 0 83) / 0.48);
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgb(var(--tinte, 234 0 83) / 0.48), transparent 64%),
+    radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.09) 1px, transparent 1.6px) 0 0 / 14px 14px,
+    linear-gradient(180deg, #19161f, #0c0b10);
+  box-shadow:
+    0 36px 80px -28px rgb(0 0 0 / 0.92),
+    0 0 60px -18px rgb(var(--tinte, 234 0 83) / 0.5);
+  animation: as-svc-card-float 6.5s ease-in-out infinite alternate;
+}
+
+.as-svc-panel::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 12%;
+  width: 82%;
+  aspect-ratio: 512 / 198;
+  translate: -50% 0;
+  background: url("/images/adba-logo.png") center / contain no-repeat;
+  opacity: 0.12;
+  filter: brightness(0) invert(1);
+}
+
+.as-svc-panel::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(
+    115deg,
+    transparent 42%,
+    rgb(255 255 255 / 0.18) 50%,
+    transparent 58%
+  );
+  transform: translateX(-75%);
+  animation: as-sweep 6s ease-in-out infinite;
+}
+
+.as-svc-char {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  clip-path: inset(-38% -18% 0 -18% round 0 0 22px 22px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.as-svc-char img {
+  width: 106%;
+  max-width: none;
+  height: auto;
+  max-height: 112%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter: drop-shadow(0 -8px 24px rgb(var(--tinte, 234 0 83) / 0.35));
+  animation: as-char-bob 4.4s ease-in-out infinite alternate;
+}
+
+@keyframes as-svc-card-float {
+  from { transform: translateY(0px) rotate(-1.5deg); }
+  to { transform: translateY(-7px) rotate(1.5deg); }
+}
+
+@keyframes as-char-bob {
+  from { transform: translateY(2px) scale(1); }
+  to { transform: translateY(-10px) scale(1.035); }
+}
+
+.as-svc-bubble {
+  position: absolute;
+  z-index: 5;
+  right: -12px;
+  top: 12%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border-radius: 16px 16px 4px 16px;
+  background: rgb(19 17 22 / 0.94);
+  border: 1px solid rgb(var(--tinte, 234 0 83) / 0.45);
+  box-shadow: 0 18px 40px -14px rgb(0 0 0 / 0.9);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f3eff2;
+  animation: as-bubble-float 5s ease-in-out infinite alternate;
+}
+
+.as-svc-chip {
+  position: absolute;
+  z-index: 5;
+  left: -10px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 99px;
+  background: rgb(14 13 16 / 0.95);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow: 0 14px 32px -12px rgb(0 0 0 / 0.9);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f3eff2;
+  animation: as-bubble-float 6s ease-in-out -2s infinite alternate;
+}
+
+@keyframes as-bubble-float {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-9px); }
 }
 
 /* Live pulsing green dot */
@@ -772,12 +982,8 @@
 }
 
 @keyframes as-ping {
-  70% {
-    box-shadow: 0 0 0 9px rgb(74 222 128 / 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgb(74 222 128 / 0);
-  }
+  70% { box-shadow: 0 0 0 9px rgb(74 222 128 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(74 222 128 / 0); }
 }
 
 /* ============================================================
@@ -825,30 +1031,21 @@
 }
 
 /* ============================================================
-   ARTSTOCK GIANT OUTLINED STEP NUMBERS
+   ARTSTOCK GIANT OUTLINED STEP NUMBERS & INTRO LETTERS
    ============================================================ */
 .as-step-num {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(3rem, 5vw, 4.2rem);
+  font-size: clamp(2.8rem, 4.4vw, 3.8rem);
   line-height: 0.9;
   letter-spacing: -0.05em;
   color: transparent;
   -webkit-text-stroke: 1.25px rgb(243 239 242 / 0.34);
 }
 
-/* ============================================================
-   ARTSTOCK INTRO OVERLAY ANIMATIONS
-   ============================================================ */
 @keyframes as-intro-letter {
-  from {
-    opacity: 0;
-    transform: translateY(110%);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(110%); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .as-intro-letter {
@@ -860,68 +1057,28 @@
    RESPONSIVE DECK SIZES
    ============================================================ */
 @media (min-width: 761px) and (max-height: 860px) {
-  .as-deck {
-    --card-w: 222px;
-    --kx: 0.84;
-    --ky: 0.8;
-  }
+  .as-deck { --card-w: 220px; --kx: 0.84; --ky: 0.8; }
 }
 @media (min-width: 761px) and (max-height: 720px) {
-  .as-deck {
-    --card-w: 192px;
-    --kx: 0.72;
-    --ky: 0.7;
-  }
+  .as-deck { --card-w: 192px; --kx: 0.72; --ky: 0.7; }
 }
 @media (max-width: 1100px) {
-  .as-deck {
-    --card-w: 222px;
-    --kx: 0.82;
-    --ky: 0.86;
-  }
+  .as-deck { --card-w: 220px; --kx: 0.82; --ky: 0.86; }
 }
 @media (max-width: 760px) {
-  .as-deck {
-    --card-w: 180px;
-    --kx: 0.58;
-    --ky: 0.7;
-  }
+  .as-deck { --card-w: 178px; --kx: 0.58; --ky: 0.7; }
 }
 @media (max-width: 560px) {
-  .as-deck {
-    --card-w: 150px;
-    --kx: 0.42;
-    --ky: 0.55;
-  }
-  .as-s1,
-  .as-s5 {
-    --s: 0.8;
-  }
-  .as-card-num,
-  .as-card-foot span:not(.as-barcode) {
-    display: none;
-  }
-  .as-card-name {
-    top: 12px;
-    left: 12px;
-    font-size: 14px;
-  }
-  .as-s4 .as-card-name,
-  .as-s5 .as-card-name {
-    right: 12px;
-  }
-  .as-hero-frame {
-    inset: 8px 10px 8px;
-  }
+  .as-deck { --card-w: 146px; --kx: 0.42; --ky: 0.55; }
+  .as-s1, .as-s5 { --s: 0.8; }
+  .as-pj-lema { display: none; }
+  .as-pj-tx { left: 11px; right: 11px; bottom: 11px; }
+  .as-pj-name { font-size: 14px; }
+  .as-hero-frame { inset: 8px 10px 8px; }
 }
 @media (hover: none) {
-  .as-slot:hover .as-tilt {
-    translate: none;
-    scale: none;
-  }
-  .as-deck:has(.as-slot:hover) .as-slot:not(:hover) .as-card {
-    filter: none;
-  }
+  .as-slot:hover .as-tilt { translate: none; scale: none; }
+  .as-deck:has(.as-slot:hover) .as-slot:not(:hover) .as-card.as-pj { filter: none; }
 }
 
 /* Clean Dark Range Slider */
@@ -946,30 +1103,14 @@ input[type="range"].adba-slider::-webkit-slider-thumb {
   cursor: pointer;
 }
 
-/* Obsidian Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #09080b;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.18);
-  border-radius: 999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(234, 0, 83, 0.65);
-}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #09080b; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(234, 0, 83, 0.65); }
 
-/* Infinite Marquee */
 @keyframes adba-marquee {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 }
 
 .marquee-track {
@@ -1005,8 +1146,16 @@ input[type="range"].adba-slider::-webkit-slider-thumb {
   .as-card-sheen::after,
   .as-hero-glow,
   .as-hero-floor,
+  .as-hero-portal img,
+  .as-particulas,
+  .as-particulas::after,
   .as-deck::before,
-  .as-live-dot {
+  .as-live-dot,
+  .as-svc-panel,
+  .as-svc-panel::after,
+  .as-svc-char img,
+  .as-svc-bubble,
+  .as-svc-chip {
     animation: none !important;
   }
 
