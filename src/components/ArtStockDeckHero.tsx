@@ -42,8 +42,8 @@ const DECK_CARDS: DeckCardItem[] = [
   {
     id: "impresion",
     num: "01",
-    name: "Konica",
-    tagline: "Impresión 33–120 cm",
+    name: "Impresión",
+    tagline: "Konica 33–120 cm",
     ctaLabel: "Ir a Impresión Digital",
     href: "/estados/impresion",
     image: "/images/char-impresion.png",
@@ -86,7 +86,7 @@ const DECK_CARDS: DeckCardItem[] = [
   {
     id: "textil",
     num: "05",
-    name: "Textil",
+    name: "DTF Textil",
     tagline: "Playeras y Gorras",
     ctaLabel: "Ir a DTF Textil",
     href: "/estados/textil",

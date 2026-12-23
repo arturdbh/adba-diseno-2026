@@ -60,15 +60,15 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
     heroHeadline: "Tu negocio generando clientes mientras trabajas.",
     heroSubtitle:
       "5 Paquetes Oficiales de Páginas Web en México con Dominio, Hosting y SSL incluidos, botón directo a WhatsApp y posicionamiento SEO en Google CDMX.",
-    image: "/images/rel-web-1.jpg",
+    image: "/images/svc3d-web-1.jpg",
     gallery: [
       {
-        src: "/images/rel-web-1.jpg",
+        src: "/images/svc3d-web-1.jpg",
         title: "Sitios de Conversión + WhatsApp en Móvil y PC",
         caption: "Diseños oscuros o editoriales optimizados para celular con botón directo a WhatsApp.",
       },
       {
-        src: "/images/rel-web-2.jpg",
+        src: "/images/svc3d-web-2.jpg",
         title: "Tiendas en Línea con Carrito y Pagos",
         caption: "E-Commerce moderno listo para cobrar con tarjeta, Mercado Pago y envíos a todo México.",
       },
@@ -118,15 +118,15 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
     heroHeadline: "Impresión Digital Konica Minolta de 33 hasta 120 cm a todo color.",
     heroSubtitle:
       "Producción láser de alta definición en prensa Konica Minolta desde carta y tabloide rebasado (33 × 48 cm) hasta pliegos panorámicos largos de 33 × 120 cm a todo color en couché, sulfatada, opalina y adhesivos.",
-    image: "/images/rel-impresion-1.jpg",
+    image: "/images/svc3d-impresion-1.jpg",
     gallery: [
       {
-        src: "/images/rel-impresion-1.jpg",
+        src: "/images/svc3d-impresion-1.jpg",
         title: "Prensa Digital Konica Minolta hasta 33 × 120 cm",
         caption: "Alimentación de pliego largo a todo color ideal para menús desplegables y pósters.",
       },
       {
-        src: "/images/rel-impresion-2.jpg",
+        src: "/images/svc3d-impresion-2.jpg",
         title: "Catálogos, Trípticos y Menús en Couché 300g",
         caption: "Fidelidad fotográfica CMYK frente y vuelta con acabados profesionales.",
       },
@@ -176,15 +176,15 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
     heroHeadline: "Tu logo con relieve 3D en termos, tazas, plumas y rígidos.",
     heroSubtitle:
       "Estampado DTF UV con barniz brillante táctil sin calor ni planchado sobre termos de acero, tazas, plumas metálicas, vasos de cristal, madera y acrílico.",
-    image: "/images/rel-uv-1.jpg",
+    image: "/images/svc3d-uv-1.jpg",
     gallery: [
       {
-        src: "/images/rel-uv-1.jpg",
+        src: "/images/svc3d-uv-1.jpg",
         title: "Relieve 3D con Barniz Brillante Resistente al Agua",
         caption: "Acabado táctil de alta adherencia sobre termos metálicos matte y superficies curvas.",
       },
       {
-        src: "/images/rel-uv-2.jpg",
+        src: "/images/svc3d-uv-2.jpg",
         title: "Cristal, Cerámica y Acero a Todo Color",
         caption: "Personalización profesional en vasos, tazas y cilindros sin calor ni planchado.",
       },
@@ -234,15 +234,15 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
     heroHeadline: "Playeras, sudaderas y gorras que no se agrietan.",
     heroSubtitle:
       "DTF Textil con poliamida elástica de máxima durabilidad para prendas oscuras, blancas y de cualquier color en algodón 100%, poliéster y mezclilla.",
-    image: "/images/rel-textil-1.jpg",
+    image: "/images/svc3d-textil-1.jpg",
     gallery: [
       {
-        src: "/images/rel-textil-1.jpg",
+        src: "/images/svc3d-textil-1.jpg",
         title: "Playeras Negras y Sudaderas en Alta Definición",
         caption: "Base blanca de alta opacidad y poliamida elástica que no se agrieta.",
       },
       {
-        src: "/images/rel-textil-2.jpg",
+        src: "/images/svc3d-textil-2.jpg",
         title: "Uniformes, Sudaderas y Marcas de Ropa",
         caption: "Tacto suave y resistencia real a decenas de lavadas en algodón o poliéster.",
       },
@@ -292,15 +292,15 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
     heroHeadline: "La gente forma una opinión antes de conocerte.",
     heroSubtitle:
       "Logotipos vectoriales modernos (AI, PDF, SVG, PNG), Manual de Marca con tipografía y Pantone, tarjetas de presentación mate/brillo, volantes, folletos y posts para redes.",
-    image: "/images/rel-marca-1.jpg",
+    image: "/images/svc3d-marca-1.jpg",
     gallery: [
       {
-        src: "/images/rel-marca-1.jpg",
+        src: "/images/svc3d-marca-1.jpg",
         title: "Logotipos Vectoriales & Retícula Profesional",
         caption: "Archivos editables en AI, PDF, SVG y PNG 300 DPI listos para cualquier soporte.",
       },
       {
-        src: "/images/rel-marca-2.jpg",
+        src: "/images/svc3d-marca-2.jpg",
         title: "Manual de Marca, Tarjetas Mate/Brillo y Papelería",
         caption: "Identidad impresa con acabados táctiles y calibración Pantone exacta.",
       },
@@ -350,15 +350,15 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
     heroHeadline: "Artículos promocionales que tus clientes sí conservan.",
     heroSubtitle:
       "Catálogo corporativo personalizado con tu logo: termos insulados de acero inoxidable, tazas cerámicas y mágicas, vasos ejecutivos, libretas de curpiel, bolígrafos de aluminio, cilindros y USBs.",
-    image: "/images/rel-promos-1.jpg",
+    image: "/images/svc3d-promos-1.jpg",
     gallery: [
       {
-        src: "/images/rel-promos-1.jpg",
+        src: "/images/svc3d-promos-1.jpg",
         title: "Kits Corporativos Ejecutivos Personalizados",
         caption: "Termos insulados, libretas curpiel, plumas metálicas y USBs con tu marca.",
       },
       {
-        src: "/images/rel-promos-2.jpg",
+        src: "/images/svc3d-promos-2.jpg",
         title: "Termos Insulados Matte & Acero Inoxidable",
         caption: "Regalos corporativos de uso diario que mantienen tu marca presente.",
       },
@@ -408,10 +408,10 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
     heroHeadline: "Reparación, programas y velocidad real para tu PC.",
     heroSubtitle:
       "Instalación de programas de diseño, arquitectura y oficina, licencias, formateo limpio de sistema operativo, limpieza de virus y actualización de disco SSD, memoria RAM y pasta térmica.",
-    image: "/images/rel-soporte-1.jpg",
+    image: "/images/svc3d-soporte-1.jpg",
     gallery: [
       {
-        src: "/images/rel-soporte-1.jpg",
+        src: "/images/svc3d-soporte-1.jpg",
         title: "Upgrade SSD NVMe, RAM y Mantenimiento Preventivo",
         caption: "Aceleración real de arranque, limpieza interna y cambio de pasta térmica.",
       },
@@ -466,15 +466,15 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
     heroHeadline: "Cuéntanos tu idea. Te mostramos el camino.",
     heroSubtitle:
       "Describe tu negocio en una frase para recibir tu diagnóstico inmediato y atención directa en WhatsApp 55 8393 8608.",
-    image: "/images/rel-web-3.jpg",
+    image: "/images/svc3d-asesor-1.jpg",
     gallery: [
       {
-        src: "/images/rel-marca-2.jpg",
+        src: "/images/svc3d-marca-2.jpg",
         title: "Atención Directa en Col. Obrera, CDMX",
         caption: "Orientación clara en diseño, web, impresión Konica Minolta y DTF.",
       },
       {
-        src: "/images/rel-impresion-3.jpg",
+        src: "/images/svc3d-impresion-2.jpg",
         title: "Revisión Técnica de Archivos Sin Costo",
         caption: "Validamos vectores AI, PDF, SVG o PNG 300 DPI antes de producir.",
       },

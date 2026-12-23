@@ -242,7 +242,7 @@
   overflow: clip;
 }
 
-/* Moving ADBA Neon Logo Silhouette Backdrop (ArtStock .hero-portal) */
+/* Ultra-subtle Moving ADBA Logo Silhouette Backdrop (never competes with characters) */
 .as-hero-portal {
   position: absolute;
   z-index: -4;
@@ -253,38 +253,39 @@
   overflow: hidden;
   pointer-events: none;
   -webkit-mask-image: radial-gradient(
-    ellipse 78% 72% at 50% 42%,
-    #000 28%,
-    transparent 82%
+    ellipse 70% 62% at 50% 42%,
+    #000 18%,
+    transparent 76%
   );
   mask-image: radial-gradient(
-    ellipse 78% 72% at 50% 42%,
-    #000 28%,
-    transparent 82%
+    ellipse 70% 62% at 50% 42%,
+    #000 18%,
+    transparent 76%
   );
 }
 
 .as-hero-portal img {
-  width: min(1080px, 118vw);
+  width: min(980px, 110vw);
   max-width: none;
   height: auto;
-  opacity: 0.52;
+  opacity: 0.1;
+  filter: blur(3.5px) saturate(0.8);
   transform-origin: 50% 44%;
   animation: as-portal 22s ease-in-out infinite alternate;
 }
 
 @keyframes as-portal {
   0% {
-    transform: translateY(-4%) scale(1) rotate(0deg);
-    opacity: 0.42;
+    transform: translateY(-3%) scale(1) rotate(0deg);
+    opacity: 0.07;
   }
   50% {
-    transform: translateY(-7%) scale(1.09) rotate(-2.2deg);
-    opacity: 0.62;
+    transform: translateY(-6%) scale(1.08) rotate(-2deg);
+    opacity: 0.13;
   }
   100% {
-    transform: translateY(-2%) scale(1.14) rotate(2deg);
-    opacity: 0.48;
+    transform: translateY(-1%) scale(1.13) rotate(1.8deg);
+    opacity: 0.08;
   }
 }
 
@@ -760,7 +761,7 @@
 
 .as-pj-name {
   font-family: var(--font-display);
-  font-size: calc(var(--card-w) * 0.112);
+  font-size: calc(var(--card-w) * 0.098);
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: -0.025em;
@@ -826,19 +827,62 @@
 
 /* ============================================================
    SERVICE SUBPAGE ANIMATED 3D CHARACTER STAGE (ArtStock .mem-heroe)
+   - Burbuja elevada POR ENCIMA de la cabeza (cero traslape con rostro)
+   - Movimiento vivo continuo: flotación, balanceo suave, halo giratorio
+     y paneo Ken Burns en el fondo del banner.
    ============================================================ */
+.as-svc-bg-drift {
+  animation: as-svc-kenburns 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes as-svc-kenburns {
+  from {
+    transform: scale(1.04) translate3d(0%, 0%, 0);
+  }
+  to {
+    transform: scale(1.14) translate3d(-2%, -2%, 0);
+  }
+}
+
 .as-svc-stage {
   position: relative;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  min-height: 310px;
+  min-height: 350px;
+  padding-top: 44px;
   perspective: 1100px;
+}
+
+.as-svc-stage::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 56%;
+  width: 320px;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from var(--as-ang),
+    transparent 0 18%,
+    rgb(var(--tinte, 234 0 83) / 0.52) 32%,
+    transparent 48%,
+    rgb(255 79 154 / 0.36) 70%,
+    transparent 86%
+  );
+  filter: blur(28px);
+  opacity: 0.8;
+  animation: as-halo 9s linear infinite;
+  pointer-events: none;
 }
 
 .as-svc-card-wrap {
   position: relative;
-  width: min(290px, 82vw);
+  z-index: 1;
+  width: min(285px, 80vw);
   aspect-ratio: 896 / 1120;
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition: transform 0.45s var(--as-ease-out);
@@ -850,18 +894,18 @@
 
 .as-svc-panel {
   position: absolute;
-  inset: 16% 0 0;
+  inset: 17% 0 0;
   border-radius: 22px;
   overflow: hidden;
-  border: 1px solid rgb(var(--tinte, 234 0 83) / 0.48);
+  border: 1px solid rgb(var(--tinte, 234 0 83) / 0.52);
   background:
-    radial-gradient(120% 70% at 50% 0%, rgb(var(--tinte, 234 0 83) / 0.48), transparent 64%),
+    radial-gradient(120% 70% at 50% 0%, rgb(var(--tinte, 234 0 83) / 0.5), transparent 64%),
     radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.09) 1px, transparent 1.6px) 0 0 / 14px 14px,
     linear-gradient(180deg, #19161f, #0c0b10);
   box-shadow:
     0 36px 80px -28px rgb(0 0 0 / 0.92),
-    0 0 60px -18px rgb(var(--tinte, 234 0 83) / 0.5);
-  animation: as-svc-card-float 6.5s ease-in-out infinite alternate;
+    0 0 60px -18px rgb(var(--tinte, 234 0 83) / 0.52);
+  animation: as-svc-card-float 5.2s ease-in-out infinite alternate;
 }
 
 .as-svc-panel::before {
@@ -869,11 +913,11 @@
   position: absolute;
   left: 50%;
   top: 12%;
-  width: 82%;
+  width: 78%;
   aspect-ratio: 512 / 198;
   translate: -50% 0;
   background: url("/images/adba-logo.png") center / contain no-repeat;
-  opacity: 0.12;
+  opacity: 0.08;
   filter: brightness(0) invert(1);
 }
 
@@ -884,11 +928,11 @@
   background: linear-gradient(
     115deg,
     transparent 42%,
-    rgb(255 255 255 / 0.18) 50%,
+    rgb(255 255 255 / 0.2) 50%,
     transparent 58%
   );
   transform: translateX(-75%);
-  animation: as-sweep 6s ease-in-out infinite;
+  animation: as-sweep 4.5s ease-in-out infinite;
 }
 
 .as-svc-char {
@@ -909,61 +953,75 @@
   max-height: 112%;
   object-fit: contain;
   object-position: 50% 100%;
-  filter: drop-shadow(0 -8px 24px rgb(var(--tinte, 234 0 83) / 0.35));
-  animation: as-char-bob 4.4s ease-in-out infinite alternate;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 -10px 26px rgb(var(--tinte, 234 0 83) / 0.4));
+  animation: as-char-bob 3.4s ease-in-out infinite alternate;
 }
 
 @keyframes as-svc-card-float {
-  from { transform: translateY(0px) rotate(-1.5deg); }
-  to { transform: translateY(-7px) rotate(1.5deg); }
+  from { transform: translateY(2px) rotate(-2.2deg); }
+  to { transform: translateY(-10px) rotate(2deg); }
 }
 
 @keyframes as-char-bob {
-  from { transform: translateY(2px) scale(1); }
-  to { transform: translateY(-10px) scale(1.035); }
+  from { transform: translateY(4px) rotate(-1.3deg) scale(1); }
+  to { transform: translateY(-14px) rotate(1.5deg) scale(1.045); }
 }
 
+/* Elevated cleanly ABOVE the character head so it NEVER covers the face */
 .as-svc-bubble {
   position: absolute;
-  z-index: 5;
-  right: -12px;
-  top: 12%;
+  z-index: 6;
+  right: -18px;
+  top: -42px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 13px;
-  border-radius: 16px 16px 4px 16px;
-  background: rgb(19 17 22 / 0.94);
-  border: 1px solid rgb(var(--tinte, 234 0 83) / 0.45);
-  box-shadow: 0 18px 40px -14px rgb(0 0 0 / 0.9);
+  padding: 7px 13px;
+  border-radius: 99px;
+  background: rgb(19 17 22 / 0.96);
+  border: 1px solid rgb(var(--tinte, 234 0 83) / 0.55);
+  box-shadow: 0 18px 40px -14px rgb(0 0 0 / 0.92);
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: #f3eff2;
-  animation: as-bubble-float 5s ease-in-out infinite alternate;
+  animation: as-bubble-float 4.2s ease-in-out infinite alternate;
 }
 
 .as-svc-chip {
   position: absolute;
-  z-index: 5;
-  left: -10px;
-  bottom: 14px;
+  z-index: 6;
+  left: -14px;
+  bottom: 10px;
   display: inline-flex;
   align-items: center;
   gap: 7px;
   padding: 7px 12px;
   border-radius: 99px;
-  background: rgb(14 13 16 / 0.95);
+  background: rgb(14 13 16 / 0.96);
   border: 1px solid rgb(255 255 255 / 0.14);
-  box-shadow: 0 14px 32px -12px rgb(0 0 0 / 0.9);
+  box-shadow: 0 14px 32px -12px rgb(0 0 0 / 0.92);
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: #f3eff2;
-  animation: as-bubble-float 6s ease-in-out -2s infinite alternate;
+  animation: as-bubble-float 5.2s ease-in-out -2s infinite alternate;
+}
+
+@media (max-width: 640px) {
+  .as-svc-bubble {
+    right: 0;
+    top: -38px;
+  }
+  .as-svc-chip {
+    left: 0;
+  }
 }
 
 @keyframes as-bubble-float {

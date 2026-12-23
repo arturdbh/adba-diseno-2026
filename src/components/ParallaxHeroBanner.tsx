@@ -102,7 +102,7 @@ export function ParallaxHeroBanner({
           : "min-h-[380px] sm:min-h-[430px]"
       }`}
     >
-      {/* Subtle Parallax Background Photo */}
+      {/* Continuous Ken Burns + Scroll Parallax Background Photo */}
       <motion.div
         style={{ y: imageY, scale: imageScale }}
         className="pointer-events-none absolute -inset-y-10 inset-x-0 will-change-transform"
@@ -114,14 +114,14 @@ export function ParallaxHeroBanner({
           height={imageHeight}
           fetchPriority="high"
           decoding="async"
-          className={`h-full w-full object-cover object-center ${
-            characterImage ? "opacity-25" : "opacity-75"
+          className={`as-svc-bg-drift h-full w-full object-cover object-center ${
+            characterImage ? "opacity-32" : "opacity-75"
           }`}
         />
       </motion.div>
 
-      {/* ArtStock Moving Neon ADBA Logo Silhouette + Grid + Particles */}
-      <div className="as-hero-portal opacity-55" aria-hidden="true">
+      {/* Ultra-Soft Moving ADBA Logo Silhouette + Grid + Particles */}
+      <div className="as-hero-portal opacity-40" aria-hidden="true">
         <img
           src="/images/adba-portal-logo.png"
           alt=""
