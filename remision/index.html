@@ -1,0 +1,2496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <!-- Metadatos de alta prioridad para la previsualización de WhatsApp -->
+    <title>Recibo Digital</title>
+    <link rel="icon" href="logo.png?v=2">
+    <link rel="shortcut icon" href="logo.png?v=2">
+    <link rel="apple-touch-icon" href="logo.png?v=2">
+    <meta property="og:title" content="Recibo Digital">
+    <meta property="og:description" content="Consulta tu recibo digital interactivo de ADBA en tiempo real.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- LIBRERÍAS DE FIREBASE (Para operar Firestore en tiempo real con tus claves reales) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    
+    <!-- DETECCIÓN INMEDIATA DE VISTA DE CLIENTE (Evita parpadeos del panel de control) -->
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('id')) {
+            document.documentElement.classList.add('is-client-view');
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-dark: #000000; /* Negro absoluto de contraste infinito */
+            --adba-purple: #b026ff; /* Neón púrpura de alta intensidad */
+            --adba-orange: #ff6700; /* Neón naranja de alta intensidad */
+            --adba-blue: #00e5ff; /* Neón azul eléctrico */
+            
+            /* Glassmorphism de Alta Densidad */
+            --glass-bg: rgba(255, 255, 255, 0.94); /* Blanco satinado semi-translúcido */
+            --glass-border: rgba(255, 255, 255, 0.95); /* Borde brillante refractivo */
+            --text-primary: #0f172a; 
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- CONTROL EXCLUSIVO DE VISTA DE CLIENTE (OCULTA EL PANEL TOTALMENTE) --- */
+        .is-client-view #view-admin, 
+        .is-client-view #view-history,
+        .is-client-view #admin-navbar-tabs, 
+        .is-client-view header,
+        .is-client-view .windows-acrylic {
+            display: none !important;
+        }
+        
+        .is-client-view #view-client {
+            display: block !important;
+        }
+
+        /* --- ORBES FLOTANTES DE ALTO CONTRASTE (Colores de ADBA) --- */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(50px); /* Ajuste de desenfoque para mayor brillo */
+            opacity: 0.8; /* Máxima visibilidad cromática */
+            pointer-events: none;
+            z-index: 0;
+            mix-blend-mode: screen;
+        }
+
+        .orb-purple {
+            background: var(--adba-purple);
+            width: 420px;
+            height: 420px;
+            animation: floatOrbPurple 14s infinite ease-in-out;
+        }
+
+        .orb-orange {
+            background: var(--adba-orange);
+            width: 370px;
+            height: 370px;
+            animation: floatOrbOrange 16s infinite ease-in-out;
+        }
+
+        .orb-blue {
+            background: var(--adba-blue);
+            width: 470px;
+            height: 470px;
+            animation: floatOrbBlue 20s infinite ease-in-out;
+        }
+
+        @keyframes floatOrbPurple {
+            0% { transform: translate(5vw, 10vh) scale(1); }
+            50% { transform: translate(65vw, 55vh) scale(1.35); }
+            100% { transform: translate(5vw, 10vh) scale(1); }
+        }
+
+        @keyframes floatOrbOrange {
+            0% { transform: translate(75vw, 65vh) scale(1.2); }
+            50% { transform: translate(12vw, 12vh) scale(0.85); }
+            100% { transform: translate(75vw, 65vh) scale(1.2); }
+        }
+
+        @keyframes floatOrbBlue {
+            0% { transform: translate(25vw, 75vh) scale(0.85); }
+            50% { transform: translate(75vw, 10vh) scale(1.3); }
+            100% { transform: translate(25vw, 75vh) scale(0.85); }
+        }
+
+        /* --- EFECTO RESPIRACIÓN DE CAJA - SOMBRA GLOWING NEÓN --- */
+        @keyframes fluentBreathing {
+            0%, 100% {
+                box-shadow: 0 15px 45px rgba(0, 0, 0, 0.95), 
+                            0 0 35px rgba(176, 38, 255, 0.4), 
+                            0 0 20px rgba(0, 229, 255, 0.3);
+                border-color: rgba(255, 255, 255, 0.85);
+            }
+            50% {
+                box-shadow: 0 35px 85px rgba(0, 0, 0, 1), 
+                            0 0 55px rgba(255, 103, 0, 0.5), 
+                            0 0 45px rgba(0, 229, 255, 0.45), 
+                            0 0 80px rgba(176, 38, 255, 0.6);
+                border-color: rgba(255, 255, 255, 1);
+            }
+        }
+
+        .fluent-glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(35px) saturate(200%);
+            -webkit-backdrop-filter: blur(35px) saturate(200%);
+            border: 2.5px solid var(--glass-border);
+            animation: fluentBreathing 6s infinite ease-in-out;
+            position: relative;
+            color: var(--text-primary);
+            z-index: 10;
+        }
+
+        .fluent-glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--adba-purple), var(--adba-blue), var(--adba-orange));
+            border-top-left-radius: inherit;
+            border-top-right-radius: inherit;
+            opacity: 0.95;
+            z-index: 20;
+        }
+
+        /* --- RESALTADORES INTERACTIVOS AL PASAR EL CURSOR (Efectos Premium ADBA) --- */
+        .interactive-text {
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+        }
+
+        .interactive-text:hover {
+            color: var(--adba-purple);
+            text-shadow: 0 0 14px rgba(176, 38, 255, 0.55);
+            transform: translateX(6px);
+        }
+
+        .interactive-price {
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+        }
+
+        .interactive-price:hover {
+            color: var(--adba-orange);
+            text-shadow: 0 0 18px rgba(255, 103, 0, 0.65);
+            transform: scale(1.08);
+        }
+
+        .interactive-heading {
+            transition: all 0.3s ease;
+        }
+
+        .interactive-heading:hover {
+            letter-spacing: 1.1px;
+            color: var(--adba-blue);
+            text-shadow: 0 0 12px rgba(0, 229, 255, 0.55);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animated-view {
+            animation: slideUp 0.5s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
+            position: relative;
+            z-index: 10;
+        }
+
+        .windows-acrylic {
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+            color: var(--text-primary);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .windows-acrylic:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(176, 38, 255, 0.2);
+        }
+
+        /* --- EFECTO SELLO "PAGADO" VINTAGE / NEÓN --- */
+        @keyframes stampPop {
+            0% { transform: scale(3) rotate(-35deg); opacity: 0; }
+            80% { transform: scale(0.95) rotate(-14deg); opacity: 0.9; }
+            100% { transform: scale(1) rotate(-12deg); opacity: 1; }
+        }
+
+        .stamp-active {
+            animation: stampPop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* Personalización de barra de desplazamiento para los conceptos de autocompletado */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 5px;
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(176, 38, 255, 0.3);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(176, 38, 255, 0.6);
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col justify-between">
+
+    <!-- PANTALLA DE CARGA DE 1.5 SEGUNDOS (PREMIUM OVERLAY) -->
+    <div id="loading-screen" class="fixed inset-0 z-[99999] bg-black flex flex-col items-center justify-center transition-all duration-700">
+        <div class="relative flex flex-col items-center gap-4 animate-[slideUp_0.5s_ease-out] text-center px-4">
+            <img src="logo.png" alt="Logo ADBA" class="h-16 w-auto filter drop-shadow-[0_0_15px_rgba(176,38,255,0.7)]" onerror="this.src='https://placehold.co/150x60/111111/b026ff?text=ADBA'">
+            <div class="w-10 h-10 border-4 border-purple-500/20 border-t-purple-600 rounded-full animate-spin"></div>
+            <span class="text-[9px] font-bold tracking-[0.25em] text-slate-400 uppercase mt-2">Cargando ADBA Cloud...</span>
+        </div>
+    </div>
+
+    <!-- Orbes Flotantes en Segundo Plano -->
+    <div class="orb orb-purple" style="top: 8%; left: 4%;"></div>
+    <div class="orb orb-orange" style="top: 38%; left: 58%;"></div>
+    <div class="orb orb-blue" style="top: 68%; left: 12%;"></div>
+
+    <header class="sticky top-0 z-50 bg-black/85 backdrop-blur-md border-b border-white/10 px-3 sm:px-4 py-3 flex justify-between items-center gap-2">
+        <div class="flex items-center gap-2.5 shrink-0">
+            <img src="logo.png" alt="Logo ADBA" class="h-8 sm:h-9 w-auto filter drop-shadow-[0_0_10px_rgba(176,38,255,0.7)]" onerror="this.src='https://placehold.co/150x60/111111/b026ff?text=ADBA'">
+            <span class="hidden sm:inline font-extrabold text-[11px] tracking-widest bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent uppercase">Remisiones ADBA</span>
+        </div>
+        <div class="flex bg-white/10 p-1 rounded-xl border border-white/10 gap-1" id="admin-navbar-tabs">
+            <button id="btn-tab-admin" class="px-2.5 sm:px-3.5 py-2 text-[11px] sm:text-xs font-semibold rounded-lg transition-all duration-200 bg-purple-700 text-white shadow-[0_4px_12px_rgba(176,38,255,0.45)] flex items-center gap-1.5" onclick="switchTab('admin')">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83 2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Crear</span>
+            </button>
+            <button id="btn-tab-history" class="px-2.5 sm:px-3.5 py-2 text-[11px] sm:text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition-all duration-200 flex items-center gap-1.5" onclick="switchTab('history')">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                </svg>
+                <span>Historial</span>
+                <span id="nav-history-badge" class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-orange-500/20 text-orange-300 border border-orange-400/30 leading-none">0</span>
+            </button>
+            <button id="btn-tab-client" class="px-2.5 sm:px-3.5 py-2 text-[11px] sm:text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition-all duration-200 flex items-center gap-1.5" onclick="switchTab('client')">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Recibo</span>
+            </button>
+        </div>
+    </header>
+
+    <div id="toast-container" class="fixed top-20 right-4 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- MODAL DE CONFIRMACIÓN CUSTOM -->
+    <div id="confirm-modal" class="fixed inset-0 z-[10000] hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white max-w-sm w-full rounded-2xl p-6 relative overflow-hidden border border-slate-200 shadow-2xl text-slate-900">
+            <h3 class="text-base font-bold text-slate-900 mb-2" id="confirm-title">¿Confirmar Acción?</h3>
+            <p class="text-xs text-slate-600 mb-6" id="confirm-desc">Esta acción actualizará los datos del sistema.</p>
+            <div class="flex gap-3 justify-end">
+                <button onclick="closeConfirmModal(false)" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Cancelar</button>
+                <button onclick="closeConfirmModal(true)" id="confirm-yes-btn" class="px-4 py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-700 text-white transition">Proceder</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE IMAGEN COMPLETA -->
+    <div id="image-modal" class="fixed inset-0 z-[10001] hidden bg-black/95 backdrop-blur-md flex items-center justify-center p-4 cursor-zoom-out" onclick="closeImageModal()">
+        <div class="max-w-4xl max-h-[90vh] relative">
+            <img id="image-modal-src" src="" alt="Boceto ampliado" class="max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl border border-white/10">
+            <span class="absolute top-4 right-4 bg-black/60 text-white rounded-full px-3 py-1.5 text-xs font-bold cursor-pointer hover:bg-black/80 transition">✕ Cerrar</span>
+        </div>
+    </div>
+
+    <!-- MODAL DE ADMINISTRACIÓN DE CONCEPTOS RÁPIDOS -->
+    <div id="quick-concepts-modal" class="fixed inset-0 z-[10002] hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white max-w-md w-full rounded-3xl p-6 relative overflow-hidden border border-slate-200 shadow-2xl text-slate-900 flex flex-col max-h-[85vh]">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                    <span>⚡ Conceptos Rápidos de ADBA</span>
+                </h3>
+                <button onclick="closeQuickConceptsModal()" class="text-slate-400 hover:text-slate-600 font-extrabold text-base">✕</button>
+            </div>
+            <p class="text-[11px] text-slate-500 mb-4">Configura los servicios o paquetes más comunes para poder añadirlos con un solo toque a tus remisiones.</p>
+            
+            <div class="flex-1 overflow-y-auto pr-1 mb-4 flex flex-col gap-2.5 custom-scrollbar" id="quick-concepts-manage-list">
+                <!-- Filas editables cargadas dinámicamente -->
+            </div>
+
+            <div class="border-t border-slate-200 pt-3.5 flex gap-2">
+                <button onclick="addNewQuickConceptRow()" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                    + Nuevo Servicio
+                </button>
+                <button onclick="saveQuickConcepts()" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-purple-700 text-white hover:bg-purple-800 transition">
+                    Guardar Conceptos
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIEW ADMIN -->
+    <main class="flex-1 w-full max-w-[620px] mx-auto px-4 py-6 animated-view" id="view-admin">
+        
+        <!-- Tarjetas de Estadísticas Principales (4 Columnas) -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+            <div class="windows-acrylic rounded-2xl p-3 text-center">
+                <span class="block text-[8px] sm:text-[9px] text-slate-500 uppercase font-bold tracking-wider mb-1">Total Cobrado</span>
+                <span id="stat-cobrado" class="text-xs sm:text-sm font-extrabold text-emerald-600">$0.00</span>
+            </div>
+            <div class="windows-acrylic rounded-2xl p-3 text-center">
+                <span class="block text-[8px] sm:text-[9px] text-slate-500 uppercase font-bold tracking-wider mb-1">Por Cobrar</span>
+                <span id="stat-pendiente" class="text-xs sm:text-sm font-extrabold text-orange-600">$0.00</span>
+            </div>
+            <div class="windows-acrylic rounded-2xl p-3 text-center">
+                <span class="block text-[8px] sm:text-[9px] text-slate-500 uppercase font-bold tracking-wider mb-1">A Cuenta</span>
+                <span id="stat-acuenta" class="text-xs sm:text-sm font-extrabold text-blue-600">$0.00</span>
+            </div>
+            <div class="windows-acrylic rounded-2xl p-3 text-center">
+                <span class="block text-[8px] sm:text-[9px] text-slate-500 uppercase font-bold tracking-wider mb-1">Remisiones</span>
+                <span id="stat-total-count" class="text-xs sm:text-sm font-extrabold text-purple-600">0</span>
+            </div>
+        </div>
+
+        <!-- FORMULARIO DE CREACIÓN/EDICIÓN -->
+        <div id="creator-form-card" class="fluent-glass-card rounded-3xl p-6 mb-6 relative overflow-hidden">
+            <h2 id="form-title" class="text-base font-bold mb-5 tracking-tight text-slate-900 flex items-center justify-between">
+                <span class="flex items-center gap-2">
+                    <span class="p-2 bg-purple-500/10 rounded-lg text-purple-600">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                    </span> 
+                    <span id="form-heading-text">Crear Remisión de Negocio</span>
+                </span>
+                <span id="edit-indicator-badge" class="hidden text-[10px] bg-amber-100 text-amber-800 font-bold px-2.5 py-1 rounded-lg border border-amber-200 uppercase">Modo Edición ✏️</span>
+            </h2>
+
+            <!-- ASISTENTE DE INTELIGENCIA ARTIFICIAL ADBA -->
+            <div class="mb-5 p-4 bg-purple-500/5 border border-purple-500/10 rounded-2xl">
+                <div class="flex justify-between items-center mb-2.5">
+                    <label class="text-[10px] font-bold text-purple-700 uppercase tracking-wider flex items-center gap-1.5">
+                        🤖 Asistente de Llenado IA (Dictado / Texto en Bruto)
+                    </label>
+                    <span id="ia-status" class="text-[9px] text-slate-500 font-semibold bg-slate-100 px-2 py-0.5 rounded-md">Listo</span>
+                </div>
+                <div class="mb-2">
+                    <textarea id="ia-raw-input" rows="2" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-purple-500/50 resize-none transition-all placeholder:text-slate-400" placeholder="Escribe o dicta libremente: 'Carlos Mendoza, 2 lonas de $450 cada una y un catálogo de 8pags. Dejó de anticipo $200, entrega el lunes...'"></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" id="btn-ia-dictar" onclick="startIADictation()" class="py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+                        🎙️ Dictar Nota
+                    </button>
+                    <button type="button" id="btn-ia-procesar" onclick="processRawTextWithIA()" class="py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-purple-700 to-purple-600 hover:from-purple-800 hover:to-purple-700 text-white transition-all flex items-center justify-center gap-1.5 shadow-md shadow-purple-500/15 cursor-pointer">
+                        ⚡ Llenar con IA
+                    </button>
+                </div>
+            </div>
+            
+            <div class="mb-4">
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">Nombre del Cliente</label>
+                <input type="text" id="admin-cliente-input" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs text-slate-900 focus:outline-none focus:border-purple-500/50 focus:ring-2 focus:ring-purple-500/15 transition-all" placeholder="Ej: Carlos Mendoza">
+            </div>
+
+            <!-- TELÉFONO OPCIONAL DEL CLIENTE -->
+            <div class="mb-4">
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">Teléfono del Cliente (Opcional)</label>
+                <input type="tel" id="admin-telefono-input" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs text-slate-900 focus:outline-none focus:border-purple-500/50 focus:ring-2 focus:ring-purple-500/15 transition-all" placeholder="Ej: 5512345678">
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">Fecha de Entrega</label>
+                <input type="date" id="admin-fecha-entrega" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs text-slate-900 focus:outline-none focus:border-purple-500/50 focus:ring-2 focus:ring-purple-500/15 transition-all">
+            </div>
+
+            <!-- MÉTODOS DE PAGO (EFECTIVO O TRANSFERENCIA) -->
+            <div class="mb-4">
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">Método de Pago</label>
+                <div class="grid grid-cols-2 gap-2" id="admin-metodo-pago-container">
+                    <button type="button" id="btn-metodo-efectivo" class="py-2.5 rounded-xl text-xs font-bold border border-purple-500/40 bg-purple-500/20 text-purple-700 transition" onclick="setMetodoPago('Efectivo')">
+                        Efectivo
+                    </button>
+                    <button type="button" id="btn-metodo-transferencia" class="py-2.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition" onclick="setMetodoPago('Transferencia')">
+                        Transferencia
+                    </button>
+                </div>
+            </div>
+
+            <!-- ESTATUS DE PAGO -->
+            <div class="mb-4">
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">Estatus Inicial de Pago</label>
+                <div class="grid grid-cols-2 gap-2" id="admin-estatus-pago-container">
+                    <button type="button" id="btn-estatus-pendiente" class="py-2.5 rounded-xl text-xs font-bold border border-orange-500/40 bg-orange-500/20 text-orange-700 transition" onclick="setEstatusPago(false)">
+                        Pendiente
+                    </button>
+                    <button type="button" id="btn-estatus-pagado" class="py-2.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition" onclick="setEstatusPago(true)">
+                        Pagado
+                    </button>
+                </div>
+            </div>
+
+            <!-- REQUERIR FIRMA -->
+            <div class="mb-4">
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">Requerir Firma del Cliente</label>
+                <div class="grid grid-cols-2 gap-2" id="admin-requiere-firma-container">
+                    <button type="button" id="btn-firma-no" class="py-2.5 rounded-xl text-xs font-bold border border-purple-500/40 bg-purple-500/20 text-purple-700 transition" onclick="setRequiereFirma(false)">
+                        No Requerir
+                    </button>
+                    <button type="button" id="btn-firma-si" class="py-2.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition" onclick="setRequiereFirma(true)">
+                        Requerir Firma
+                    </button>
+                </div>
+            </div>
+
+            <!-- ZONA DROPZONE PARA IMAGEN/BOCETO -->
+            <div class="mb-4">
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">Imagen / Boceto de Referencia (Pegar Ctrl+V, arrastrar o adjuntar)</label>
+                <div id="admin-image-dropzone" 
+                     class="border-2 border-dashed border-slate-200 hover:border-purple-500 bg-slate-50 rounded-2xl p-4 text-center cursor-pointer transition-all flex flex-col items-center justify-center min-h-[140px] relative overflow-hidden"
+                     onclick="triggerImageUpload()"
+                     ondragover="handleDragOver(event)"
+                     ondragleave="handleDragLeave(event)"
+                     ondrop="handleImageDrop(event)">
+                    
+                    <input type="file" id="admin-image-file" accept="image/*" class="hidden" onchange="handleImageFileSelect(event)">
+                    
+                    <!-- Contenido cuando está vacío -->
+                    <div id="dropzone-empty-state" class="flex flex-col items-center gap-2 text-slate-400">
+                        <svg class="w-8 h-8 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                        <p class="text-xs font-semibold text-slate-600">Arrastra una imagen aquí o haz clic para subir</p>
+                        <p class="text-[10px] text-slate-400">También puedes presionar Ctrl+V para pegar una imagen copiada</p>
+                    </div>
+                    
+                    <!-- Contenido cuando tiene imagen -->
+                    <div id="dropzone-preview-state" class="hidden w-full h-full flex flex-col items-center relative z-10">
+                        <img id="admin-image-preview" src="" alt="Vista previa" class="max-h-32 w-auto object-cover rounded-xl shadow-md border border-slate-200">
+                        <button type="button" onclick="removeAdminImage(event)" class="absolute top-1.5 right-1.5 bg-red-600 text-white p-2 rounded-full hover:bg-red-700 transition shadow-lg z-20" title="Eliminar imagen">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONCEPTOS DE LLENADO RÁPIDO -->
+            <div class="mb-5">
+                <div class="flex justify-between items-center mb-2.5">
+                    <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">⚡ Llenado Rápido de Conceptos</label>
+                    <button type="button" onclick="openQuickConceptsModal()" class="text-[9px] font-bold text-purple-700 hover:text-purple-900 transition flex items-center gap-1">
+                        ⚙️ Editar Catálogo
+                    </button>
+                </div>
+                <div id="quick-concepts-tags" class="flex gap-2 p-2 bg-slate-50 border border-slate-200 rounded-xl overflow-x-auto custom-scrollbar select-none">
+                    <!-- Los tags rápidos se inyectarán aquí dinámicamente -->
+                </div>
+            </div>
+
+            <div class="mb-5">
+                <div class="flex justify-between items-center mb-3">
+                    <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Conceptos de Cobro</label>
+                    <button class="text-[10px] font-bold text-purple-700 bg-purple-50 border border-purple-200 px-3 py-1.5 rounded-lg hover:bg-purple-100 transition-all flex items-center gap-1" onclick="addConceptoRow()">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
+                        Agregar Concepto
+                    </button>
+                </div>
+                
+                <div id="concepts-wrapper" class="flex flex-col gap-3">
+                    <div class="flex gap-2 items-center animated-view">
+                        <input type="text" placeholder="Concepto/Descripción" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-3 text-xs text-slate-900 focus:outline-none focus:border-purple-500/50 transition c-desc">
+                        <input type="number" placeholder="Cant" class="w-16 bg-slate-50 border border-slate-200 rounded-xl px-2 py-3 text-xs text-slate-900 text-center focus:outline-none focus:border-purple-500/50 transition c-cant" value="1" oninput="calculateAdminMath()">
+                        <input type="number" placeholder="Precio" class="w-24 bg-slate-50 border border-slate-200 rounded-xl px-2 py-3 text-xs text-slate-900 text-right focus:outline-none focus:border-purple-500/50 transition c-price" oninput="calculateAdminMath()">
+                        <button class="w-10 h-10 flex items-center justify-center bg-red-500/10 text-red-600 rounded-xl hover:bg-red-500 hover:text-white transition" onclick="deleteConceptoRow(this)">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">Observaciones / Notas de la remisión</label>
+                <textarea id="admin-observaciones-input" rows="3" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs text-slate-900 focus:outline-none focus:border-purple-500/50 focus:ring-2 focus:ring-purple-500/15 transition-all resize-none" placeholder="Ingresa notas, condiciones o especificaciones..."></textarea>
+            </div>
+
+            <!-- CLÁUSULAS / POLÍTICAS EDITABLES (OCULTO EN PANEL) -->
+            <div class="mb-4 hidden">
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">Cláusulas del Recibo</label>
+                <textarea id="admin-clausulas-input" rows="3" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs text-slate-900 focus:outline-none focus:border-purple-500/50 focus:ring-2 focus:ring-purple-500/15 transition-all resize-none" placeholder="Cláusulas que aparecerán al final..."></textarea>
+            </div>
+
+            <div class="flex justify-between items-center py-3 border-y border-slate-200 mb-4">
+                <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Impuesto IVA (+16%)</span>
+                <button id="admin-iva-toggle" class="text-[10px] font-bold px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-100 hover:bg-slate-200 text-slate-700 transition" onclick="toggleAdminIVA()">Aplicar IVA</button>
+            </div>
+
+            <div class="mb-5">
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">A Cuenta ($)</label>
+                <input type="number" id="admin-acuenta-input" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs text-slate-900 focus:outline-none focus:border-purple-500/50 focus:ring-2 focus:ring-purple-500/15 transition-all" value="0" oninput="calculateAdminMath()">
+            </div>
+
+            <!-- Resumen de Costos -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-6 text-xs flex flex-col gap-2">
+                <div class="flex justify-between text-slate-600">
+                    <span>Subtotal</span>
+                    <span id="admin-subtotal">$0.00</span>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                    <span>IVA Calculado</span>
+                    <span id="admin-iva">$0.00</span>
+                </div>
+                <div class="flex justify-between text-orange-600">
+                    <span>A Cuenta</span>
+                    <span id="admin-anticipo">-$0.00</span>
+                </div>
+                <div class="flex justify-between text-base font-bold text-slate-900 border-t border-dashed border-slate-300 pt-3 mt-1">
+                    <span>Total a Liquidar</span>
+                    <span id="admin-total">$0.00</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+                <button id="btn-save-remision" class="w-full py-3.5 rounded-2xl text-xs font-bold bg-gradient-to-r from-purple-700 to-purple-500 text-white shadow-[0_8px_20px_rgba(176,38,255,0.35)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 flex items-center justify-center gap-2" onclick="saveRemision()">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
+                    <span id="btn-save-text">💾 Guardar Remisión en DB</span>
+                </button>
+                <button id="btn-cancel-edit" class="w-full py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-all hidden" onclick="cancelEditMode()">
+                    Cancelar Edición
+                </button>
+            </div>
+        </div>
+
+        <!-- ACCESO RÁPIDO AL HISTORIAL -->
+        <button type="button" onclick="switchTab('history')" class="w-full py-3.5 px-5 rounded-2xl windows-acrylic flex items-center justify-between text-xs font-bold text-slate-800 hover:border-purple-400/50 transition cursor-pointer">
+            <span class="flex items-center gap-2.5">
+                <span class="p-1.5 bg-orange-500/10 rounded-lg text-orange-600">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                </span>
+                Ir al Historial de Remisiones
+            </span>
+            <span class="flex items-center gap-1.5 text-[11px] font-extrabold text-purple-700">
+                <span id="shortcut-pending-text">0 pendientes</span> →
+            </span>
+        </button>
+    </main>
+
+    <!-- VIEW HISTORY (HISTORIAL DE REMISIONES) -->
+    <main class="hidden flex-1 w-full max-w-[660px] mx-auto px-4 py-6 animated-view" id="view-history">
+        <div class="fluent-glass-card rounded-3xl p-5 sm:p-6 relative overflow-hidden">
+            <h3 class="text-sm font-bold tracking-tight text-slate-900 mb-4 flex justify-between items-center gap-2">
+                <span class="flex items-center gap-2">
+                    <span class="p-1.5 bg-orange-500/10 rounded-lg text-orange-600">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                    </span> 
+                    Historial de Remisiones
+                </span>
+                <div class="flex items-center gap-2">
+                    <button type="button" class="text-[10px] font-bold text-purple-700 bg-purple-50 border border-purple-200 px-3 py-1.5 rounded-lg hover:bg-purple-100 transition flex items-center gap-1" onclick="switchTab('admin')">
+                        + Nueva
+                    </button>
+                    <button type="button" class="text-[10px] font-bold text-red-600 bg-red-50 border border-red-200 px-2.5 py-1.5 rounded-lg hover:bg-red-100 transition flex items-center gap-1" onclick="triggerClearDB()">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                        Limpiar
+                    </button>
+                </div>
+            </h3>
+
+            <!-- FILTROS RÁPIDOS DE ESTADO -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4" id="history-filter-tabs">
+                <button type="button" id="filter-btn-pendientes" onclick="setHistoryFilter('pendientes')" class="py-2 px-2.5 rounded-xl text-[11px] font-bold border border-orange-500/40 bg-orange-500/15 text-orange-800 transition flex items-center justify-center gap-1.5 cursor-pointer">
+                    <span>Pendientes</span>
+                    <span id="count-pendientes" class="px-1.5 py-0.5 rounded-full text-[9px] bg-orange-600 text-white font-extrabold leading-none">0</span>
+                </button>
+                <button type="button" id="filter-btn-pagadas" onclick="setHistoryFilter('pagadas')" class="py-2 px-2.5 rounded-xl text-[11px] font-bold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition flex items-center justify-center gap-1.5 cursor-pointer">
+                    <span>Pagadas</span>
+                    <span id="count-pagadas" class="px-1.5 py-0.5 rounded-full text-[9px] bg-slate-200 text-slate-700 font-extrabold leading-none">0</span>
+                </button>
+                <button type="button" id="filter-btn-archivadas" onclick="setHistoryFilter('archivadas')" class="py-2 px-2.5 rounded-xl text-[11px] font-bold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition flex items-center justify-center gap-1.5 cursor-pointer">
+                    <span>Archivadas</span>
+                    <span id="count-archivadas" class="px-1.5 py-0.5 rounded-full text-[9px] bg-slate-200 text-slate-700 font-extrabold leading-none">0</span>
+                </button>
+                <button type="button" id="filter-btn-todas" onclick="setHistoryFilter('todas')" class="py-2 px-2.5 rounded-xl text-[11px] font-bold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition flex items-center justify-center gap-1.5 cursor-pointer">
+                    <span>Todas</span>
+                    <span id="count-todas" class="px-1.5 py-0.5 rounded-full text-[9px] bg-slate-200 text-slate-700 font-extrabold leading-none">0</span>
+                </button>
+            </div>
+
+            <!-- BUSCADOR INTELIGENTE -->
+            <div class="mb-5">
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">🔍 Buscar por Cliente, Folio o Teléfono</label>
+                <input type="text" id="admin-search-input" oninput="renderHistory()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs text-slate-900 focus:outline-none focus:border-purple-500/50 focus:ring-2 focus:ring-purple-500/15 transition-all" placeholder="Escribe nombre, folio o teléfono (ej: Carlos, #0001)...">
+                <p class="text-[9px] text-slate-400 mt-1.5">💡 Usa los filtros de arriba o el botón <b>📦 Archivar</b> para ocultar notas antiguas sin borrarlas.</p>
+            </div>
+
+            <div id="history-container" class="flex flex-col gap-3">
+                <!-- Se inyectará el historial dinámicamente -->
+            </div>
+        </div>
+    </main>
+
+    <!-- VIEW CLIENT (RECIBO DIGITAL) -->
+    <main class="hidden flex-1 w-full max-w-[600px] mx-auto px-4 py-6 animated-view" id="view-client">
+        <div class="fluent-glass-card rounded-3xl p-6 relative overflow-hidden shadow-2xl transition-all duration-500 hover:shadow-purple-500/35">
+            
+            <!-- SELLO OFICIAL DE "PAGADO" -->
+            <div id="c-paid-stamp" class="absolute top-28 right-6 border-[5px] border-double border-emerald-500 text-emerald-500 uppercase font-black text-[13px] px-4 py-1.5 rounded-lg rotate-[-12deg] pointer-events-none select-none tracking-widest flex flex-col items-center justify-center shadow-[0_0_25px_rgba(16,185,129,0.55)] z-40 bg-black/5 backdrop-blur-[1.5px] hidden">
+                <span class="text-[15px] tracking-wider font-extrabold">PAGADO</span>
+                <span class="text-[7.5px] tracking-widest opacity-90 font-extrabold mt-0.5">✓ RECIBIDO ADBA</span>
+            </div>
+
+            <div class="text-center mb-6">
+                <img src="logo.png" alt="Logo ADBA" class="mx-auto h-12 w-auto mb-3 filter drop-shadow-[0_0_12px_rgba(176,38,255,0.55)]" onerror="this.src='https://placehold.co/150x60/111111/b026ff?text=ADBA'">
+                
+                <div class="select-none py-2 rounded-xl hover:bg-slate-900/5 transition-all duration-300">
+                    <div class="text-[11px] font-bold text-slate-800 tracking-wide uppercase flex flex-col items-center justify-center gap-1.5">
+                        <div class="cursor-pointer hover:text-purple-700 transition" ondblclick="openGoogleMaps()" title="Doble clic para ver en Google Maps">
+                            J. T. Cuellar 79A-H Col. Obrera 06800 CDMX
+                        </div>
+                        <div class="cursor-pointer text-slate-600 hover:text-purple-700 transition mt-1" ondblclick="openEmailClient()" title="Doble clic para enviar correo">
+                            arturdbh@hotmail.com
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-2.5">
+                    <a href="https://wa.me/525583938608?text=Hola%20ADBA%20tengo%20una%20duda%20sobre%20mi%20remisi%C3%B3n" 
+                       target="_blank" 
+                       class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold tracking-wide hover:bg-emerald-100 transition-all shadow-sm">
+                        Contacto ADBA: 5583938608
+                    </a>
+                </div>
+            </div>
+
+            <div class="border-b border-slate-300 pb-4 mb-4 grid grid-cols-2 gap-4">
+                <div>
+                    <span class="block text-[9px] text-slate-500 uppercase font-bold tracking-wider">Folio Remisión</span>
+                    <p id="c-folio" class="text-sm font-extrabold text-purple-700 hover:scale-105 transition duration-200">#0000</p>
+                </div>
+                <div class="text-right">
+                    <span class="block text-[9px] text-slate-500 uppercase font-bold tracking-wider mb-1">Estatus</span>
+                    <span id="c-status-badge" class="inline-block text-[9px] font-bold uppercase px-3 py-1 rounded-full bg-orange-100 text-orange-800 border border-orange-200">Pendiente</span>
+                </div>
+                <div class="col-span-2">
+                    <span class="block text-[9px] text-slate-500 uppercase font-bold tracking-wider">Cliente</span>
+                    <p id="c-cliente" class="text-sm font-bold text-slate-900 interactive-text">Buscando remisión en ADBA Cloud...</p>
+                    <p id="c-telefono" class="text-xs text-slate-500 font-medium hidden mt-0.5"></p>
+                </div>
+                <div class="col-span-2 hidden" id="c-fecha-entrega-container">
+                    <span class="block text-[9px] text-slate-500 uppercase font-bold tracking-wider">Fecha de Entrega Estimada</span>
+                    <p id="c-fecha-entrega" class="text-xs font-bold text-emerald-700 interactive-text">Cargando...</p>
+                </div>
+            </div>
+
+            <!-- MINIATURA DE BOCETO DE REFERENCIA -->
+            <div id="c-imagen-container" class="mb-5 hidden">
+                <h4 class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2 flex items-center gap-1 interactive-heading">
+                    Imagen / Boceto de Referencia
+                </h4>
+                <div class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white/40 p-1.5 cursor-pointer group shadow-sm hover:border-purple-500/30 transition-all" onclick="expandClientImage()">
+                    <img id="c-imagen-preview" src="" alt="Boceto de diseño" class="w-full h-auto max-h-48 object-cover rounded-xl transition duration-300 group-hover:scale-[1.015]" onerror="this.style.display='none';">
+                    <div class="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center rounded-xl">
+                        <span class="text-[10px] font-extrabold text-white tracking-widest uppercase flex items-center gap-1">
+                            🔎 Ampliar Imagen
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <h4 class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-3 flex items-center gap-1 interactive-heading">
+                Conceptos Facturados
+            </h4>
+            <div id="c-concepts-list" class="flex flex-col gap-2 mb-4">
+                <!-- Se poblará dinámicamente -->
+            </div>
+
+            <div id="c-observaciones-container" class="mb-5 hidden">
+                <h4 class="text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2 flex items-center gap-1 interactive-heading">
+                    Observaciones de la Entrega
+                </h4>
+                <div id="c-observaciones" class="bg-white/40 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 italic leading-relaxed hover:border-purple-500/30 hover:bg-white/60 transition duration-300">
+                    <!-- Se llenará dinámicamente -->
+                </div>
+            </div>
+
+            <div class="bg-white/50 border border-white/60 rounded-2xl p-4 mb-4 text-xs flex flex-col gap-2">
+                <div class="flex justify-between text-slate-600 interactive-text">
+                    <span>Subtotal</span>
+                    <span id="c-subtotal">$0.00</span>
+                </div>
+                <div class="flex justify-between text-slate-600 hidden interactive-text" id="c-iva-row">
+                    <span>IVA (16%)</span>
+                    <span id="c-iva">$0.00</span>
+                </div>
+                <div class="flex justify-between text-orange-700 font-semibold interactive-price">
+                    <span>A Cuenta</span>
+                    <span id="c-acuenta">-$0.00</span>
+                </div>
+                <div class="flex justify-between text-slate-600 border-t border-slate-200 pt-2 interactive-text" id="c-metodo-row">
+                    <span>Método de Pago</span>
+                    <span id="c-metodo" class="font-bold text-slate-800">Efectivo</span>
+                </div>
+                <div class="flex justify-between text-base font-extrabold text-slate-900 border-t border-dashed border-slate-400 pt-3 mt-1 interactive-price">
+                    <span>Saldo Neto Pendiente</span>
+                    <span id="c-total">$0.00</span>
+                </div>
+
+                <!-- CLÁUSULAS DE ENTREGA (SÍ VISIBLES EN EL RECIBO) -->
+                <div class="mt-4 p-3 bg-amber-500/5 border border-amber-500/10 rounded-xl text-[10px] text-slate-500 leading-relaxed text-center">
+                    ⚠️ <strong>Políticas de entrega:</strong> <span id="c-clausulas-text">Todo trabajo requiere el 50% de anticipo y el resto a contraentrega. No se envían trabajos si no son liquidados en su totalidad.</span>
+                </div>
+            </div>
+
+            <!-- BOTÓN PARA DESPLEGAR FIRMA DIGITAL -->
+            <div id="c-signature-trigger-container" class="mb-4">
+                <button id="c-btn-open-signature" class="w-full py-3 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-purple-700 hover:text-white transition-all duration-300 flex items-center justify-center gap-2 border border-slate-200 shadow-sm" onclick="toggleSignatureArea()">
+                    ✍️ Firmar de Conformidad / Autorización
+                </button>
+            </div>
+
+            <!-- ÁREA EXPANDIBLE DE FIRMA INTERACTIVA (CANVAS) -->
+            <div id="c-signature-pad-area" class="hidden mb-4 p-4 bg-white/90 border border-slate-200 rounded-2xl flex flex-col items-center gap-3 animated-view shadow-inner">
+                <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider text-center">Dibuja la firma de conformidad abajo</p>
+                <div class="border border-slate-300 rounded-xl overflow-hidden bg-slate-50 w-full relative">
+                    <canvas id="signature-canvas" class="w-full h-32 block cursor-crosshair touch-none" style="touch-action: none;"></canvas>
+                </div>
+                <div class="flex gap-2 w-full">
+                    <button onclick="clearSignatureCanvas()" class="flex-1 py-2 rounded-lg text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                        Limpiar Lienzo
+                    </button>
+                    <button onclick="saveSignatureCanvas()" class="flex-1 py-2 rounded-lg text-[10px] font-bold bg-purple-700 text-white hover:bg-purple-800 transition">
+                        Guardar Firma
+                    </button>
+                </div>
+            </div>
+
+            <!-- ÁREA DE MOSTRAR FIRMA CAPTURADA -->
+            <div id="c-signature-saved-area" class="hidden mb-4 p-4 bg-emerald-500/5 border border-emerald-500/20 rounded-2xl flex flex-col items-center gap-2 animated-view">
+                <div class="flex items-center gap-1.5">
+                    <span class="text-emerald-700 font-extrabold text-[10px] uppercase tracking-wider">✓ Conformidad Registrada</span>
+                </div>
+                <div class="p-2 bg-white rounded-xl border border-emerald-200 w-full max-w-[280px] flex justify-center">
+                    <img id="c-saved-signature-img" src="" alt="Firma Autorizada" class="max-h-20 w-auto object-contain">
+                </div>
+            </div>
+
+            <!-- BOTÓN DE TRANSFERENCIA -->
+            <div id="c-transfer-btn-container" class="mt-4 hidden animate-[slideUp_0.4s_ease-out]">
+                <a href="https://transferencia-vercel.vercel.app/" target="_blank" class="w-full py-3.5 rounded-2xl text-xs font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white shadow-lg shadow-blue-500/20 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-500/30 active:translate-y-0 transition-all duration-300 flex items-center justify-center gap-2.5 border border-white/10">
+                    Ver Datos de Transferencia Bancaria
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center text-[10px] text-slate-500 py-6 mt-6 border-t border-white/5 bg-black/40 tracking-wider">
+        Diseñado por: ADBA 2026.
+    </footer>
+
+    <!-- SCRIPT DE CONFIGURACIÓN Y FUNCIONES -->
+    <script>
+        // Claves Reales de Firebase de ADBA
+        let apiKeyRaw = "AIzaSyBrOY3lldremv8ByKLZYkwAmx6VzK3TQIs";
+        const FIREBASE_PROJECT_ID = "adba-remisiones";
+        const FIREBASE_APP_ID = "1:14655226458:web:52b7c4bcc40fd7060b4e63";
+
+        // Cláusula por defecto de ADBA
+        const DEFAULT_CLAUSULAS = "Todo trabajo requiere el 50% de anticipo y el resto a contraentrega. No se envían trabajos si no son liquidados en su totalidad.";
+
+        // Catálogo Inicial Sugerido para ADBA
+        const DEFAULT_QUICK_CONCEPTS = [
+            { desc: "Catálogo de 8 Páginas", price: 1920 },
+            { desc: "Diseño de Catálogo 16 Pág", price: 3200 },
+            { desc: "Identidad Visual / Logotipo", price: 1500 },
+            { desc: "Diseño Social Media (10 Posts)", price: 950 },
+            { desc: "Lona Publicitaria Impresa", price: 650 },
+            { desc: "Tarjetas de Presentación Premium", price: 450 }
+        ];
+
+        let dbRemisiones = JSON.parse(localStorage.getItem('db_remisiones')) || [];
+        let nextFolioInt = parseInt(localStorage.getItem('next_folio_int')) || 1;
+        let quickConcepts = JSON.parse(localStorage.getItem('quick_concepts')) || DEFAULT_QUICK_CONCEPTS;
+        
+        let currentRemisionId = null; 
+        let currentHistoryFilter = 'pendientes';
+        let activeAdminIVA = false;
+        let pendingConfirmAction = null;
+        let editingRemisionId = null;
+        
+        let currentMetodoPago = "Efectivo"; 
+        let currentEstatusPago = false;
+        let currentRequiereFirma = false; 
+        let adminSelectedImageBase64 = ""; 
+
+        let sigCanvas = null;
+        let sigCtx = null;
+        let isDrawing = false;
+
+        let firestoreDb = null;
+        let firebaseUnsubscribe = null;
+        let clientUnsubscribe = null;
+
+        // DICTADO DE VOZ Y ASISTENTE INTELIGENTE IA
+        let iaRecognition = null;
+        function startIADictation() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                showToast("Tu navegador o móvil no soporta dictado por voz nativo.", "error");
+                return;
+            }
+
+            const btn = document.getElementById('btn-ia-dictar');
+            const statusEl = document.getElementById('ia-status');
+            const inputEl = document.getElementById('ia-raw-input');
+
+            if (iaRecognition) {
+                iaRecognition.stop();
+                return;
+            }
+
+            try {
+                iaRecognition = new SpeechRecognition();
+                iaRecognition.lang = 'es-MX';
+                iaRecognition.interimResults = false;
+                iaRecognition.continuous = false;
+
+                iaRecognition.onstart = () => {
+                    btn.innerHTML = "🛑 Detener Grabación";
+                    btn.className = "py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-700 text-white transition-all flex items-center justify-center gap-1.5 animate-pulse cursor-pointer";
+                    statusEl.innerText = "Escuchando... 🎙️";
+                    statusEl.className = "text-[9px] text-red-600 font-bold bg-red-50 px-2 py-0.5 rounded-md animate-pulse";
+                };
+
+                iaRecognition.onresult = (event) => {
+                    const resultText = event.results[0][0].transcript;
+                    inputEl.value = resultText;
+                    showToast("Voz transcrita con éxito.");
+                };
+
+                iaRecognition.onerror = (event) => {
+                    console.error("Falla en reconocimiento:", event);
+                    showToast("No se detectó audio o el micrófono está bloqueado.", "error");
+                };
+
+                iaRecognition.onend = () => {
+                    btn.innerHTML = "🎙️ Dictar Nota";
+                    btn.className = "py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-all flex items-center justify-center gap-1.5 cursor-pointer";
+                    statusEl.innerText = "Listo";
+                    statusEl.className = "text-[9px] text-slate-500 font-semibold bg-slate-100 px-2 py-0.5 rounded-md";
+                    iaRecognition = null;
+                };
+
+                iaRecognition.start();
+            } catch (e) {
+                console.error(e);
+                showToast("Falla al iniciar micrófono.", "error");
+            }
+        }
+
+        async function processRawTextWithIA() {
+            const rawText = document.getElementById('ia-raw-input').value.trim();
+            if (!rawText) {
+                showToast("Por favor, ingresa o dicta primero algún texto.", "error");
+                return;
+            }
+
+            const statusEl = document.getElementById('ia-status');
+            const procBtn = document.getElementById('btn-ia-procesar');
+            statusEl.innerText = "Analizando... 🧠";
+            statusEl.className = "text-[9px] text-purple-600 font-bold bg-purple-50 px-2 py-0.5 rounded-md animate-pulse";
+            procBtn.disabled = true;
+
+            const todayStr = "2026-07-20"; // Fecha de contexto actual de 2026-07-20
+
+            const systemPrompt = `Eres un asistente administrativo de ADBA. 
+            Analiza el texto y extrae los campos de remisión en JSON estructurado.
+            REGLAS CRÍTICAS PARA LA FECHA DE ENTREGA:
+            - Hoy es Lunes 20 de Julio de 2026 (${todayStr}).
+            - Si dice 'mañana', calcula que la entrega es para el 2026-07-21.
+            - Si dice un día específico, calcúlalo basado en la fecha de hoy.
+            - Si no se especifica ninguna fecha, pon por defecto exactamente 3 días a partir de hoy, es decir, el jueves 23 de Julio de 2026 (${todayStr} + 3 días).
+            - Formato devuelto: YYYY-MM-DD.`;
+
+            const userQuery = `Analiza detalladamente este texto y rellena todos los campos posibles en el JSON: "${rawText}"`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            "cliente": { "type": "STRING" },
+                            "telefono": { "type": "STRING" },
+                            "fecha_entrega": { "type": "STRING" },
+                            "conceptos": {
+                                "type": "ARRAY",
+                                "items": {
+                                    "type": "OBJECT",
+                                    "properties": {
+                                        "desc": { "type": "STRING" },
+                                        "cant": { "type": "NUMBER" },
+                                        "price": { "type": "NUMBER" }
+                                    },
+                                    "required": ["desc", "cant", "price"]
+                                }
+                            },
+                            "observaciones": { "type": "STRING" },
+                            "a_cuenta": { "type": "NUMBER" }
+                        },
+                        "required": ["cliente", "conceptos"]
+                    }
+                },
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            const apiKey = ""; // API Key de Gemini
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) throw new Error("Falla en el servicio de IA");
+
+                const result = await response.json();
+                const jsonText = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!jsonText) throw new Error("Datos no estructurados por el asistente");
+
+                const parsed = JSON.parse(jsonText);
+
+                if (parsed.cliente) document.getElementById('admin-cliente-input').value = parsed.cliente;
+                if (parsed.telefono) document.getElementById('admin-telefono-input').value = parsed.telefono;
+                if (parsed.fecha_entrega) document.getElementById('admin-fecha-entrega').value = parsed.fecha_entrega;
+                if (parsed.observaciones) document.getElementById('admin-observaciones-input').value = parsed.observaciones;
+                if (parsed.a_cuenta !== undefined) document.getElementById('admin-acuenta-input').value = parsed.a_cuenta;
+
+                const wrapper = document.getElementById('concepts-wrapper');
+                wrapper.innerHTML = "";
+                if (parsed.conceptos && parsed.conceptos.length > 0) {
+                    parsed.conceptos.forEach(concept => {
+                        const row = document.createElement('div');
+                        row.className = 'flex gap-2 items-center animated-view';
+                        row.innerHTML = `
+                            <input type="text" placeholder="Concepto/Descripción" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-3 text-xs text-slate-900 focus:outline-none focus:border-purple-500/50 transition c-desc" value="${concept.desc}">
+                            <input type="number" placeholder="Cant" class="w-16 bg-slate-50 border border-slate-200 rounded-xl px-2 py-3 text-xs text-slate-900 text-center focus:outline-none focus:border-purple-500/50 transition c-cant" value="${concept.cant}" oninput="calculateAdminMath()">
+                            <input type="number" placeholder="Precio" class="w-24 bg-slate-50 border border-slate-200 rounded-xl px-2 py-3 text-xs text-slate-900 text-right focus:outline-none focus:border-purple-500/50 transition c-price" value="${concept.price}" oninput="calculateAdminMath()">
+                            <button class="w-10 h-10 flex items-center justify-center bg-red-500/10 text-red-600 rounded-xl hover:bg-red-500 hover:text-white transition" onclick="deleteConceptoRow(this)">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+                            </button>
+                        `;
+                        wrapper.appendChild(row);
+                    });
+                } else {
+                    addConceptoRow();
+                }
+
+                calculateAdminMath();
+                showToast("✨ Formulario autocompletado por el Asistente IA.");
+                statusEl.innerText = "Llenado Listo ✓";
+                statusEl.className = "text-[9px] text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded-md";
+                document.getElementById('ia-raw-input').value = "";
+            } catch (err) {
+                console.error(err);
+                showToast("El Asistente IA no pudo interpretar el texto.", "error");
+                statusEl.innerText = "Fallo ❌";
+                statusEl.className = "text-[9px] text-red-600 font-bold bg-red-50 px-2 py-0.5 rounded-md";
+            } finally {
+                procBtn.disabled = false;
+            }
+        }
+
+        // CONTROL DE CARGA FADE OUT
+        setTimeout(() => {
+            const loader = document.getElementById('loading-screen');
+            if (loader) {
+                loader.classList.add('opacity-0', 'pointer-events-none');
+                setTimeout(() => loader.remove(), 700);
+            }
+        }, 1500);
+
+        window.onload = function() {
+            try {
+                const today = new Date().toISOString().split('T')[0];
+                const dateInput = document.getElementById('admin-fecha-entrega');
+                if (dateInput) dateInput.value = today;
+
+                const clausulasInput = document.getElementById('admin-clausulas-input');
+                if (clausulasInput) clausulasInput.value = DEFAULT_CLAUSULAS;
+
+                setMetodoPago("Efectivo");
+                setEstatusPago(false);
+                setRequiereFirma(false);
+                renderQuickConceptsTags();
+                renderHistory();
+                calculateStats();
+                initFirebase(); 
+            } catch(e) {
+                console.error("Error en inicialización:", e);
+            }
+        }
+
+        // ESCUCHADOR GLOBAL DE PORTAPAPELES (PEGAR Ctrl+V)
+        window.addEventListener('paste', function(e) {
+            const isClient = document.documentElement.classList.contains('is-client-view');
+            if (isClient) return;
+
+            const items = (e.clipboardData || e.originalEvent.clipboardData).items;
+            for (let i = 0; i < items.length; i++) {
+                if (items[i].type.indexOf("image") === 0) {
+                    const file = items[i].getAsFile();
+                    processImageFile(file);
+                    e.preventDefault();
+                    break;
+                }
+            }
+        });
+
+        function triggerImageUpload() {
+            document.getElementById('admin-image-file').click();
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            const dropzone = document.getElementById('admin-image-dropzone');
+            if (dropzone) dropzone.classList.add('border-purple-500', 'bg-purple-50/15');
+        }
+
+        function handleDragLeave(e) {
+            e.preventDefault();
+            const dropzone = document.getElementById('admin-image-dropzone');
+            if (dropzone) dropzone.classList.remove('border-purple-500', 'bg-purple-50/15');
+        }
+
+        function handleImageDrop(e) {
+            e.preventDefault();
+            const dropzone = document.getElementById('admin-image-dropzone');
+            if (dropzone) dropzone.classList.remove('border-purple-500', 'bg-purple-50/15');
+            const file = e.dataTransfer.files[0];
+            if (file) processImageFile(file);
+        }
+
+        function handleImageFileSelect(e) {
+            const file = e.target.files[0];
+            if (file) processImageFile(file);
+        }
+
+        // COMPRESIÓN DE IMÁGENES
+        function processImageFile(file) {
+            if (!file || !file.type.match('image.*')) {
+                showToast("Por favor, selecciona una imagen válida.", "error");
+                return;
+            }
+            
+            showToast("Procesando imagen...");
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_WIDTH = 600;
+                    const MAX_HEIGHT = 600;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height) {
+                        if (width > MAX_WIDTH) {
+                            height *= MAX_WIDTH / width;
+                            width = MAX_WIDTH;
+                        }
+                    } else {
+                        if (height > MAX_HEIGHT) {
+                            width *= MAX_HEIGHT / height;
+                            height = MAX_HEIGHT;
+                        }
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    adminSelectedImageBase64 = canvas.toDataURL('image/jpeg', 0.6);
+                    
+                    const previewImg = document.getElementById('admin-image-preview');
+                    const emptyState = document.getElementById('dropzone-empty-state');
+                    const previewState = document.getElementById('dropzone-preview-state');
+                    
+                    if (previewImg && emptyState && previewState) {
+                        previewImg.src = adminSelectedImageBase64;
+                        emptyState.classList.add('hidden');
+                        previewState.classList.remove('hidden');
+                        showToast("✓ Imagen procesada.");
+                    }
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeAdminImage(e) {
+            if (e) e.stopPropagation();
+            adminSelectedImageBase64 = "";
+            
+            const previewImg = document.getElementById('admin-image-preview');
+            const emptyState = document.getElementById('dropzone-empty-state');
+            const previewState = document.getElementById('dropzone-preview-state');
+            const fileInput = document.getElementById('admin-image-file');
+            
+            if (previewImg && emptyState && previewState) {
+                previewImg.src = "";
+                emptyState.classList.remove('hidden');
+                previewState.classList.add('hidden');
+            }
+            if (fileInput) fileInput.value = "";
+            showToast("Imagen eliminada.");
+        }
+
+        async function initFirebase() {
+            let apiKey = apiKeyRaw;
+            if (apiKey.startsWith("AlzaSy")) {
+                apiKey = "AIzaSy" + apiKey.substring(6);
+            }
+
+            const config = {
+                apiKey: apiKey,
+                authDomain: `${FIREBASE_PROJECT_ID}.firebaseapp.com`,
+                projectId: FIREBASE_PROJECT_ID,
+                storageBucket: `${FIREBASE_PROJECT_ID}.appspot.com`,
+                appId: FIREBASE_APP_ID
+            };
+
+            try {
+                if (typeof firebase !== 'undefined') {
+                    if (firebase.apps.length === 0) {
+                        firebase.initializeApp(config);
+                    }
+                    firestoreDb = firebase.firestore();
+
+                    try {
+                        await firebase.auth().signInAnonymously();
+                    } catch (authError) {
+                        console.warn("Autenticación anónima deshabilitada:", authError);
+                    }
+
+                    checkUrlParams();
+
+                    const isClient = document.documentElement.classList.contains('is-client-view');
+                    if (!isClient) {
+                        setupAdminListener();
+                    }
+                }
+            } catch(e) {
+                console.error("Falla al iniciar Firebase:", e);
+            }
+        }
+
+        function setupAdminListener() {
+            if (!firestoreDb) return;
+            try {
+                if (firebaseUnsubscribe) firebaseUnsubscribe();
+
+                firebaseUnsubscribe = firestoreDb.collection("remisiones")
+                    .onSnapshot((snapshot) => {
+                        let cloudData = [];
+                        snapshot.forEach((doc) => {
+                            cloudData.push(doc.data());
+                        });
+
+                        cloudData.sort((a, b) => b.id.localeCompare(a.id));
+                        dbRemisiones = cloudData;
+                        localStorage.setItem('db_remisiones', JSON.stringify(dbRemisiones));
+                        
+                        if (dbRemisiones.length > 0) {
+                            const maxId = Math.max(...dbRemisiones.map(r => parseInt(r.id) || 0));
+                            if (maxId >= nextFolioInt) {
+                                nextFolioInt = maxId + 1;
+                                localStorage.setItem('next_folio_int', nextFolioInt);
+                            }
+                        }
+
+                        renderHistory();
+                        calculateStats();
+                    }, (error) => {
+                        console.error("Error en Firebase Listener:", error);
+                    });
+            } catch(e) {
+                console.error("Error al configurar escuchas:", e);
+            }
+        }
+
+        function checkUrlParams() {
+            try {
+                const urlParams = new URLSearchParams(window.location.search);
+                if(urlParams.has('id')) {
+                    const id = urlParams.get('id');
+                    document.documentElement.classList.add('is-client-view');
+                    switchTab('client');
+
+                    const clientLoader = document.getElementById('c-cliente');
+                    if (clientLoader) {
+                        clientLoader.innerText = "Buscando remisión en ADBA Cloud...";
+                    }
+
+                    if (firestoreDb) {
+                        if (clientUnsubscribe) clientUnsubscribe();
+
+                        clientUnsubscribe = firestoreDb.collection("remisiones").doc(id)
+                            .onSnapshot((doc) => {
+                                if (doc.exists) {
+                                    const remCloud = doc.data();
+                                    const oldPaidStatus = remCloud.pagado;
+                                    
+                                    const currentLocal = dbRemisiones.find(r => r.id === id);
+                                    const wasAlreadyPaid = currentLocal ? currentLocal.pagado : false;
+
+                                    const existingIndex = dbRemisiones.findIndex(r => r.id === remCloud.id);
+                                    if (existingIndex !== -1) {
+                                        dbRemisiones[existingIndex] = remCloud;
+                                    } else {
+                                        dbRemisiones.unshift(remCloud);
+                                    }
+                                    localStorage.setItem('db_remisiones', JSON.stringify(dbRemisiones));
+                                    
+                                    loadRemisionInClient(remCloud.id);
+
+                                    if (oldPaidStatus === true && wasAlreadyPaid === false) {
+                                        playChime('success');
+                                        confetti({
+                                            particleCount: 180,
+                                            spread: 90,
+                                            origin: { y: 0.6 },
+                                            colors: ['#2ecc71', '#b026ff', '#ffffff']
+                                        });
+                                    }
+                                } else {
+                                    if (clientLoader) {
+                                        clientLoader.innerText = "Error: Registro no encontrado.";
+                                    }
+                                    showToast("La remisión #" + id + " no existe.", "error");
+                                }
+                            }, (error) => {
+                                console.error("Falla en sincronización de cliente:", error);
+                                if (clientLoader) {
+                                    clientLoader.innerText = "Error de red con ADBA Cloud.";
+                                }
+                            });
+                    }
+                }
+            } catch(e) {
+                console.error("Error al evaluar parámetros url:", e);
+            }
+        }
+
+        // RENDERS E INTERACTUACIONES DE INTERFAZ
+        function setHistoryFilter(filter) {
+            currentHistoryFilter = filter;
+            const filters = ['pendientes', 'pagadas', 'archivadas', 'todas'];
+            const activeStyles = {
+                pendientes: {
+                    btn: "py-2 px-2.5 rounded-xl text-[11px] font-bold border border-orange-500/40 bg-orange-500/15 text-orange-800 transition flex items-center justify-center gap-1.5 cursor-pointer",
+                    badge: "px-1.5 py-0.5 rounded-full text-[9px] bg-orange-600 text-white font-extrabold leading-none"
+                },
+                pagadas: {
+                    btn: "py-2 px-2.5 rounded-xl text-[11px] font-bold border border-emerald-500/40 bg-emerald-500/15 text-emerald-800 transition flex items-center justify-center gap-1.5 cursor-pointer",
+                    badge: "px-1.5 py-0.5 rounded-full text-[9px] bg-emerald-600 text-white font-extrabold leading-none"
+                },
+                archivadas: {
+                    btn: "py-2 px-2.5 rounded-xl text-[11px] font-bold border border-slate-500/40 bg-slate-700 text-white transition flex items-center justify-center gap-1.5 cursor-pointer",
+                    badge: "px-1.5 py-0.5 rounded-full text-[9px] bg-white/20 text-white font-extrabold leading-none"
+                },
+                todas: {
+                    btn: "py-2 px-2.5 rounded-xl text-[11px] font-bold border border-purple-500/40 bg-purple-500/15 text-purple-800 transition flex items-center justify-center gap-1.5 cursor-pointer",
+                    badge: "px-1.5 py-0.5 rounded-full text-[9px] bg-purple-700 text-white font-extrabold leading-none"
+                }
+            };
+            const inactiveBtn = "py-2 px-2.5 rounded-xl text-[11px] font-bold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition flex items-center justify-center gap-1.5 cursor-pointer";
+            const inactiveBadge = "px-1.5 py-0.5 rounded-full text-[9px] bg-slate-200 text-slate-700 font-extrabold leading-none";
+
+            filters.forEach(f => {
+                const btn = document.getElementById(`filter-btn-${f}`);
+                const badge = document.getElementById(`count-${f}`);
+                if (!btn || !badge) return;
+                if (f === filter) {
+                    btn.className = activeStyles[f].btn;
+                    badge.className = activeStyles[f].badge;
+                } else {
+                    btn.className = inactiveBtn;
+                    badge.className = inactiveBadge;
+                }
+            });
+
+            renderHistory();
+        }
+
+        async function toggleArchiveAdmin(id) {
+            const rem = dbRemisiones.find(r => r.id === id);
+            if (!rem) return;
+
+            rem.archivado = !rem.archivado;
+            localStorage.setItem('db_remisiones', JSON.stringify(dbRemisiones));
+
+            if (firestoreDb) {
+                try {
+                    await firestoreDb.collection("remisiones").doc(id).update({ archivado: rem.archivado });
+                } catch (e) {
+                    console.error("Error al actualizar estado de archivo en Firebase:", e);
+                }
+            }
+
+            showToast(rem.archivado
+                ? `Remisión #${id} movida a Archivadas.`
+                : `Remisión #${id} restaurada de Archivadas.`);
+
+            renderHistory();
+            calculateStats();
+        }
+
+        function renderHistory() {
+            const container = document.getElementById('history-container');
+            if (!container) return;
+
+            const searchInput = document.getElementById('admin-search-input');
+            const searchQuery = searchInput ? searchInput.value.trim().toLowerCase() : "";
+
+            // Actualizar contadores de filtros y badges de navegación
+            const pendientesCount = dbRemisiones.filter(r => !r.pagado && !r.archivado).length;
+            const pagadasCount = dbRemisiones.filter(r => !!r.pagado && !r.archivado).length;
+            const archivadasCount = dbRemisiones.filter(r => !!r.archivado).length;
+            const todasCount = dbRemisiones.length;
+
+            const elCountPend = document.getElementById('count-pendientes');
+            const elCountPag = document.getElementById('count-pagadas');
+            const elCountArch = document.getElementById('count-archivadas');
+            const elCountTodas = document.getElementById('count-todas');
+            const elNavBadge = document.getElementById('nav-history-badge');
+            const elShortcutText = document.getElementById('shortcut-pending-text');
+
+            if (elCountPend) elCountPend.innerText = pendientesCount;
+            if (elCountPag) elCountPag.innerText = pagadasCount;
+            if (elCountArch) elCountArch.innerText = archivadasCount;
+            if (elCountTodas) elCountTodas.innerText = todasCount;
+            if (elNavBadge) elNavBadge.innerText = pendientesCount;
+            if (elShortcutText) elShortcutText.innerText = `${pendientesCount} pendiente${pendientesCount === 1 ? '' : 's'}`;
+
+            if(dbRemisiones.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">No hay remisiones guardadas.</p>`;
+                return;
+            }
+
+            container.innerHTML = "";
+
+            const matchesSearchQuery = (rem) => {
+                if (!searchQuery) return true;
+                const cleanQuery = searchQuery.replace(/^#/, '');
+                const cliente = (rem.cliente || '').toLowerCase();
+                const id = String(rem.id || '').toLowerCase();
+                const tel = (rem.telefono || '').toLowerCase();
+                return cliente.includes(searchQuery) || id.includes(cleanQuery) || tel.includes(searchQuery);
+            };
+
+            const filteredRemisiones = dbRemisiones.filter(rem => {
+                if (!matchesSearchQuery(rem)) return false;
+
+                if (currentHistoryFilter === 'pendientes') {
+                    return !rem.pagado && !rem.archivado;
+                } else if (currentHistoryFilter === 'pagadas') {
+                    return !!rem.pagado && !rem.archivado;
+                } else if (currentHistoryFilter === 'archivadas') {
+                    return !!rem.archivado;
+                }
+                return true; // 'todas'
+            });
+
+            if (filteredRemisiones.length === 0) {
+                if (searchQuery !== "") {
+                    const totalMatchesAll = dbRemisiones.filter(matchesSearchQuery).length;
+                    if (currentHistoryFilter !== 'todas' && totalMatchesAll > 0) {
+                        container.innerHTML = `
+                            <div class="text-center py-6 flex flex-col items-center gap-2.5">
+                                <p class="text-xs text-slate-500">No hay coincidencias con "${searchQuery}" en <b>${currentHistoryFilter}</b>.</p>
+                                <button type="button" onclick="setHistoryFilter('todas')" class="px-4 py-2 rounded-xl text-xs font-bold bg-purple-600 text-white hover:bg-purple-700 transition">
+                                    Ver ${totalMatchesAll} resultado${totalMatchesAll === 1 ? '' : 's'} en Todas
+                                </button>
+                            </div>
+                        `;
+                    } else {
+                        container.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">No se encontraron remisiones que coincidan con "${searchQuery}".</p>`;
+                    }
+                } else if (currentHistoryFilter === 'pendientes') {
+                    container.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">No tienes remisiones pendientes. ¡Todo al día! 🎉</p>`;
+                } else if (currentHistoryFilter === 'pagadas') {
+                    container.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">No hay remisiones pagadas activas.</p>`;
+                } else if (currentHistoryFilter === 'archivadas') {
+                    container.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">No tienes remisiones archivadas.</p>`;
+                } else {
+                    container.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">No hay remisiones para mostrar.</p>`;
+                }
+                return;
+            }
+
+            filteredRemisiones.forEach(rem => {
+                const item = document.createElement('div');
+                const isPaid = !!rem.pagado;
+                const isArchived = !!rem.archivado;
+                
+                if (isArchived) {
+                    item.className = 'windows-acrylic border border-slate-300 bg-slate-100/80 p-4 rounded-2xl flex flex-col gap-3 hover:border-slate-400 transition-all text-slate-900 opacity-85 border-l-4 border-l-slate-500 shadow-sm';
+                } else if (isPaid) {
+                    item.className = 'windows-acrylic border border-emerald-300 bg-emerald-50/70 p-4 rounded-2xl flex flex-col gap-3 hover:border-emerald-500/50 transition-all text-slate-900 opacity-90 border-l-4 border-l-emerald-500 shadow-sm';
+                } else {
+                    item.className = 'windows-acrylic border border-slate-200 bg-white/95 p-4 rounded-2xl flex flex-col gap-3 hover:border-purple-500/30 transition-all text-slate-900 border-l-4 border-l-orange-500';
+                }
+                
+                const statusColor = isPaid ? 'text-emerald-700 bg-emerald-50 border-emerald-200' : 'text-orange-700 bg-orange-50 border-orange-200';
+                const statusText = isPaid ? 'PAGADO ✓' : 'PENDIENTE';
+                const paymentIcon = (rem.metodo_pago === "Transferencia") ? "Transferencia" : "Efectivo";
+
+                item.innerHTML = `
+                    <div class="flex justify-between items-start cursor-pointer" onclick="viewInClient('${rem.id}')">
+                        <div class="text-xs flex-1">
+                            <strong class="text-purple-700 font-bold">#${rem.id}</strong> - ${rem.cliente}
+                            ${isArchived ? `<span class="ml-1 inline-block text-[8px] px-1.5 py-0.5 rounded-md font-extrabold bg-slate-200 text-slate-700 uppercase">Archivada</span>` : ''}<br>
+                            ${rem.telefono ? `<span class="text-[9px] text-slate-400 block mt-0.5">Tel: ${rem.telefono}</span>` : ''}
+                            <span class="text-[10px] text-slate-500 block mt-0.5">${rem.fecha || ''} • ${rem.conceptos ? rem.conceptos.length : 0} Conceptos</span>
+                            <span class="text-[9px] text-slate-400 font-semibold block mt-0.5">${paymentIcon}</span>
+                        </div>
+                        <div class="text-right text-xs">
+                            <span class="font-bold text-slate-900">$${(parseFloat(rem.total) || 0).toFixed(2)}</span><br>
+                            <span class="inline-block text-[9px] px-2 py-0.5 rounded-full font-extrabold border ${statusColor} mt-1">${statusText}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-200/60">
+                        <button onclick="startEditRemision('${rem.id}')" class="px-2.5 py-2 text-[10px] font-bold rounded-lg text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 transition flex items-center justify-center gap-1">
+                            ✏️ Editar
+                        </button>
+                        <button onclick="togglePaidAdmin('${rem.id}')" class="flex-1 min-w-[100px] py-2 text-[10px] font-bold rounded-lg text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition flex items-center justify-center gap-1.5">
+                            ${isPaid ? 'Marcar Pendiente' : 'Marcar Pagado'}
+                        </button>
+                        <button onclick="shareOnWhatsAppAdmin('${rem.id}')" class="flex-1 min-w-[100px] py-2 text-[10px] font-bold rounded-lg text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition flex items-center justify-center gap-1.5">
+                            Compartir Link
+                        </button>
+                        <button onclick="toggleArchiveAdmin('${rem.id}')" class="px-2.5 py-2 text-[10px] font-bold rounded-lg ${isArchived ? 'text-purple-700 bg-purple-50 hover:bg-purple-100 border-purple-200' : 'text-slate-600 bg-slate-50 hover:bg-slate-200 border-slate-200'} border transition flex items-center justify-center gap-1" title="${isArchived ? 'Restaurar de Archivadas' : 'Ocultar en Archivadas'}">
+                            ${isArchived ? '📤 Restaurar' : '📦 Archivar'}
+                        </button>
+                        <button onclick="deleteRemisionAdmin('${rem.id}')" class="px-2 py-2 text-[10px] font-bold rounded-lg text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 transition flex items-center justify-center gap-1" title="Eliminar Remisión">
+                            🗑️
+                        </button>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function expandClientImage() {
+            const src = document.getElementById('c-imagen-preview').src;
+            if (src && src.trim() !== '') {
+                document.getElementById('image-modal-src').src = src;
+                document.getElementById('image-modal').classList.remove('hidden');
+            }
+        }
+
+        function closeImageModal() {
+            document.getElementById('image-modal').classList.add('hidden');
+        }
+
+        function playChime(type) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                if (type === 'success') {
+                    const osc1 = ctx.createOscillator();
+                    const osc2 = ctx.createOscillator();
+                    const gainNode = ctx.createGain();
+                    osc1.type = 'sine';
+                    osc2.type = 'sine';
+                    osc1.frequency.setValueAtTime(523.25, ctx.currentTime);
+                    osc1.frequency.setValueAtTime(659.25, ctx.currentTime + 0.08);
+                    osc2.frequency.setValueAtTime(783.99, ctx.currentTime);
+                    osc2.frequency.setValueAtTime(1046.50, ctx.currentTime + 0.08);
+                    gainNode.gain.setValueAtTime(0.12, ctx.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+                    osc1.connect(gainNode);
+                    osc2.connect(gainNode);
+                    gainNode.connect(ctx.destination);
+                    osc1.start();
+                    osc2.start();
+                    osc1.stop(ctx.currentTime + 0.4);
+                    osc2.stop(ctx.currentTime + 0.4);
+                }
+            } catch (e) {
+                console.log("Audio no soportado.");
+            }
+        }
+
+        function openGoogleMaps() {
+            window.open("https://maps.app.goo.gl/WgZvPufzZnRutMmi7", '_blank');
+            showToast("Ubicación de ADBA abierta.");
+        }
+
+        function openEmailClient() {
+            window.location.href = "mailto:arturdbh@hotmail.com";
+            showToast("Abriendo correo...");
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            toast.className = `px-4 py-3 rounded-xl text-xs font-semibold shadow-2xl transition-all duration-300 transform translate-x-10 opacity-0 flex items-center gap-2 border pointer-events-auto`;
+            
+            if (type === 'success') {
+                toast.className += ' bg-emerald-950/95 border-emerald-500/30 text-emerald-300 backdrop-blur-md';
+                toast.innerHTML = `<span>${message}</span>`;
+            } else if (type === 'error') {
+                toast.className += ' bg-red-950/95 border-red-500/30 text-red-300 backdrop-blur-md';
+                toast.innerHTML = `<span>${message}</span>`;
+            }
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.remove('translate-x-10', 'opacity-0');
+            }, 50);
+
+            setTimeout(() => {
+                toast.classList.add('translate-x-10', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 5000); 
+        }
+
+        function customConfirm(title, desc, onConfirm) {
+            document.getElementById('confirm-title').innerText = title;
+            document.getElementById('confirm-desc').innerText = desc;
+            document.getElementById('confirm-modal').classList.remove('hidden');
+            pendingConfirmAction = onConfirm;
+        }
+
+        function closeConfirmModal(accepted) {
+            document.getElementById('confirm-modal').classList.add('hidden');
+            if (accepted && pendingConfirmAction) {
+                pendingConfirmAction();
+            }
+            pendingConfirmAction = null;
+        }
+
+        function switchTab(tab) {
+            const btnAdmin = document.getElementById('btn-tab-admin');
+            const btnHistory = document.getElementById('btn-tab-history');
+            const btnClient = document.getElementById('btn-tab-client');
+            const viewAdmin = document.getElementById('view-admin');
+            const viewHistory = document.getElementById('view-history');
+            const viewClient = document.getElementById('view-client');
+
+            if (!btnAdmin || !btnClient || !viewAdmin || !viewClient) return;
+
+            const inactiveTabClass = "px-2.5 sm:px-3.5 py-2 text-[11px] sm:text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition-all duration-200 flex items-center gap-1.5";
+            const activeTabClass = "px-2.5 sm:px-3.5 py-2 text-[11px] sm:text-xs font-semibold rounded-lg transition-all duration-200 bg-purple-700 text-white shadow-[0_4px_12px_rgba(176,38,255,0.45)] flex items-center gap-1.5";
+
+            btnAdmin.className = inactiveTabClass;
+            if (btnHistory) btnHistory.className = inactiveTabClass;
+            btnClient.className = inactiveTabClass;
+
+            viewAdmin.classList.add('hidden');
+            if (viewHistory) viewHistory.classList.add('hidden');
+            viewClient.classList.add('hidden');
+
+            if (tab === 'admin') {
+                btnAdmin.className = activeTabClass;
+                viewAdmin.classList.remove('hidden');
+            } else if (tab === 'history' && viewHistory) {
+                if (btnHistory) btnHistory.className = activeTabClass;
+                viewHistory.classList.remove('hidden');
+                renderHistory();
+            } else {
+                btnClient.className = activeTabClass;
+                viewClient.classList.remove('hidden');
+                if(!currentRemisionId && dbRemisiones.length > 0) {
+                    loadRemisionInClient(dbRemisiones[0].id);
+                }
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setMetodoPago(metodo) {
+            currentMetodoPago = metodo;
+            const btnEfectivo = document.getElementById('btn-metodo-efectivo');
+            const btnTransferencia = document.getElementById('btn-metodo-transferencia');
+
+            if (!btnEfectivo || !btnTransferencia) return;
+
+            if (metodo === 'Efectivo') {
+                btnEfectivo.className = "py-2.5 rounded-xl text-xs font-bold border border-purple-500/40 bg-purple-500/20 text-purple-700 transition";
+                btnTransferencia.className = "py-2.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition";
+            } else {
+                btnTransferencia.className = "py-2.5 rounded-xl text-xs font-bold border border-purple-500/40 bg-purple-500/20 text-purple-700 transition";
+                btnEfectivo.className = "py-2.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition";
+            }
+        }
+
+        function setEstatusPago(pagado) {
+            currentEstatusPago = pagado;
+            const btnPendiente = document.getElementById('btn-estatus-pendiente');
+            const btnPagado = document.getElementById('btn-estatus-pagado');
+
+            if (!btnPendiente || !btnPagado) return;
+
+            if (pagado) {
+                btnPagado.className = "py-2.5 rounded-xl text-xs font-bold border border-emerald-500/40 bg-emerald-500/20 text-emerald-700 transition";
+                btnPendiente.className = "py-2.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition";
+            } else {
+                btnPendiente.className = "py-2.5 rounded-xl text-xs font-bold border border-orange-500/40 bg-orange-500/20 text-orange-700 transition";
+                btnPagado.className = "py-2.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition";
+            }
+        }
+
+        function setRequiereFirma(requiere) {
+            currentRequiereFirma = requiere;
+            const btnNo = document.getElementById('btn-firma-no');
+            const btnSi = document.getElementById('btn-firma-si');
+
+            if (!btnNo || !btnSi) return;
+
+            if (requiere) {
+                btnSi.className = "py-2.5 rounded-xl text-xs font-bold border border-purple-500/40 bg-purple-500/20 text-purple-700 transition";
+                btnNo.className = "py-2.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition";
+            } else {
+                btnNo.className = "py-2.5 rounded-xl text-xs font-bold border border-purple-500/40 bg-purple-500/20 text-purple-700 transition";
+                btnSi.className = "py-2.5 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition";
+            }
+        }
+
+        function renderQuickConceptsTags() {
+            const container = document.getElementById('quick-concepts-tags');
+            if (!container) return;
+
+            if (quickConcepts.length === 0) {
+                container.innerHTML = `<span class="text-[10px] text-slate-400 italic">No hay conceptos rápidos configurados.</span>`;
+                return;
+            }
+
+            container.innerHTML = "";
+            quickConcepts.forEach((concept, index) => {
+                const btn = document.createElement('button');
+                btn.type = "button";
+                btn.className = "flex-shrink-0 px-3 py-1.5 text-[10px] font-bold rounded-lg bg-purple-500/10 border border-purple-500/20 text-purple-800 hover:bg-purple-500 hover:text-white transition-all flex items-center gap-1 cursor-pointer";
+                btn.onclick = () => quickFillConcept(concept.desc, concept.price);
+                btn.innerHTML = `<span>${concept.desc}</span> <span class="opacity-75">$${concept.price}</span>`;
+                container.appendChild(btn);
+            });
+        }
+
+        function quickFillConcept(desc, price) {
+            const rows = document.querySelectorAll('#concepts-wrapper > div');
+            if (rows.length === 1) {
+                const descInput = rows[0].querySelector('.c-desc');
+                const priceInput = rows[0].querySelector('.c-price');
+                const cantInput = rows[0].querySelector('.c-cant');
+
+                if (descInput && descInput.value.trim() === "" && (!priceInput || priceInput.value === "")) {
+                    descInput.value = desc;
+                    priceInput.value = price;
+                    cantInput.value = 1;
+                    calculateAdminMath();
+                    showToast("Concepto autocompletado en el primer renglón.");
+                    return;
+                }
+            }
+
+            const wrapper = document.getElementById('concepts-wrapper');
+            const row = document.createElement('div');
+            row.className = 'flex gap-2 items-center animated-view';
+            row.innerHTML = `
+                <input type="text" placeholder="Concepto/Descripción" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-3 text-xs text-slate-900 focus:outline-none focus:border-purple-500/50 transition c-desc" value="${desc}">
+                <input type="number" placeholder="Cant" class="w-16 bg-slate-50 border border-slate-200 rounded-xl px-2 py-3 text-xs text-slate-900 text-center focus:outline-none focus:border-purple-500/50 transition c-cant" value="1" oninput="calculateAdminMath()">
+                <input type="number" placeholder="Precio" class="w-24 bg-slate-50 border border-slate-200 rounded-xl px-2 py-3 text-xs text-slate-900 text-right focus:outline-none focus:border-purple-500/50 transition c-price" value="${price}" oninput="calculateAdminMath()">
+                <button class="w-10 h-10 flex items-center justify-center bg-red-500/10 text-red-600 rounded-xl hover:bg-red-500 hover:text-white transition" onclick="deleteConceptoRow(this)">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            `;
+            wrapper.appendChild(row);
+            calculateAdminMath();
+            showToast("Servicio añadido al recibo.");
+        }
+
+        function openQuickConceptsModal() {
+            const modal = document.getElementById('quick-concepts-modal');
+            const list = document.getElementById('quick-concepts-manage-list');
+            if (!modal || !list) return;
+
+            list.innerHTML = "";
+            quickConcepts.forEach((concept, index) => {
+                const item = document.createElement('div');
+                item.className = 'flex gap-2 items-center animated-view';
+                item.innerHTML = `
+                    <input type="text" placeholder="Servicio" class="flex-1 bg-slate-100 border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-purple-500/50 transition qc-desc" value="${concept.desc}">
+                    <input type="number" placeholder="Precio" class="w-24 bg-slate-100 border border-slate-200 rounded-xl px-2 py-2.5 text-xs text-slate-900 text-right focus:outline-none focus:border-purple-500/50 transition qc-price" value="${concept.price}">
+                    <button class="w-9 h-9 flex items-center justify-center bg-red-500/10 text-red-600 rounded-lg hover:bg-red-500 hover:text-white transition" onclick="this.parentElement.remove()">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                `;
+                list.appendChild(item);
+            });
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeQuickConceptsModal() {
+            document.getElementById('quick-concepts-modal').classList.add('hidden');
+        }
+
+        function addNewQuickConceptRow() {
+            const list = document.getElementById('quick-concepts-manage-list');
+            const item = document.createElement('div');
+            item.className = 'flex gap-2 items-center animated-view';
+            item.innerHTML = `
+                <input type="text" placeholder="Nuevo Servicio" class="flex-1 bg-slate-100 border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-purple-500/50 transition qc-desc">
+                <input type="number" placeholder="Precio" class="w-24 bg-slate-100 border border-slate-200 rounded-xl px-2 py-2.5 text-xs text-slate-900 text-right focus:outline-none focus:border-purple-500/50 transition qc-price">
+                <button class="w-9 h-9 flex items-center justify-center bg-red-500/10 text-red-600 rounded-lg hover:bg-red-500 hover:text-white transition" onclick="this.parentElement.remove()">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            `;
+            list.appendChild(item);
+            item.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function saveQuickConcepts() {
+            const rows = document.querySelectorAll('#quick-concepts-manage-list > div');
+            const updatedConcepts = [];
+
+            rows.forEach(row => {
+                const desc = row.querySelector('.qc-desc').value.trim();
+                const price = parseFloat(row.querySelector('.qc-price').value) || 0;
+                if (desc !== "") {
+                    updatedConcepts.push({ desc, price });
+                }
+            });
+
+            quickConcepts = updatedConcepts;
+            localStorage.setItem('quick_concepts', JSON.stringify(quickConcepts));
+            
+            renderQuickConceptsTags();
+            closeQuickConceptsModal();
+            showToast("Catálogo de conceptos rápidos guardado con éxito.");
+        }
+
+        function addConceptoRow() {
+            const wrapper = document.getElementById('concepts-wrapper');
+            const row = document.createElement('div');
+            row.className = 'flex gap-2 items-center animated-view';
+            row.innerHTML = `
+                <input type="text" placeholder="Concepto/Descripción" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-3 text-xs text-slate-900 focus:outline-none focus:border-purple-500/50 transition c-desc">
+                <input type="number" placeholder="Cant" class="w-16 bg-slate-50 border border-slate-200 rounded-xl px-2 py-3 text-xs text-slate-900 text-center focus:outline-none focus:border-purple-500/50 transition c-cant" value="1" oninput="calculateAdminMath()">
+                <input type="number" placeholder="Precio" class="w-24 bg-slate-50 border border-slate-200 rounded-xl px-2 py-3 text-xs text-slate-900 text-right focus:outline-none focus:border-purple-500/50 transition c-price" oninput="calculateAdminMath()">
+                <button class="w-10 h-10 flex items-center justify-center bg-red-500/10 text-red-600 rounded-xl hover:bg-red-500 hover:text-white transition" onclick="deleteConceptoRow(this)">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            `;
+            wrapper.appendChild(row);
+            calculateAdminMath();
+        }
+
+        function deleteConceptoRow(btn) {
+            const row = btn.parentElement;
+            const wrapper = document.getElementById('concepts-wrapper');
+            if(wrapper.children.length > 1) {
+                row.remove();
+                calculateAdminMath();
+            } else {
+                showToast("Se requiere mínimo un concepto.", "error");
+            }
+        }
+
+        function calculateAdminMath() {
+            let subtotal = 0;
+            const rows = document.querySelectorAll('#concepts-wrapper > div');
+            
+            rows.forEach(row => {
+                const cant = parseFloat(row.querySelector('.c-cant').value) || 0;
+                const price = parseFloat(row.querySelector('.c-price').value) || 0;
+                subtotal += (cant * price);
+            });
+
+            const iva = activeAdminIVA ? (subtotal * 0.16) : 0;
+            const acuenta = parseFloat(document.getElementById('admin-acuenta-input').value) || 0;
+            const total = (subtotal + iva) - acuenta;
+
+            document.getElementById('admin-subtotal').innerText = `$${subtotal.toFixed(2)}`;
+            document.getElementById('admin-iva').innerText = `$${iva.toFixed(2)}`;
+            document.getElementById('admin-anticipo').innerText = `-$${acuenta.toFixed(2)}`;
+            document.getElementById('admin-total').innerText = `$${total.toFixed(2)}`;
+
+            return { subtotal, iva, acuenta, total };
+        }
+
+        function toggleAdminIVA() {
+            activeAdminIVA = !activeAdminIVA;
+            const btn = document.getElementById('admin-iva-toggle');
+            if(activeAdminIVA) {
+                btn.className = "text-[10px] font-bold px-3 py-1.5 rounded-lg border border-purple-500/40 bg-purple-500/20 text-purple-700 transition";
+                btn.innerText = "Quitar IVA";
+            } else {
+                btn.className = "text-[10px] font-bold px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-100 hover:bg-slate-200 text-slate-700 transition";
+                btn.innerText = "Aplicar IVA";
+            }
+            calculateAdminMath();
+        }
+
+        function calculateStats() {
+            let totalCobrado = 0; 
+            let totalPendiente = 0; 
+            let totalACuenta = 0; 
+            
+            dbRemisiones.forEach(rem => {
+                const subtotal = parseFloat(rem.subtotal) || 0;
+                const iva = rem.iva_aplicado ? (subtotal * 0.16) : 0;
+                const totalFacturado = subtotal + iva;
+                const acuenta = parseFloat(rem.a_cuenta || rem.acuenta) || 0;
+                const saldoPendiente = parseFloat(rem.total) || 0;
+
+                if (rem.pagado) {
+                    totalCobrado += totalFacturado;
+                } else {
+                    totalCobrado += acuenta;
+                    totalPendiente += saldoPendiente;
+                    totalACuenta += acuenta;
+                }
+            });
+
+            document.getElementById('stat-cobrado').innerText = `$${totalCobrado.toFixed(2)}`;
+            document.getElementById('stat-pendiente').innerText = `$${totalPendiente.toFixed(2)}`;
+            document.getElementById('stat-acuenta').innerText = `$${totalACuenta.toFixed(2)}`;
+            document.getElementById('stat-total-count').innerText = dbRemisiones.length;
+        }
+
+        function startEditRemision(id) {
+            const rem = dbRemisiones.find(r => r.id === id);
+            if (!rem) return;
+
+            editingRemisionId = id;
+            
+            document.getElementById('form-heading-text').innerText = "Editar Remisión #" + id;
+            document.getElementById('edit-indicator-badge').classList.remove('hidden');
+            document.getElementById('btn-cancel-edit').classList.remove('hidden');
+            document.getElementById('btn-save-text').innerText = "💾 Guardar Cambios Realizados";
+            
+            const saveBtn = document.getElementById('btn-save-remision');
+            saveBtn.className = "w-full py-3.5 rounded-2xl text-xs font-bold bg-gradient-to-r from-amber-600 to-orange-500 text-white shadow-[0_8px_20px_rgba(245,158,11,0.35)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 flex items-center justify-center gap-2";
+
+            document.getElementById('admin-cliente-input').value = rem.cliente;
+            document.getElementById('admin-telefono-input').value = rem.telefono || "";
+            document.getElementById('admin-fecha-entrega').value = rem.fecha_entrega || rem.fechaEntrega || '';
+            document.getElementById('admin-observaciones-input').value = rem.observaciones || '';
+            document.getElementById('admin-clausulas-input').value = rem.clausulas || DEFAULT_CLAUSULAS;
+            document.getElementById('admin-acuenta-input').value = rem.a_cuenta || rem.acuenta || 0;
+            
+            adminSelectedImageBase64 = rem.imagen_boceto || '';
+            const previewImg = document.getElementById('admin-image-preview');
+            const emptyState = document.getElementById('dropzone-empty-state');
+            const previewState = document.getElementById('dropzone-preview-state');
+
+            if (adminSelectedImageBase64 && adminSelectedImageBase64.trim() !== "") {
+                if (previewImg && emptyState && previewState) {
+                    previewImg.src = adminSelectedImageBase64;
+                    emptyState.classList.add('hidden');
+                    previewState.classList.remove('hidden');
+                }
+            } else {
+                if (previewImg && emptyState && previewState) {
+                    previewImg.src = "";
+                    emptyState.classList.remove('hidden');
+                    previewState.classList.add('hidden');
+                }
+            }
+            
+            setMetodoPago(rem.metodo_pago || "Efectivo");
+            setEstatusPago(!!rem.pagado);
+            setRequiereFirma(!!rem.requiere_firma);
+
+            activeAdminIVA = !!rem.iva_aplicado;
+            const ivaBtn = document.getElementById('admin-iva-toggle');
+            if(activeAdminIVA) {
+                ivaBtn.className = "text-[10px] font-bold px-3 py-1.5 rounded-lg border border-purple-500/40 bg-purple-500/20 text-purple-700 transition";
+                ivaBtn.innerText = "Quitar IVA";
+            } else {
+                ivaBtn.className = "text-[10px] font-bold px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-100 hover:bg-slate-200 text-slate-700 transition";
+                ivaBtn.innerText = "Aplicar IVA";
+            }
+
+            const wrapper = document.getElementById('concepts-wrapper');
+            wrapper.innerHTML = "";
+            
+            if (rem.conceptos && rem.conceptos.length > 0) {
+                rem.conceptos.forEach(concept => {
+                    const row = document.createElement('div');
+                    row.className = 'flex gap-2 items-center animated-view';
+                    row.innerHTML = `
+                        <input type="text" placeholder="Concepto/Descripción" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-3 text-xs text-slate-900 focus:outline-none focus:border-purple-500/50 transition c-desc" value="${concept.desc}">
+                        <input type="number" placeholder="Cant" class="w-16 bg-slate-50 border border-slate-200 rounded-xl px-2 py-3 text-xs text-slate-900 text-center focus:outline-none focus:border-purple-500/50 transition c-cant" value="${concept.cant}" oninput="calculateAdminMath()">
+                        <input type="number" placeholder="Precio" class="w-24 bg-slate-50 border border-slate-200 rounded-xl px-2 py-3 text-xs text-slate-900 text-right focus:outline-none focus:border-purple-500/50 transition c-price" value="${concept.price}" oninput="calculateAdminMath()">
+                        <button class="w-10 h-10 flex items-center justify-center bg-red-500/10 text-red-600 rounded-xl hover:bg-red-500 hover:text-white transition" onclick="deleteConceptoRow(this)">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    `;
+                    wrapper.appendChild(row);
+                });
+            } else {
+                addConceptoRow();
+            }
+
+            calculateAdminMath();
+            switchTab('admin');
+            setTimeout(() => {
+                const card = document.getElementById('creator-form-card');
+                if (card) card.scrollIntoView({ behavior: 'smooth' });
+            }, 50);
+            showToast("Datos de Remisión #" + id + " cargados.");
+        }
+
+        function cancelEditMode() {
+            editingRemisionId = null;
+            
+            document.getElementById('form-heading-text').innerText = "Crear Remisión de Negocio";
+            document.getElementById('edit-indicator-badge').classList.add('hidden');
+            document.getElementById('btn-cancel-edit').classList.add('hidden');
+            document.getElementById('btn-save-text').innerText = "💾 Guardar Remisión en DB";
+            
+            const saveBtn = document.getElementById('btn-save-remision');
+            saveBtn.className = "w-full py-3.5 rounded-2xl text-xs font-bold bg-gradient-to-r from-purple-700 to-purple-500 text-white shadow-[0_8px_20px_rgba(176,38,255,0.35)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 flex items-center justify-center gap-2";
+
+            document.getElementById('admin-cliente-input').value = "";
+            document.getElementById('admin-telefono-input').value = "";
+            document.getElementById('admin-observaciones-input').value = "";
+            document.getElementById('admin-clausulas-input').value = DEFAULT_CLAUSULAS;
+            
+            removeAdminImage();
+            
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('admin-fecha-entrega').value = today;
+            
+            setMetodoPago("Efectivo");
+            setEstatusPago(false);
+            setRequiereFirma(false);
+
+            document.getElementById('admin-acuenta-input').value = 0;
+            document.getElementById('concepts-wrapper').innerHTML = `
+                <div class="flex gap-2 items-center animated-view">
+                    <input type="text" placeholder="Concepto/Descripción" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-3 text-xs text-slate-900 focus:outline-none focus:border-purple-500/50 transition c-desc">
+                    <input type="number" placeholder="Cant" class="w-16 bg-slate-50 border border-slate-200 rounded-xl px-2 py-3 text-xs text-slate-900 text-center focus:outline-none focus:border-purple-500/50 transition c-cant" value="1" oninput="calculateAdminMath()">
+                    <input type="number" placeholder="Precio" class="w-24 bg-slate-50 border border-slate-200 rounded-xl px-2 py-3 text-xs text-slate-900 text-right focus:outline-none focus:border-purple-500/50 transition c-price" oninput="calculateAdminMath()">
+                    <button class="w-10 h-10 flex items-center justify-center bg-red-500/10 text-red-600 rounded-xl hover:bg-red-500 hover:text-white transition" onclick="deleteConceptoRow(this)">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            `;
+            activeAdminIVA = false;
+            const btn = document.getElementById('admin-iva-toggle');
+            btn.className = "text-[10px] font-bold px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-100 hover:bg-slate-200 text-slate-700 transition";
+            btn.innerText = "Aplicar IVA";
+            calculateAdminMath();
+        }
+
+        async function saveRemision() {
+            const cliente = document.getElementById('admin-cliente-input').value.trim();
+            if(!cliente) {
+                showToast("Por favor, introduce el nombre del cliente.", "error");
+                return;
+            }
+
+            const telefono = document.getElementById('admin-telefono-input').value.trim();
+            const observaciones = document.getElementById('admin-observaciones-input').value.trim();
+            const clausulas = document.getElementById('admin-clausulas-input').value.trim() || DEFAULT_CLAUSULAS;
+            const fechaEntrega = document.getElementById('admin-fecha-entrega').value;
+            const imagen_boceto = adminSelectedImageBase64; 
+
+            const maths = calculateAdminMath();
+            const conceptos = [];
+            const rows = document.querySelectorAll('#concepts-wrapper > div');
+            
+            rows.forEach(row => {
+                const desc = row.querySelector('.c-desc').value.trim();
+                const cant = parseFloat(row.querySelector('.c-cant').value) || 1;
+                const price = parseFloat(row.querySelector('.c-price').value) || 0;
+                if(desc) {
+                    conceptos.push({ desc, cant, price });
+                }
+            });
+
+            if(conceptos.length === 0) {
+                showToast("Por favor, ingresa al menos un concepto.", "error");
+                return;
+            }
+
+            let id;
+            let esNuevo = true;
+            let remExistente = null;
+
+            if (editingRemisionId) {
+                id = editingRemisionId;
+                esNuevo = false;
+                remExistente = dbRemisiones.find(r => r.id === id);
+            } else {
+                id = String(nextFolioInt).padStart(4, '0');
+                nextFolioInt += 1;
+                localStorage.setItem('next_folio_int', nextFolioInt);
+            }
+
+            const remisionEditada = {
+                id,
+                cliente,
+                telefono,
+                observaciones,
+                clausulas,
+                imagen_boceto,
+                fecha_entrega: fechaEntrega,
+                conceptos,
+                subtotal: maths.subtotal,
+                iva_aplicado: activeAdminIVA,
+                a_cuenta: maths.acuenta,
+                total: maths.total,
+                pagado: currentEstatusPago, 
+                archivado: esNuevo ? false : !!remExistente.archivado,
+                metodo_pago: currentMetodoPago, 
+                requiere_firma: currentRequiereFirma, 
+                fecha: esNuevo ? new Date().toLocaleDateString() : remExistente.fecha,
+                firma_cliente: esNuevo ? "" : (remExistente.firma_cliente || "")
+            };
+
+            if (esNuevo) {
+                dbRemisiones.unshift(remisionEditada);
+            } else {
+                const index = dbRemisiones.findIndex(r => r.id === id);
+                if (index !== -1) dbRemisiones[index] = remisionEditada;
+            }
+            localStorage.setItem('db_remisiones', JSON.stringify(dbRemisiones));
+            renderHistory();
+            calculateStats();
+
+            if (firestoreDb) {
+                try {
+                    await firestoreDb.collection("remisiones").doc(id).set(remisionEditada);
+                } catch(e) {
+                    console.error("Falla al guardar en Firebase:", e);
+                }
+            }
+            
+            cancelEditMode();
+            loadRemisionInClient(id);
+            switchTab('client');
+
+            playChime('success');
+            confetti({
+                particleCount: 150,
+                spread: 80,
+                origin: { y: 0.6 },
+                colors: ['#b026ff', '#ff6700', '#ffffff']
+            });
+            
+            showToast(esNuevo ? "Remisión guardada." : "Remisión actualizada.");
+        }
+
+        function deleteRemisionAdmin(id) {
+            customConfirm(
+                "¿Eliminar Remisión?",
+                `¿Estás completamente seguro de que deseas eliminar permanentemente la remisión #${id} de la base de datos?`,
+                async () => {
+                    dbRemisiones = dbRemisiones.filter(r => r.id !== id);
+                    localStorage.setItem('db_remisiones', JSON.stringify(dbRemisiones));
+                    
+                    if (firestoreDb) {
+                        try {
+                            await firestoreDb.collection("remisiones").doc(id).delete();
+                            showToast(`Remisión #${id} eliminada.`);
+                        } catch (e) {
+                            console.error("Error al eliminar de Firebase:", e);
+                        }
+                    } else {
+                        showToast(`Remisión #${id} eliminada.`);
+                    }
+                    
+                    renderHistory();
+                    calculateStats();
+                    
+                    if (currentRemisionId === id) {
+                        currentRemisionId = null;
+                        document.getElementById('c-cliente').innerText = "Remisión eliminada del sistema.";
+                    }
+                }
+            );
+        }
+
+        function viewInClient(id) {
+            loadRemisionInClient(id);
+            switchTab('client');
+        }
+
+        function shareOnWhatsAppAdmin(id) {
+            const rem = dbRemisiones.find(r => r.id === id);
+            if(!rem) return;
+
+            const baseUrl = window.location.origin + window.location.pathname;
+            const shareUrl = `${baseUrl}?id=${rem.id}`;
+
+            const textMessage = `Hola ${rem.cliente} se generó una Remisión con un Total de $${(parseFloat(rem.total) || 0).toFixed(2)}, consultala: ${shareUrl}`;
+
+            const phone = rem.telefono ? rem.telefono.replace(/\D/g, '') : '';
+            const whatsappUrl = phone 
+                ? `https://wa.me/${phone}?text=${encodeURIComponent(textMessage)}`
+                : `https://wa.me/?text=${encodeURIComponent(textMessage)}`;
+
+            window.open(whatsappUrl, '_blank');
+            showToast("Enlace de WhatsApp generado.");
+        }
+
+        async function togglePaidAdmin(id) {
+            const rem = dbRemisiones.find(r => r.id === id);
+            if(!rem) return;
+
+            rem.pagado = !rem.pagado;
+
+            if (firestoreDb) {
+                try {
+                    await firestoreDb.collection("remisiones").doc(id).update({ pagado: rem.pagado });
+                } catch(e) {
+                    console.error("Error al actualizar estatus de pago en Firebase:", e);
+                }
+            } else {
+                localStorage.setItem('db_remisiones', JSON.stringify(dbRemisiones));
+                renderHistory();
+                calculateStats();
+            }
+            
+            if(currentRemisionId === id) {
+                loadRemisionInClient(id);
+            }
+
+            if(rem.pagado) {
+                playChime('success');
+                confetti({
+                    particleCount: 80,
+                    spread: 60,
+                    origin: { y: 0.8 },
+                    colors: ['#2ecc71', '#ffffff']
+                });
+                showToast(`Remisión #${id} marcada como Pagada.`);
+            } else {
+                showToast(`Remisión #${id} establecida como Pendiente.`);
+            }
+
+            // Volver a renderizar historial para ocultar o des-archivar la nota correspondiente
+            renderHistory();
+            calculateStats();
+        }
+
+        async function triggerClearDB() {
+            customConfirm(
+                "¿Eliminar historial?",
+                "Esta acción borrará todas las remisiones locales del administrador.",
+                async () => {
+                    dbRemisiones = [];
+                    localStorage.removeItem('db_remisiones');
+                    localStorage.removeItem('next_folio_int');
+                    nextFolioInt = 1;
+                    renderHistory();
+                    calculateStats();
+                    currentRemisionId = null;
+                    showToast("Historial local reiniciado.");
+                }
+            );
+        }
+
+        function loadRemisionInClient(id) {
+            const rem = dbRemisiones.find(r => r.id === id);
+            if(!rem) return;
+
+            currentRemisionId = id;
+
+            document.getElementById('c-folio').innerText = `#${rem.id}`;
+            document.getElementById('c-cliente').innerText = rem.cliente;
+
+            const clausulaTextoVal = rem.clausulas || DEFAULT_CLAUSULAS;
+            document.getElementById('c-clausulas-text').innerText = clausulaTextoVal;
+
+            const signatureTrigger = document.getElementById('c-signature-trigger-container');
+            const signaturePadArea = document.getElementById('c-signature-pad-area');
+            const signatureSavedArea = document.getElementById('c-signature-saved-area');
+            const signatureSavedImg = document.getElementById('c-saved-signature-img');
+
+            if (rem.requiere_firma) {
+                if (rem.firma_cliente && rem.firma_cliente.trim() !== '') {
+                    if (signatureTrigger) signatureTrigger.classList.add('hidden');
+                    if (signaturePadArea) signaturePadArea.classList.add('hidden');
+                    if (signatureSavedArea) {
+                        signatureSavedArea.classList.remove('hidden');
+                        signatureSavedImg.src = rem.firma_cliente;
+                    }
+                } else {
+                    if (signatureTrigger) signatureTrigger.classList.remove('hidden');
+                    if (signaturePadArea) signaturePadArea.classList.add('hidden');
+                    if (signatureSavedArea) signatureSavedArea.classList.add('hidden');
+                }
+            } else {
+                if (signatureTrigger) signatureTrigger.classList.add('hidden');
+                if (signaturePadArea) signaturePadArea.classList.add('hidden');
+                if (signatureSavedArea) signatureSavedArea.classList.add('hidden');
+            }
+
+            const cPhone = document.getElementById('c-telefono');
+            if (rem.telefono && rem.telefono.trim() !== '') {
+                cPhone.innerText = `Teléfono: ${rem.telefono}`;
+                cPhone.classList.remove('hidden');
+            } else {
+                cPhone.classList.add('hidden');
+            }
+
+            const cMetodo = document.getElementById('c-metodo');
+            if (rem.metodo_pago === "Transferencia") {
+                cMetodo.innerText = "Transferencia";
+            } else {
+                cMetodo.innerText = "Efectivo";
+            }
+
+            const stamp = document.getElementById('c-paid-stamp');
+            if (rem.pagado) {
+                stamp.classList.remove('hidden');
+                stamp.classList.add('stamp-active');
+            } else {
+                stamp.classList.add('hidden');
+                stamp.classList.remove('stamp-active');
+            }
+
+            const transferBtnContainer = document.getElementById('c-transfer-btn-container');
+            if (rem.metodo_pago === "Transferencia" && !rem.pagado) {
+                transferBtnContainer.classList.remove('hidden');
+            } else {
+                transferBtnContainer.classList.add('hidden');
+            }
+
+            const cImgContainer = document.getElementById('c-imagen-container');
+            const cImgPreview = document.getElementById('c-imagen-preview');
+            if (rem.imagen_boceto && rem.imagen_boceto.trim() !== '') {
+                cImgContainer.classList.remove('hidden');
+                cImgPreview.src = rem.imagen_boceto;
+                cImgPreview.style.display = 'block';
+            } else {
+                cImgContainer.classList.add('hidden');
+                cImgPreview.src = '';
+            }
+
+            const obsContainer = document.getElementById('c-observaciones-container');
+            if (rem.observaciones && rem.observaciones.trim() !== '') {
+                obsContainer.classList.remove('hidden');
+                document.getElementById('c-observaciones').innerText = rem.observaciones;
+            } else {
+                obsContainer.classList.add('hidden');
+            }
+
+            const fechaEntregaVal = rem.fecha_entrega || rem.fechaEntrega || '';
+            const dateContainer = document.getElementById('c-fecha-entrega-container');
+            if (fechaEntregaVal && fechaEntregaVal.trim() !== '') {
+                dateContainer.classList.remove('hidden');
+                document.getElementById('c-fecha-entrega').innerText = fechaEntregaVal;
+            } else {
+                dateContainer.classList.add('hidden');
+            }
+
+            const ivaRow = document.getElementById('c-iva-row');
+            if (rem.iva_aplicado) {
+                ivaRow.classList.remove('hidden');
+            } else {
+                ivaRow.classList.add('hidden');
+            }
+
+            const badge = document.getElementById('c-status-badge');
+            if(rem.pagado) {
+                badge.innerText = "Pagado ✓";
+                badge.className = "inline-block text-[10px] font-bold uppercase px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200";
+            } else {
+                badge.innerText = "Pendiente de Pago";
+                badge.className = "inline-block text-[10px] font-bold uppercase px-3 py-1 rounded-full bg-orange-100 text-orange-800 border border-orange-200 animate-pulse";
+            }
+
+            const listContainer = document.getElementById('c-concepts-list');
+            listContainer.innerHTML = "";
+            
+            if(rem.conceptos && Array.isArray(rem.conceptos)) {
+                rem.conceptos.forEach((concepto) => {
+                    const item = document.createElement('div');
+                    item.className = 'flex justify-between items-center py-2.5 border-b border-slate-300 text-xs text-slate-800 transition duration-200 hover:bg-white/15 px-2 rounded-lg';
+                    item.innerHTML = `
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-5 h-5 rounded-full border border-slate-400 flex items-center justify-center cursor-pointer transition text-[9px] hover:border-purple-600 select-none text-transparent" onclick="toggleCheckbox(this)">✓</div>
+                            <span class="interactive-text"><strong>${concepto.cant}x</strong> ${concepto.desc}</span>
+                        </div>
+                        <span class="font-bold text-slate-900 interactive-price">$${(concepto.cant * concepto.price).toFixed(2)}</span>
+                    `;
+                    listContainer.appendChild(item);
+                });
+            }
+
+            calculateClientMath(rem);
+        }
+
+        function toggleCheckbox(element) {
+            element.classList.toggle('bg-purple-700');
+            element.classList.toggle('border-purple-600');
+            element.classList.toggle('text-white');
+        }
+
+        function initSignatureCanvas() {
+            sigCanvas = document.getElementById('signature-canvas');
+            if (!sigCanvas) return;
+            sigCtx = sigCanvas.getContext('2d');
+            
+            resizeSignatureCanvas();
+            window.addEventListener('resize', resizeSignatureCanvas);
+
+            sigCtx.lineWidth = 2.5;
+            sigCtx.lineCap = 'round';
+            sigCtx.lineJoin = 'round';
+            sigCtx.strokeStyle = '#0f172a'; 
+
+            sigCanvas.addEventListener('mousedown', (e) => {
+                isDrawing = true;
+                const pos = getCanvasPos(e);
+                sigCtx.beginPath();
+                sigCtx.moveTo(pos.x, pos.y);
+            });
+
+            sigCanvas.addEventListener('mousemove', (e) => {
+                if (!isDrawing) return;
+                const pos = getCanvasPos(e);
+                sigCtx.lineTo(pos.x, pos.y);
+                sigCtx.stroke();
+            });
+
+            window.addEventListener('mouseup', () => { isDrawing = false; });
+
+            sigCanvas.addEventListener('touchstart', (e) => {
+                isDrawing = true;
+                const pos = getCanvasTouchPos(e);
+                sigCtx.beginPath();
+                sigCtx.moveTo(pos.x, pos.y);
+                e.preventDefault();
+            }, { passive: false });
+
+            sigCanvas.addEventListener('touchmove', (e) => {
+                if (!isDrawing) return;
+                const pos = getCanvasTouchPos(e);
+                sigCtx.lineTo(pos.x, pos.y);
+                sigCtx.stroke();
+                e.preventDefault();
+            }, { passive: false });
+
+            window.addEventListener('touchend', () => { isDrawing = false; });
+        }
+
+        function resizeSignatureCanvas() {
+            if (!sigCanvas) return;
+            const rect = sigCanvas.getBoundingClientRect();
+            sigCanvas.width = rect.width;
+            sigCanvas.height = 128; 
+            if (sigCtx) {
+                sigCtx.lineWidth = 2.5;
+                sigCtx.lineCap = 'round';
+                sigCtx.lineJoin = 'round';
+                sigCtx.strokeStyle = '#0f172a';
+            }
+        }
+
+        function getCanvasPos(e) {
+            const rect = sigCanvas.getBoundingClientRect();
+            return {
+                x: e.clientX - rect.left,
+                y: e.clientY - rect.top
+            };
+        }
+
+        function getCanvasTouchPos(e) {
+            const rect = sigCanvas.getBoundingClientRect();
+            const touch = e.touches[0];
+            return {
+                x: touch.clientX - rect.left,
+                y: touch.clientY - rect.top
+            };
+        }
+
+        function toggleSignatureArea() {
+            const area = document.getElementById('c-signature-pad-area');
+            if (!area) return;
+            area.classList.toggle('hidden');
+            if (!area.classList.contains('hidden')) {
+                if (!sigCanvas) {
+                    initSignatureCanvas();
+                } else {
+                    resizeSignatureCanvas();
+                }
+            }
+        }
+
+        function clearSignatureCanvas() {
+            if (!sigCanvas || !sigCtx) return;
+            sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+        }
+
+        async function saveSignatureCanvas() {
+            if (!sigCanvas || !currentRemisionId) return;
+
+            const blank = document.createElement('canvas');
+            blank.width = sigCanvas.width;
+            blank.height = sigCanvas.height;
+            if (sigCanvas.toDataURL() === blank.toDataURL()) {
+                showToast("Por favor, dibuja tu firma antes de guardar.", "error");
+                return;
+            }
+
+            const base64Firma = sigCanvas.toDataURL('image/png');
+
+            const rem = dbRemisiones.find(r => r.id === currentRemisionId);
+            if (!rem) return;
+
+            rem.firma_cliente = base64Firma;
+            localStorage.setItem('db_remisiones', JSON.stringify(dbRemisiones));
+
+            if (firestoreDb) {
+                try {
+                    await firestoreDb.collection("remisiones").doc(currentRemisionId).update({
+                        firma_cliente: base64Firma
+                    });
+                    showToast("✓ Firma guardada en ADBA Cloud.");
+                } catch(e) {
+                    console.error("Falla al guardar firma en Firebase:", e);
+                    showToast("Firma guardada de forma local.", "error");
+                }
+            } else {
+                showToast("Firma registrada con éxito.");
+            }
+
+            loadRemisionInClient(currentRemisionId);
+        }
+
+        function calculateClientMath(rem) {
+            const subtotal = parseFloat(rem.subtotal) || 0;
+            const iva = rem.iva_aplicado ? (subtotal * 0.16) : 0;
+            const acuenta = parseFloat(rem.a_cuenta || rem.acuenta) || 0;
+            const total = (subtotal + iva) - acuenta;
+
+            document.getElementById('c-subtotal').innerText = `$${subtotal.toFixed(2)}`;
+            document.getElementById('c-iva').innerText = `$${iva.toFixed(2)}`;
+            document.getElementById('c-acuenta').innerText = `-$${acuenta.toFixed(2)}`;
+            document.getElementById('c-total').innerText = `$${total.toFixed(2)}`;
+        }
+    </script>
+</body>
+</html>
