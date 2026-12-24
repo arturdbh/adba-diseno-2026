@@ -13,7 +13,7 @@ import { LiveText } from "@/context/SiteContentProvider";
 /* ============================================================
    PREGUNTAS Y RESPUESTAS (ESTILO ARTSTOCK + / ×) + MAPA OSCURO
    - Layout limpio de 2 columnas con acordeón de líneas finas y
-     botón circular + que gira y se llena de #ea0053 al abrir.
+     botón circular + que gira y se llena de #b026ff al abrir.
    - Mapa Google 100% ancho en móvil con selector Oscuro / Satélite 3D.
    ============================================================ */
 
@@ -143,7 +143,7 @@ export function FaqMapScene() {
                         aria-hidden="true"
                         className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                           isOpen
-                            ? "rotate-180 border-[#ea0053] bg-[#ea0053] text-white shadow-[0_0_20px_-4px_rgba(234,0,83,0.85)]"
+                            ? "rotate-180 border-[#b026ff] bg-[#b026ff] text-white shadow-[0_0_20px_-4px_rgba(176,38,255,0.85)]"
                             : "border-white/15 bg-transparent text-[#f3eff2] group-hover:border-white/35"
                         }`}
                       >
@@ -202,13 +202,13 @@ export function FaqMapScene() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
-              <div className="inline-flex rounded-full border border-white/12 bg-[#131116] p-1 text-[11px]">
+              <div className="inline-flex rounded-full border border-white/12 bg-[#0d0b14] p-1 text-[11px]">
                 <button
                   type="button"
                   onClick={() => setMapMode("dark")}
                   className={`rounded-full px-3.5 py-1.5 font-semibold transition ${
                     mapMode === "dark"
-                      ? "bg-[#ea0053] text-white"
+                      ? "bg-[#b026ff] text-white"
                       : "text-[#a9a2aa] hover:text-white"
                   }`}
                 >
@@ -219,7 +219,7 @@ export function FaqMapScene() {
                   onClick={() => setMapMode("satellite")}
                   className={`rounded-full px-3.5 py-1.5 font-semibold transition ${
                     mapMode === "satellite"
-                      ? "bg-[#ea0053] text-white"
+                      ? "bg-[#b026ff] text-white"
                       : "text-[#a9a2aa] hover:text-white"
                   }`}
                 >
@@ -239,8 +239,8 @@ export function FaqMapScene() {
             </div>
           </div>
 
-          <div className="w-full rounded-[24px] border border-white/[0.1] bg-[#131116] p-2.5 shadow-[0_28px_70px_-24px_rgba(0,0,0,0.9)]">
-            <div className="relative h-[280px] w-full overflow-hidden rounded-[18px] border border-white/10 bg-[#09080b] sm:h-[330px]">
+          <div className="w-full rounded-[24px] border border-white/[0.1] bg-[#0d0b14] p-2.5 shadow-[0_28px_70px_-24px_rgba(0,0,0,0.9)]">
+            <div className="relative h-[280px] w-full overflow-hidden rounded-[18px] border border-white/10 bg-[#000000] sm:h-[330px]">
               <div
                 style={
                   mapMode === "dark"
@@ -286,16 +286,16 @@ export function FaqMapScene() {
             </div>
 
             <div className="mt-2.5 grid gap-2 sm:grid-cols-3">
-              <div className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#09080b] px-3.5 py-2.5 text-xs text-[#f3eff2]/85">
-                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#ff2e63]" />
+              <div className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#000000] px-3.5 py-2.5 text-xs text-[#f3eff2]/85">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#c864ff]" />
                 <span>José T. Cuellar 79A Local H, Col. Obrera</span>
               </div>
-              <div className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#09080b] px-3.5 py-2.5 text-xs text-[#f3eff2]/85">
-                <Clock className="h-3.5 w-3.5 shrink-0 text-[#ff2e63]" />
+              <div className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#000000] px-3.5 py-2.5 text-xs text-[#f3eff2]/85">
+                <Clock className="h-3.5 w-3.5 shrink-0 text-[#c864ff]" />
                 <span>Lun a Sáb · 09:00 a 19:00 hrs</span>
               </div>
-              <div className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#09080b] px-3.5 py-2.5 text-xs text-[#f3eff2]/85">
-                <Phone className="h-3.5 w-3.5 shrink-0 text-[#ff2e63]" />
+              <div className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#000000] px-3.5 py-2.5 text-xs text-[#f3eff2]/85">
+                <Phone className="h-3.5 w-3.5 shrink-0 text-[#c864ff]" />
                 <span>Tel / WhatsApp: 55 8393 8608</span>
               </div>
             </div>

@@ -124,7 +124,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen bg-[#09080b] text-[#f3eff2] antialiased selection:bg-[#ea0053] selection:text-white">
+      <body className="min-h-screen bg-[#000000] text-[#f3eff2] antialiased selection:bg-[#b026ff] selection:text-white">
         <SiteContentProvider>
           <ExperienceProvider>{children}</ExperienceProvider>
         </SiteContentProvider>

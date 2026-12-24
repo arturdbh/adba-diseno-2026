@@ -12,7 +12,7 @@ import { riseIn, stagger } from "@/lib/editorial-motion";
    MANIFIESTO SCROLL + CÓMO TRABAJAMOS EN 3 PASOS (ESTILO ARTSTOCK)
    - Frase de valor que se ilumina palabra por palabra al bajar.
    - 3 pasos con numeración gigante contorneada (01, 02, 03) y
-     borde superior animado en magenta #ea0053.
+     borde superior animado en magenta #b026ff.
    - Mantiene 100% los IDs de LiveText editables desde /admin.
    ============================================================ */
 
@@ -134,7 +134,7 @@ export function HomeProcessSection() {
               {/* Crimson top accent line */}
               <div
                 aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#ea0053] via-[#ff2e63]/60 to-transparent"
+                className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#b026ff] via-[#c864ff]/60 to-transparent"
               />
 
               <span className="as-step-num block">{step.num}</span>
@@ -168,9 +168,9 @@ export function HomeProcessSection() {
             <motion.div
               key={label}
               variants={riseIn(reduce, 18, 0.7)}
-              className="flex items-center gap-3 rounded-2xl border border-white/[0.09] bg-[#131116] px-4 py-3.5 text-xs font-semibold text-[#f3eff2] transition hover:border-[#ea0053]/40"
+              className="flex items-center gap-3 rounded-2xl border border-white/[0.09] bg-[#0d0b14] px-4 py-3.5 text-xs font-semibold text-[#f3eff2] transition hover:border-[#b026ff]/40"
             >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#ea0053]/30 bg-[#ea0053]/12 text-[#ff2e63]">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#b026ff]/30 bg-[#b026ff]/12 text-[#c864ff]">
                 <Icon className="h-4 w-4" />
               </span>
               <span>{label}</span>

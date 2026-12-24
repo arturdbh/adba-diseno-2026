@@ -13,7 +13,7 @@ import { useScrolled } from "@/lib/editorial-hooks";
    ARTSTOCK FLOATING PILL NAVBAR — ALTA LEGIBILIDAD OSCURA (95%+)
    - Cápsula flotante centrada con borde fino y fondo #0e0d10 sólido
      (sin transparencias que se pierdan sobre el contenido).
-   - Acentos en #ea0053 / #ff2e63 + acceso directo WhatsApp y Menú.
+   - Acentos en #b026ff / #c864ff + acceso directo WhatsApp y Menú.
    ============================================================ */
 
 const NAV_ITEMS = [
@@ -89,12 +89,12 @@ export function NavigationBar() {
         <div
           style={{
             backgroundColor: scrolled
-              ? "rgba(14, 13, 16, 0.98)"
-              : "rgba(14, 13, 16, 0.94)",
+              ? "rgba(8, 6, 14, 0.98)"
+              : "rgba(8, 6, 14, 0.94)",
           }}
           className={`mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 rounded-full border px-4 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] sm:h-[60px] sm:pl-5 sm:pr-2.5 ${
             scrolled
-              ? "border-white/16 shadow-[0_18px_50px_rgba(0,0,0,0.9),0_0_0_1px_rgba(234,0,83,0.12)]"
+              ? "border-white/16 shadow-[0_18px_50px_rgba(0,0,0,0.9),0_0_0_1px_rgba(176,38,255,0.12)]"
               : "border-white/10 shadow-[0_12px_36px_rgba(0,0,0,0.72)]"
           }`}
         >
@@ -128,7 +128,7 @@ export function NavigationBar() {
                   {active ? (
                     <span
                       aria-hidden="true"
-                      className="h-1.5 w-1.5 rounded-full bg-[#ea0053] shadow-[0_0_8px_#ea0053]"
+                      className="h-1.5 w-1.5 rounded-full bg-[#b026ff] shadow-[0_0_8px_#b026ff]"
                     />
                   ) : null}
                   <span>{item.label}</span>
@@ -148,7 +148,7 @@ export function NavigationBar() {
               className="hidden h-9 w-9 items-center justify-center rounded-full text-[#a9a2aa] transition hover:bg-white/[0.08] hover:text-white sm:flex"
             >
               {audioEnabled ? (
-                <Volume2 className="h-4 w-4 text-[#ff2e63]" />
+                <Volume2 className="h-4 w-4 text-[#c864ff]" />
               ) : (
                 <VolumeX className="h-4 w-4" />
               )}
@@ -183,11 +183,11 @@ export function NavigationBar() {
               onClick={() => setMenuOpen(true)}
               aria-expanded={menuOpen}
               aria-label="Abrir menú con vista previa de servicios"
-              className="group inline-flex h-[38px] items-center gap-2 rounded-full border border-white/12 bg-[#19161c] px-3.5 text-xs font-semibold text-[#f3eff2] transition hover:border-[#ea0053]/60 hover:bg-[#231d26]"
+              className="group inline-flex h-[38px] items-center gap-2 rounded-full border border-white/12 bg-[#141020] px-3.5 text-xs font-semibold text-[#f3eff2] transition hover:border-[#b026ff]/60 hover:bg-[#231d26]"
             >
               <span className="hidden sm:inline">Menú</span>
               <span aria-hidden="true" className="flex w-4 flex-col items-end gap-1">
-                <span className="block h-[1.5px] w-full bg-white transition-all duration-400 group-hover:w-1/2 group-hover:bg-[#ff2e63]" />
+                <span className="block h-[1.5px] w-full bg-white transition-all duration-400 group-hover:w-1/2 group-hover:bg-[#c864ff]" />
                 <span className="block h-[1.5px] w-2/3 bg-white transition-all duration-400 group-hover:w-full" />
               </span>
             </button>

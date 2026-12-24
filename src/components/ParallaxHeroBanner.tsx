@@ -43,15 +43,15 @@ export function ParallaxHeroBanner({
   badge,
   title,
   subtitle,
-  accentHex = "#ff2e63",
-  glowRgba = "rgba(234, 0, 83, 0.36)",
+  accentHex = "#c864ff",
+  glowRgba = "rgba(176, 38, 255, 0.36)",
   icon3D,
   showLogo = false,
   actions,
   compact = false,
   characterImage,
   characterAlt,
-  characterTintRgb = "234 0 83",
+  characterTintRgb = "176 38 255",
   characterBubble,
   characterChip,
 }: ParallaxHeroBannerProps) {
@@ -93,7 +93,7 @@ export function ParallaxHeroBanner({
           "--tinte": characterTintRgb,
         } as React.CSSProperties
       }
-      className={`relative overflow-hidden rounded-[30px] border border-white/[0.1] bg-[#09080b]/82 shadow-[0_32px_90px_-30px_rgba(0,0,0,0.95)] ${
+      className={`relative overflow-hidden rounded-[30px] border border-white/[0.1] bg-[#000000]/82 shadow-[0_32px_90px_-30px_rgba(0,0,0,0.95)] ${
         compact
           ? "min-h-[300px] sm:min-h-[340px]"
           : "min-h-[400px] sm:min-h-[450px]"
@@ -129,7 +129,7 @@ export function ParallaxHeroBanner({
       {/* Atmospheric Scrims */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#09080b]/96 via-[#09080b]/78 to-[#09080b]/60"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#000000]/96 via-[#000000]/78 to-[#000000]/60"
       />
       <div
         aria-hidden="true"
@@ -167,7 +167,7 @@ export function ParallaxHeroBanner({
 
             {badge ? (
               <span
-                className="as-kicker rounded-full border border-white/12 bg-[#131116]/90 px-3.5 py-1.5"
+                className="as-kicker rounded-full border border-white/12 bg-[#0d0b14]/90 px-3.5 py-1.5"
                 style={{ color: accentHex }}
               >
                 {badge}
@@ -238,7 +238,7 @@ export function ParallaxHeroBanner({
               <div className="relative z-10 mt-3.5 flex w-full max-w-[300px] justify-center">
                 <span className="as-svc-chip-clean">
                   <span
-                    className="h-2 w-2 rounded-full bg-[#ff2e63] shadow-[0_0_8px_#ff2e63]"
+                    className="h-2 w-2 rounded-full bg-[#c864ff] shadow-[0_0_8px_#c864ff]"
                     aria-hidden="true"
                   />
                   <span>{characterChip}</span>

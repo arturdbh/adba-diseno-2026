@@ -19,7 +19,7 @@ export function ScrollProgressBar() {
       style={{
         scaleX: reduce ? scrollYProgress : smooth,
         background:
-          "linear-gradient(90deg, #ea0053 0%, #ff2e63 55%, #ff7a59 100%)",
+          "linear-gradient(90deg, #b026ff 0%, #00e5ff 52%, #ff6700 100%)",
       }}
     />
   );

@@ -18,13 +18,13 @@ export function LeadFooter() {
   return (
     <footer
       id="faq-map"
-      className="relative border-t border-white/[0.09] bg-[#09080b] text-[#f3eff2]"
+      className="relative border-t border-white/[0.09] bg-[#000000] text-[#f3eff2]"
     >
       <button
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         aria-label="Volver al inicio"
-        className={`fixed bottom-5 left-5 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#131116] text-white shadow-lg transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#ea0053] hover:bg-[#ea0053] ${
+        className={`fixed bottom-5 left-5 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#0d0b14] text-white shadow-lg transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#b026ff] hover:bg-[#b026ff] ${
           showBackToTop
             ? "translate-y-0 opacity-100"
             : "pointer-events-none translate-y-4 opacity-0"
@@ -52,7 +52,7 @@ export function LeadFooter() {
                 />
               </p>
               <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-[#a9a2aa]">
-                <MapPin className="h-3.5 w-3.5 text-[#ff2e63]" />
+                <MapPin className="h-3.5 w-3.5 text-[#c864ff]" />
                 <LiveText
                   id="footer.address"
                   fallback="José T. Cuellar 79A Local H, Col. Obrera, 06800, CDMX · Lun a Sáb 09:00–19:00"
@@ -62,7 +62,7 @@ export function LeadFooter() {
                   type="button"
                   onClick={() => setMapOpen((v) => !v)}
                   aria-expanded={mapOpen}
-                  className="ml-1 inline-flex min-h-[30px] items-center rounded-full px-2 py-1 font-semibold text-[#ff2e63] hover:bg-white/10 hover:underline"
+                  className="ml-1 inline-flex min-h-[30px] items-center rounded-full px-2 py-1 font-semibold text-[#c864ff] hover:bg-white/10 hover:underline"
                 >
                   {mapOpen ? "Ocultar mapa" : "Ver mapa ›"}
                 </button>
@@ -73,17 +73,17 @@ export function LeadFooter() {
           <div className="flex flex-wrap items-center gap-2.5">
             <a
               href="tel:+525583938608"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#131116] px-4 py-2 text-xs font-medium text-[#f3eff2] transition hover:border-[#ea0053]/60 hover:bg-[#19161c]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#0d0b14] px-4 py-2 text-xs font-medium text-[#f3eff2] transition hover:border-[#b026ff]/60 hover:bg-[#141020]"
             >
-              <Phone className="h-3.5 w-3.5 text-[#ff2e63]" />
+              <Phone className="h-3.5 w-3.5 text-[#c864ff]" />
               <span>55 8393 8608</span>
             </a>
 
             <a
               href="mailto:arturdbh@gmail.com"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#131116] px-4 py-2 text-xs font-medium text-[#f3eff2] transition hover:border-[#ea0053]/60 hover:bg-[#19161c]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#0d0b14] px-4 py-2 text-xs font-medium text-[#f3eff2] transition hover:border-[#b026ff]/60 hover:bg-[#141020]"
             >
-              <Mail className="h-3.5 w-3.5 text-[#ff2e63]" />
+              <Mail className="h-3.5 w-3.5 text-[#c864ff]" />
               <span>arturdbh@gmail.com</span>
             </a>
           </div>
@@ -96,7 +96,7 @@ export function LeadFooter() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-[#131116] p-2"
+              className="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-[#0d0b14] p-2"
             >
               <div className="relative h-[300px] w-full overflow-hidden rounded-xl">
                 <div

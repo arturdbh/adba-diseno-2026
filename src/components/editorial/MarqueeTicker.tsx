@@ -54,15 +54,15 @@ function MarqueePillRow({
               key={`${item}-${idx}`}
               className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-5 py-2.5 text-xs font-semibold tracking-[-0.01em] sm:text-sm ${
                 isAccent
-                  ? "border-[#ea0053]/40 bg-[#131116] text-[#f3eff2]"
+                  ? "border-[#b026ff]/40 bg-[#0d0b14] text-[#f3eff2]"
                   : isGhost
                   ? "border-white/[0.09] bg-transparent text-[#a9a2aa]"
-                  : "border-white/[0.09] bg-[#131116] text-[#f3eff2]"
+                  : "border-white/[0.09] bg-[#0d0b14] text-[#f3eff2]"
               }`}
             >
               <span
                 aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-[#ea0053]"
+                className="h-1.5 w-1.5 rounded-full bg-[#b026ff]"
               />
               <span>{item}</span>
             </span>

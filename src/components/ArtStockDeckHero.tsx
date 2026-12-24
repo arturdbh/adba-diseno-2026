@@ -48,7 +48,7 @@ const DECK_CARDS: DeckCardItem[] = [
     href: "/estados/impresion",
     image: "/images/char-impresion.png",
     alt: "Personaje 3D sacando impresiones a todo color de prensa digital Konica Minolta",
-    tinteRgb: "234 0 83",
+    tinteRgb: "255 103 0",
   },
   {
     id: "diseno",
@@ -59,7 +59,7 @@ const DECK_CARDS: DeckCardItem[] = [
     href: "/estados/marca",
     image: "/images/char-diseno.png",
     alt: "Personaje 3D de diseñador gráfico con tableta digital y lápiz óptico",
-    tinteRgb: "255 64 170",
+    tinteRgb: "176 38 255",
   },
   {
     id: "web",
@@ -70,7 +70,7 @@ const DECK_CARDS: DeckCardItem[] = [
     href: "/estados/web",
     image: "/images/char-web.png",
     alt: "Personaje 3D de diseñador web con lentes y laptop mostrando diseño UI",
-    tinteRgb: "234 0 83",
+    tinteRgb: "0 229 255",
   },
   {
     id: "uv",
@@ -81,7 +81,7 @@ const DECK_CARDS: DeckCardItem[] = [
     href: "/estados/uv",
     image: "/images/char-uv.png",
     alt: "Personaje 3D sosteniendo un termo negro con logotipo DTF UV en relieve 3D",
-    tinteRgb: "214 79 208",
+    tinteRgb: "176 38 255",
   },
   {
     id: "textil",
@@ -92,7 +92,7 @@ const DECK_CARDS: DeckCardItem[] = [
     href: "/estados/textil",
     image: "/images/char-textil.png",
     alt: "Personaje 3D sosteniendo una playera negra con estampado DTF Textil a todo color",
-    tinteRgb: "255 46 99",
+    tinteRgb: "255 103 0",
   },
 ];
 
@@ -180,7 +180,7 @@ export function ArtStockDeckHero() {
   };
 
   return (
-    <div className="as-hero rounded-[30px] border border-white/[0.08] bg-[#09080b]/72 px-4 backdrop-blur-[2px] sm:px-6">
+    <div className="as-hero rounded-[30px] border border-white/[0.08] bg-[#000000]/72 px-4 backdrop-blur-[2px] sm:px-6">
       {/* 100% ArtStock Layered Background (SIN silueta ADBA): Particles + Grid + Perspective Floor + Viewfinder + Crimson Glow */}
       <div className="as-particulas" aria-hidden="true" />
       <div className="as-hero-grid" aria-hidden="true" />
@@ -233,7 +233,7 @@ export function ArtStockDeckHero() {
                             ? `${card.name}: ${card.tagline}. Abrir sección`
                             : `Traer al frente ${card.name}: ${card.tagline}`
                         }
-                        className="as-card as-pj block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff2e63]"
+                        className="as-card as-pj block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c864ff]"
                       >
                         <span className="as-pj-panel" aria-hidden="true" />
                         <span className="as-pj-img">
@@ -265,9 +265,9 @@ export function ArtStockDeckHero() {
       <div className="relative z-10 mt-2 flex flex-wrap items-center justify-center gap-2">
         <Link
           href={activeCard.href}
-          className="inline-flex items-center gap-2 rounded-full border border-[#ea0053]/45 bg-[#131116]/95 px-4 py-1.5 text-xs font-semibold text-[#f3eff2] shadow-[0_8px_24px_-8px_rgba(234,0,83,0.6)] transition hover:border-[#ff2e63] hover:bg-[#ea0053]"
+          className="inline-flex items-center gap-2 rounded-full border border-[#b026ff]/45 bg-[#0d0b14]/95 px-4 py-1.5 text-xs font-semibold text-[#f3eff2] shadow-[0_8px_24px_-8px_rgba(176,38,255,0.6)] transition hover:border-[#c864ff] hover:bg-[#b026ff]"
         >
-          <span className="font-mono-tech text-[10px] text-[#ff4f9a]">
+          <span className="font-mono-tech text-[10px] text-[#d896ff]">
             {activeCard.num}
           </span>
           <span>{activeCard.ctaLabel}</span>
@@ -278,7 +278,7 @@ export function ArtStockDeckHero() {
           type="button"
           onClick={() => setPaused((v) => !v)}
           aria-pressed={paused}
-          className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#131116]/85 px-3 py-1.5 text-[10px] uppercase tracking-[0.12em] text-[#a9a2aa] transition hover:border-white/30 hover:text-white"
+          className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#0d0b14]/85 px-3 py-1.5 text-[10px] uppercase tracking-[0.12em] text-[#a9a2aa] transition hover:border-white/30 hover:text-white"
         >
           {paused ? (
             <>
@@ -307,7 +307,7 @@ export function ArtStockDeckHero() {
             fallback="Tu marca, tus productos y tu web."
             label="Hero Principal · Primera línea"
           />{" "}
-          <span className="text-[#ea0053]">
+          <span className="adba-spectrum-text">
             <LiveText
               id="home.hero.title2"
               fallback="Todo en un lugar."
@@ -346,7 +346,7 @@ export function ArtStockDeckHero() {
               className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.03] px-5 py-2.5 text-xs font-semibold text-[#f3eff2] transition hover:border-white/35 hover:bg-white/[0.08] sm:text-sm"
             >
               <span>Ver los 7 servicios</span>
-              <ChevronRight className="h-4 w-4 text-[#ff2e63]" />
+              <ChevronRight className="h-4 w-4 text-[#c864ff]" />
             </a>
           </Magnetic>
         </div>

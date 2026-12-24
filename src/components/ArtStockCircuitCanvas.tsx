@@ -42,7 +42,8 @@ export function ArtStockCircuitCanvas() {
     const G = 28;
     const M = G * 4;
     const T = 78;
-    const COLORS = ["255,46,99", "234,0,83", "234,0,83"];
+    // Paleta oficial ADBA Remisión: Neón Púrpura (#b026ff), Azul Eléctrico (#00e5ff) y Naranja Neón (#ff6700)
+    const COLORS = ["176,38,255", "176,38,255", "0,229,255", "255,103,0"];
 
     let W = 0;
     let H = 0;
@@ -110,8 +111,8 @@ export function ArtStockCircuitCanvas() {
       });
       bx.stroke();
 
-      // Crimson crosshairs at intersections
-      bx.strokeStyle = "rgba(255,70,110,0.14)";
+      // Neon purple crosshairs at intersections
+      bx.strokeStyle = "rgba(176,38,255,0.2)";
       bx.beginPath();
       cols.forEach((c) => {
         rows.forEach((r) => drawCross(bx, c, r));
@@ -203,7 +204,7 @@ export function ArtStockCircuitCanvas() {
           for (let gy = y0; gy < my + r; gy += G) {
             const dd = Math.hypot(gx - mx, gy - my);
             if (dd < r) {
-              ctx.fillStyle = `rgba(255,60,100,${(0.48 * (1 - dd / r)).toFixed(3)})`;
+              ctx.fillStyle = `rgba(176,38,255,${(0.55 * (1 - dd / r)).toFixed(3)})`;
               ctx.fillRect(gx - 1.2, gy - 1.2, 2.4, 2.4);
             }
           }

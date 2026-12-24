@@ -69,14 +69,22 @@ export function ArtStockIntro() {
     <div
       role="presentation"
       onClick={dismiss}
-      className={`fixed inset-0 z-[100] grid cursor-pointer place-items-center bg-[#09080b] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`fixed inset-0 z-[100] grid cursor-pointer place-items-center bg-[#000000] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         phase === "leaving" ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
-      {/* Ambient crimson glow */}
+      {/* Ambient ADBA Remisión glow (purple + electric blue + neon orange) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute h-[380px] w-[380px] rounded-full bg-[#ea0053]/20 blur-[90px]"
+        className="pointer-events-none absolute h-[380px] w-[380px] rounded-full bg-[#b026ff]/22 blur-[95px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -translate-x-28 translate-y-16 h-[240px] w-[240px] rounded-full bg-[#00e5ff]/12 blur-[85px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute translate-x-28 -translate-y-12 h-[220px] w-[220px] rounded-full bg-[#ff6700]/12 blur-[85px]"
       />
 
       <div
@@ -84,14 +92,14 @@ export function ArtStockIntro() {
           phase === "leaving" ? "scale-105 blur-sm" : "scale-100"
         }`}
       >
-        {/* Logo emblem with crimson halo */}
-        <div className="relative flex items-center justify-center rounded-3xl border border-white/10 bg-[#131116] px-6 py-4 shadow-[0_0_60px_-10px_rgba(234,0,83,0.6)]">
+        {/* Logo emblem with ADBA neon purple halo */}
+        <div className="relative flex items-center justify-center rounded-3xl border border-[#b026ff]/30 bg-[#0d0b14] px-6 py-4 shadow-[0_0_60px_-10px_rgba(176,38,255,0.65)]">
           <img
             src="/images/adba-logo.png"
             alt="ADBA Diseño"
             width={512}
             height={198}
-            className="h-14 w-auto object-contain sm:h-16"
+            className="h-14 w-auto object-contain drop-shadow-[0_0_15px_rgba(176,38,255,0.6)] sm:h-16"
           />
         </div>
 
@@ -109,7 +117,7 @@ export function ArtStockIntro() {
                 className="as-intro-letter"
                 style={{
                   animationDelay: `${180 + idx * 45}ms`,
-                  color: idx < 4 ? "#f3eff2" : "#ff2e63",
+                  color: idx < 4 ? "#f3eff2" : "#c864ff",
                 }}
               >
                 {ch}

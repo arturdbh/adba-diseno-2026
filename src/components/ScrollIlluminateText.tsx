@@ -12,7 +12,7 @@ import {
 /* ============================================================
    ARTSTOCK SCROLL-ILLUMINATING EDITORIAL STATEMENT ([data-iluminar])
    Cada palabra se enciende suavemente de blanco tenue a blanco nítido
-   (o magenta #ff2e63 en frases clave) conforme el visitante baja.
+   (o magenta #c864ff en frases clave) conforme el visitante baja.
    ============================================================ */
 
 interface Segment {
@@ -39,7 +39,7 @@ function IlluminatedWord({
 
   if (reduce) {
     return (
-      <span className={accent ? "text-[#ff2e63]" : "text-[#f3eff2]"}>
+      <span className={accent ? "text-[#c864ff]" : "text-[#f3eff2]"}>
         {word}{" "}
       </span>
     );
@@ -49,7 +49,7 @@ function IlluminatedWord({
     <motion.span
       style={{ opacity }}
       className={`inline-block transition-colors ${
-        accent ? "text-[#ff2e63]" : "text-[#f3eff2]"
+        accent ? "text-[#c864ff]" : "text-[#f3eff2]"
       }`}
     >
       {word}&nbsp;

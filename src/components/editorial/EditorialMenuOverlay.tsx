@@ -43,7 +43,7 @@ export const EDITORIAL_NAV_ITEMS: EditorialNavItem[] = [
     category: "Estudio",
     tagline: "Portada principal, proceso de trabajo y ubicación en Col. Obrera.",
     preview: "/images/svc3d-asesor-1.jpg",
-    accent: "#ea0053",
+    accent: "#b026ff",
     waText: "Hola ADBA ad Quiero información general sobre sus servicios.",
   },
   {
@@ -61,7 +61,7 @@ export const EDITORIAL_NAV_ITEMS: EditorialNavItem[] = [
     category: "Digital MX",
     tagline: "5 paquetes oficiales desde $3,500 MXN + IVA, 5 demos y mantenimiento.",
     preview: "/images/svc3d-web-1.jpg",
-    accent: "#ea0053",
+    accent: "#b026ff",
     waText: "Hola ADBA ad [Páginas Web] Quiero información sobre los paquetes web.",
   },
   {
@@ -97,7 +97,7 @@ export const EDITORIAL_NAV_ITEMS: EditorialNavItem[] = [
     category: "Con tu logo",
     tagline: "Termos insulados, tazas cerámicas/mágicas, libretas curpiel y USBs.",
     preview: "/images/svc3d-promos-1.jpg",
-    accent: "#ff2e63",
+    accent: "#c864ff",
     waText: "Hola ADBA ad [Promocionales] Quiero cotizar artículos promocionales.",
   },
   {
@@ -189,7 +189,7 @@ export function EditorialMenuOverlay({
                 type="button"
                 onClick={onClose}
                 aria-label="Cerrar menú"
-                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-[#19161c] px-3.5 text-xs font-semibold text-white transition hover:border-[#ea0053] hover:bg-[#ea0053]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-[#141020] px-3.5 text-xs font-semibold text-white transition hover:border-[#b026ff] hover:bg-[#b026ff]"
               >
                 <span>Cerrar</span>
                 <X className="h-3.5 w-3.5" />
@@ -212,28 +212,28 @@ export function EditorialMenuOverlay({
                       onFocus={() => setActiveItem(item)}
                       className={`group relative flex flex-col justify-between rounded-2xl border p-4 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                         isSelected
-                          ? "border-[#ea0053]/55 bg-[#19161c]"
-                          : "border-white/[0.08] bg-[#131116] hover:border-[#ea0053]/40 hover:bg-[#19161c]"
+                          ? "border-[#b026ff]/55 bg-[#141020]"
+                          : "border-white/[0.08] bg-[#0d0b14] hover:border-[#b026ff]/40 hover:bg-[#141020]"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
                           <span
-                            className="h-2 w-2 rounded-full bg-[#ea0053]"
+                            className="h-2 w-2 rounded-full bg-[#b026ff]"
                           />
                           <span className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.14em] text-[#a9a2aa]">
                             {String(idx + 1).padStart(2, "0")} · {item.category}
                           </span>
                         </div>
 
-                        <ArrowUpRight className="h-3.5 w-3.5 text-white/35 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#ff2e63]" />
+                        <ArrowUpRight className="h-3.5 w-3.5 text-white/35 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#c864ff]" />
                       </div>
 
                       <div className="mt-3">
                         <p className="font-display text-base font-bold tracking-tight text-[#f3eff2]">
                           {item.label}
                           {isCurrent ? (
-                            <span className="ml-2 rounded-full bg-[#ea0053]/20 px-2 py-0.5 text-[10px] font-semibold text-[#ff4f9a]">
+                            <span className="ml-2 rounded-full bg-[#b026ff]/20 px-2 py-0.5 text-[10px] font-semibold text-[#d896ff]">
                               Actual
                             </span>
                           ) : null}
@@ -248,7 +248,7 @@ export function EditorialMenuOverlay({
               </div>
 
               {/* Right 5 Cols (Desktop): Fixed Live Preview Panel */}
-              <div className="hidden flex-col justify-between border-l border-white/10 bg-[#09080b] p-6 lg:col-span-5 lg:flex">
+              <div className="hidden flex-col justify-between border-l border-white/10 bg-[#000000] p-6 lg:col-span-5 lg:flex">
                 <div className="flex flex-1 flex-col">
                   <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/12 bg-black">
                     <AnimatePresence mode="wait">
@@ -267,7 +267,7 @@ export function EditorialMenuOverlay({
                       />
                     </AnimatePresence>
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-                    <span className="font-mono-tech absolute bottom-3 left-3 rounded-full border border-[#ea0053]/40 bg-[#09080b]/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#ff4f9a] backdrop-blur-md">
+                    <span className="font-mono-tech absolute bottom-3 left-3 rounded-full border border-[#b026ff]/40 bg-[#000000]/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#d896ff] backdrop-blur-md">
                       {activeItem.category}
                     </span>
                   </div>
@@ -302,9 +302,9 @@ export function EditorialMenuOverlay({
                       onWhatsApp?.();
                       onClose();
                     }}
-                    className="flex w-full items-center justify-center gap-2 rounded-full border border-white/12 bg-[#131116] py-2.5 text-xs font-semibold text-[#f3eff2] transition hover:border-[#ea0053] hover:bg-[#19161c]"
+                    className="flex w-full items-center justify-center gap-2 rounded-full border border-white/12 bg-[#0d0b14] py-2.5 text-xs font-semibold text-[#f3eff2] transition hover:border-[#b026ff] hover:bg-[#141020]"
                   >
-                    <MessageCircle className="h-3.5 w-3.5 text-[#ff2e63]" />
+                    <MessageCircle className="h-3.5 w-3.5 text-[#c864ff]" />
                     <span>Cotizar {activeItem.label} por WhatsApp</span>
                   </a>
                 </div>
@@ -312,13 +312,13 @@ export function EditorialMenuOverlay({
             </div>
 
             {/* Compact Footer */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#09080b] px-5 py-3 text-[11px] text-[#a9a2aa] sm:px-7">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#000000] px-5 py-3 text-[11px] text-[#a9a2aa] sm:px-7">
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 text-[#ff2e63]" />
+                <MapPin className="h-3.5 w-3.5 text-[#c864ff]" />
                 José T. Cuellar 79A Local H · Col. Obrera, CDMX
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5 text-[#ff2e63]" />
+                <Clock className="h-3.5 w-3.5 text-[#c864ff]" />
                 Lun a Sáb 09:00–19:00 · Entregas 24–48h
               </span>
             </div>

@@ -474,7 +474,7 @@ export function DtfTextilUploaderStudio({
             </button>
 
             {detectedWhiteBg && removeWhiteBg ? (
-              <span className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1 rounded-full border border-[#ea0053]/45 bg-[#09080b]/85 px-2.5 py-1 text-[10px] font-semibold text-[#ff4f9a] backdrop-blur-md">
+              <span className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1 rounded-full border border-[#b026ff]/45 bg-[#000000]/85 px-2.5 py-1 text-[10px] font-semibold text-[#d896ff] backdrop-blur-md">
                 <CheckCircle2 className="h-3 w-3" />
                 Fondo blanco removido
               </span>
@@ -656,7 +656,7 @@ export function DtfTextilUploaderStudio({
 
           <div className="space-y-2">
             {downloadedNotice ? (
-              <div className="flex items-center gap-2 rounded-2xl border border-[#ea0053]/40 bg-[#ea0053]/12 px-3.5 py-2 text-[11px] font-medium text-[#f3eff2]">
+              <div className="flex items-center gap-2 rounded-2xl border border-[#b026ff]/40 bg-[#b026ff]/12 px-3.5 py-2 text-[11px] font-medium text-[#f3eff2]">
                 <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
                 <span>
                   Vista previa PNG descargada. ¡Adjúntala en tu WhatsApp para cotizar exacto!
