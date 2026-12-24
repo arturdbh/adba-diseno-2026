@@ -317,10 +317,39 @@ export function EditorialMenuOverlay({
                 <MapPin className="h-3.5 w-3.5 text-[#c864ff]" />
                 José T. Cuellar 79A Local H · Col. Obrera, CDMX
               </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5 text-[#c864ff]" />
-                Lun a Sáb 09:00–19:00 · Entregas 24–48h
-              </span>
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href="https://www.facebook.com/adbadiseno"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-medium text-[#f3eff2] transition hover:text-[#00e5ff]"
+                >
+                  <span>Facebook</span>
+                  <ArrowUpRight className="h-3 w-3 text-[#00e5ff]" />
+                </a>
+                <a
+                  href="https://www.instagram.com/arturdbh/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-medium text-[#f3eff2] transition hover:text-[#ff6700]"
+                >
+                  <span>Instagram</span>
+                  <ArrowUpRight className="h-3 w-3 text-[#ff6700]" />
+                </a>
+                <a
+                  href="https://www.tiktok.com/@arturodbh"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-medium text-[#f3eff2] transition hover:text-[#c864ff]"
+                >
+                  <span>TikTok</span>
+                  <ArrowUpRight className="h-3 w-3 text-[#c864ff]" />
+                </a>
+                <span className="hidden items-center gap-1.5 sm:inline-flex">
+                  <Clock className="h-3.5 w-3.5 text-[#c864ff]" />
+                  Lun a Sáb 09:00–19:00
+                </span>
+              </div>
             </div>
           </motion.div>
         </motion.div>

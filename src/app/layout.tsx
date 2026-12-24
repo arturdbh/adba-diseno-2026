@@ -56,8 +56,14 @@ const ADBA_LOCAL_BUSINESS_JSONLD = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: "ADBA ad - Arte Digital Impresión Digital y Pre-prensa",
+  url: "https://www.adbadiseno.com",
   telephone: "+525583938608",
   email: "artur@adbadiseno.com",
+  sameAs: [
+    "https://www.facebook.com/adbadiseno",
+    "https://www.instagram.com/arturdbh/",
+    "https://www.tiktok.com/@arturodbh",
+  ],
   priceRange: "$$",
   address: {
     "@type": "PostalAddress",

@@ -79,7 +79,7 @@ const HOME_FIELDS: EditableFieldDef[] = [
   {
     id: "footer.copyright",
     label: "Pie de Página · Línea final de derechos",
-    fallback: "Diseñado por: ADBA Diseño 2026  Todos los derechos reservados.",
+    fallback: "Diseñado por: ADBA Diseño 2027  Todos los derechos reservados.",
   },
 ];
 

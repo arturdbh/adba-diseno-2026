@@ -8,7 +8,7 @@ import { useScrolled } from "@/lib/editorial-hooks";
 
 /* ============================================================
    ARTSTOCK DARK FOOTER — LIMPIO SIN WHATSAPP
-   Última línea: "Diseñado por: ADBA Diseño 2026  Todos los derechos reservados."
+   Última línea: "Diseñado por: ADBA Diseño 2027  Todos los derechos reservados."
    ============================================================ */
 
 export function LeadFooter() {
@@ -86,6 +86,66 @@ export function LeadFooter() {
               <Mail className="h-3.5 w-3.5 text-[#c864ff]" />
               <span>artur@adbadiseno.com</span>
             </a>
+
+            <a
+              href="https://www.facebook.com/adbadiseno"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook de ADBA Diseño"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#0d0b14] px-4 py-2 text-xs font-medium text-[#f3eff2] transition hover:border-[#00e5ff]/70 hover:bg-[#141020]"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                className="h-3.5 w-3.5 text-[#00e5ff]"
+              >
+                <path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.1H7.6v3h2.6V21h3.3z" />
+              </svg>
+              <span>Facebook</span>
+            </a>
+
+            <a
+              href="https://www.instagram.com/arturdbh/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram de ADBA Diseño"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#0d0b14] px-4 py-2 text-xs font-medium text-[#f3eff2] transition hover:border-[#ff6700]/70 hover:bg-[#141020]"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-3.5 w-3.5 text-[#ff6700]"
+              >
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+              </svg>
+              <span>Instagram</span>
+            </a>
+
+            <a
+              href="https://www.tiktok.com/@arturodbh"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="TikTok de ADBA Diseño"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#0d0b14] px-4 py-2 text-xs font-medium text-[#f3eff2] transition hover:border-[#b026ff]/70 hover:bg-[#141020]"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                className="h-3.5 w-3.5 text-[#c864ff]"
+              >
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V8.89a6.33 6.33 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.8a8.28 8.28 0 0 0 4.84 1.56V6.91a4.85 4.85 0 0 1-1.08-.22z" />
+              </svg>
+              <span>TikTok</span>
+            </a>
           </div>
         </div>
 
@@ -136,7 +196,7 @@ export function LeadFooter() {
         <div className="mt-8 border-t border-white/[0.08] pt-6 text-center text-xs text-[#a9a2aa]">
           <LiveText
             id="footer.copyright"
-            fallback="Diseñado por: ADBA Diseño 2026  Todos los derechos reservados."
+            fallback="Diseñado por: ADBA Diseño 2027  Todos los derechos reservados."
             label="Pie de Página · Derechos de autor"
           />
         </div>
