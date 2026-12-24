@@ -22,7 +22,7 @@ const RAW_SEO_PAGES: SeoPage[] = [
       "landing page whatsapp",
     ],
     canonicalUrl: "https://www.adbadiseno.com/servicios/diseno-web-cdmx",
-    ogImageAssetId: "/images/svc3d-web-1.jpg",
+    ogImageAssetId: "/images/svc3d-web-1.jpg?v=3",
     storyId: "corporate",
     heroId: "web",
     faqs: [
@@ -60,7 +60,7 @@ const RAW_SEO_PAGES: SeoPage[] = [
     ],
     canonicalUrl:
       "https://www.adbadiseno.com/servicios/impresion-digital-konica-cdmx",
-    ogImageAssetId: "/images/svc3d-impresion-1.jpg",
+    ogImageAssetId: "/images/svc3d-impresion-1.jpg?v=3",
     storyId: "corporate",
     heroId: "printing",
     faqs: [
@@ -92,7 +92,7 @@ const RAW_SEO_PAGES: SeoPage[] = [
       "promocionales personalizados cdmx",
     ],
     canonicalUrl: "https://www.adbadiseno.com/servicios/dtf-uv-cdmx",
-    ogImageAssetId: "/images/svc3d-uv-1.jpg",
+    ogImageAssetId: "/images/svc3d-uv-1.jpg?v=3",
     storyId: "cafeteria",
     heroId: "dtf_uv",
     faqs: [
@@ -124,7 +124,7 @@ const RAW_SEO_PAGES: SeoPage[] = [
       "maquila dtf textil col obrera",
     ],
     canonicalUrl: "https://www.adbadiseno.com/servicios/dtf-textil-cdmx",
-    ogImageAssetId: "/images/svc3d-textil-1.jpg",
+    ogImageAssetId: "/images/svc3d-textil-1.jpg?v=3",
     storyId: "entrepreneur",
     heroId: "dtf_textil",
     faqs: [
@@ -151,7 +151,7 @@ const RAW_SEO_PAGES: SeoPage[] = [
       "manual de marca pantone",
     ],
     canonicalUrl: "https://www.adbadiseno.com/servicios/branding-cdmx",
-    ogImageAssetId: "/images/svc3d-marca-1.jpg",
+    ogImageAssetId: "/images/svc3d-marca-1.jpg?v=3",
     storyId: "cafeteria",
     heroId: "branding",
     faqs: [

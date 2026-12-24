@@ -50,7 +50,7 @@ const nextConfig: NextConfig = {
                   // Public images are not content-hashed: keep a short cache so
                   // replacing a file with the same name still reaches visitors.
                   key: "Cache-Control",
-                  value: "public, max-age=86400",
+                  value: "public, max-age=0, must-revalidate",
                 },
               ],
             },
