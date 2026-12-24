@@ -36,9 +36,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/rel-web-1.jpg",
-        width: 1200,
-        height: 675,
+        url: "/images/svc3d-web-1.jpg",
+        width: 960,
+        height: 600,
         alt: "ADBA Diseño — Estudio Creativo, Web, Impresión Konica y DTF CDMX",
       },
     ],
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     title: "ADBA Diseño CDMX | Web, Impresión Konica, DTF y Promos",
     description:
       "Diseño Gráfico, Páginas Web MX, Impresión Konica Minolta, DTF UV 3D, DTF Textil y Promocionales en CDMX.",
-    images: ["/images/rel-web-1.jpg"],
+    images: ["/images/svc3d-web-1.jpg"],
   },
 };
 

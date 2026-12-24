@@ -469,17 +469,17 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
     image: "/images/svc3d-asesor-1.jpg",
     gallery: [
       {
-        src: "/images/svc3d-marca-2.jpg",
+        src: "/images/svc3d-asesor-1.jpg",
         title: "Atención Directa en Col. Obrera, CDMX",
         caption: "Orientación clara en diseño, web, impresión Konica Minolta y DTF.",
       },
       {
-        src: "/images/svc3d-impresion-2.jpg",
+        src: "/images/svc3d-marca-2.jpg",
         title: "Revisión Técnica de Archivos Sin Costo",
         caption: "Validamos vectores AI, PDF, SVG o PNG 300 DPI antes de producir.",
       },
       {
-        src: "/images/rel-web-1.jpg",
+        src: "/images/svc3d-web-3.jpg",
         title: "Agente WhatsApp 24/7 + Escalación Humana",
         caption: "Respuestas al instante y pase directo con Artur para pedidos especiales.",
       },

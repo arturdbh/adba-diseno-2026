@@ -39,7 +39,7 @@ const WEB_DEMOS: WebDemoProject[] = [
     price: "$3,500 + IVA",
     clientName: "Clínica Dental Sonrisa CDMX",
     domain: "sonrisacdmx.com",
-    coverImage: "/images/svc3d-web-1.jpg",
+    coverImage: "/images/demo-cover-inicial.jpg",
     summary:
       "Landing page directa de 1 sección optimizada para móvil con selector de tratamientos y agendador real de citas.",
     interactiveTip: "Prueba agendar una cita real con folio automático",
@@ -53,7 +53,7 @@ const WEB_DEMOS: WebDemoProject[] = [
     price: "$5,500 + IVA",
     clientName: "Noma Arquitectura & Remodelación",
     domain: "nomaarquitectura.com",
-    coverImage: "/images/svc3d-asesor-1.jpg",
+    coverImage: "/images/demo-cover-wordpress.jpg",
     summary:
       "Sitio autoadministrable con portafolio filtrable, blog SEO y modo editor CMS para cambiar textos sin programar.",
     interactiveTip: "Prueba el Editor CMS en vivo y el portafolio filtrable",
@@ -67,7 +67,7 @@ const WEB_DEMOS: WebDemoProject[] = [
     price: "$7,500 + IVA",
     clientName: "Café Aurora · Tostadores CDMX",
     domain: "cafeaurora.com",
-    coverImage: "/images/svc3d-marca-3.jpg",
+    coverImage: "/images/demo-cover-pyme.jpg",
     summary:
       "Sitio multi-sección de 5 pestañas con menú filtrable y Agente de Inteligencia Artificial en vivo 24/7.",
     interactiveTip: "Chatea en tiempo real con el Agente IA de Café Aurora",
@@ -81,7 +81,7 @@ const WEB_DEMOS: WebDemoProject[] = [
     price: "$10,500 + IVA",
     clientName: "Kova Streetwear MX",
     domain: "kovamx.com",
-    coverImage: "/images/svc3d-web-2.jpg",
+    coverImage: "/images/demo-cover-tienda.jpg",
     summary:
       "Tienda en línea completa con buscador, tallas, carrito lateral, barra de envío gratis y cupón ADBA10.",
     interactiveTip: "Agrega prendas al carrito y aplica el cupón ADBA10",
@@ -95,7 +95,7 @@ const WEB_DEMOS: WebDemoProject[] = [
     price: "Desde $14,500 + IVA",
     clientName: "ReservaPro · Casa Aura Boutique Spa",
     domain: "reservapro.mx",
-    coverImage: "/images/svc3d-web-3.jpg",
+    coverImage: "/images/demo-cover-medida.jpg",
     summary:
       "Sistema web personalizado con motor de tarifas dinámico por suite, noches, huéspedes, extras y desglose fiscal.",
     interactiveTip: "Cotiza noches, suites y extras con cálculo de IVA en vivo",

@@ -52,7 +52,7 @@ export const EDITORIAL_NAV_ITEMS: EditorialNavItem[] = [
     category: "Identidad",
     tagline: "Logotipos vectoriales, Manual Pantone, tarjetas mate/brillo y papelería.",
     preview: "/images/svc3d-marca-1.jpg",
-    accent: "#ff40aa",
+    accent: "#b026ff",
     waText: "Hola ADBA ad [Diseño Gráfico] Quiero cotizar logotipo o identidad visual.",
   },
   {
@@ -61,7 +61,7 @@ export const EDITORIAL_NAV_ITEMS: EditorialNavItem[] = [
     category: "Digital MX",
     tagline: "5 paquetes oficiales desde $3,500 MXN + IVA, 5 demos y mantenimiento.",
     preview: "/images/svc3d-web-1.jpg",
-    accent: "#b026ff",
+    accent: "#00e5ff",
     waText: "Hola ADBA ad [Páginas Web] Quiero información sobre los paquetes web.",
   },
   {
@@ -70,7 +70,7 @@ export const EDITORIAL_NAV_ITEMS: EditorialNavItem[] = [
     category: "Konica Minolta",
     tagline: "Prensa láser a todo color desde 33×48 cm hasta 33×120 cm en couché.",
     preview: "/images/svc3d-impresion-1.jpg",
-    accent: "#ff8228",
+    accent: "#ff6700",
     waText: "Hola ADBA ad [Impresión Digital] Quiero cotizar impresión Konica Minolta.",
   },
   {
@@ -79,7 +79,7 @@ export const EDITORIAL_NAV_ITEMS: EditorialNavItem[] = [
     category: "Rígidos",
     tagline: "Barniz brillante en relieve 3D para termos, tazas, vidrio y acrílico.",
     preview: "/images/svc3d-uv-1.jpg",
-    accent: "#a054ff",
+    accent: "#b026ff",
     waText: "Hola ADBA ad [DTF UV] Quiero cotizar estampado DTF UV en rígidos.",
   },
   {
@@ -88,7 +88,7 @@ export const EDITORIAL_NAV_ITEMS: EditorialNavItem[] = [
     category: "Ropa HD",
     tagline: "Estampado elástico en playeras, gorras, mandiles y metros lineales.",
     preview: "/images/svc3d-textil-1.jpg",
-    accent: "#28d68c",
+    accent: "#ff6700",
     waText: "Hola ADBA ad [DTF Textil] Quiero cotizar playeras o metros DTF Textil.",
   },
   {
