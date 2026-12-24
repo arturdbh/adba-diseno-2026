@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsApp Directo | ADBA Diseño</title>
+  <meta
+    name="description"
+    content="Escríbenos directo por WhatsApp a ADBA Diseño (Col. Obrera, CDMX). Diseño Gráfico, Páginas Web, Impresión Konica Minolta, DTF UV, DTF Textil y Promocionales."
+  />
+  <meta property="og:title" content="WhatsApp Directo · ADBA Diseño" />
+  <meta
+    property="og:description"
+    content="Abre conversación directa por WhatsApp con ADBA Diseño en CDMX."
+  />
+  <meta
+    property="og:image"
+    content="https://www.adbadiseno.com/images/adba-logo.png"
+  />
+  <meta property="og:url" content="https://www.adbadiseno.com/w/" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/images/adba-logo.png" />
+  <meta
+    http-equiv="refresh"
+    content="0;url=https://wa.me/525583938608?text=Hola%20ADBA%20Dise%C3%B1o%2C%20quiero%20cotizar%20un%20proyecto."
+  />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #000000;
+      --surface: #0d0b14;
+      --purple: #b026ff;
+      --cyan: #00e5ff;
+      --orange: #ff6700;
+      --ink: #f3eff2;
+      --muted: #a9a2aa;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(600px circle at 20% 20%, rgba(176, 38, 255, 0.22), transparent 60%),
+        radial-gradient(500px circle at 80% 80%, rgba(0, 229, 255, 0.14), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    }
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      padding: 36px 28px;
+      border-radius: 28px;
+      background: var(--surface);
+      border: 1px solid rgba(176, 38, 255, 0.35);
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.9),
+        0 0 50px -12px rgba(176, 38, 255, 0.45);
+      text-align: center;
+      overflow: hidden;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--purple), var(--cyan), var(--orange));
+    }
+    .logo {
+      height: 48px;
+      width: auto;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 0 14px rgba(176, 38, 255, 0.55));
+    }
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    p {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #9318e6 0%, #b026ff 100%);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 14px 36px -10px rgba(176, 38, 255, 0.7);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .cta:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+    .back {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .back:hover {
+      color: #ffffff;
+    }
+  </style>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var custom = params.get("text") || params.get("m") || "";
+      var text = custom.trim() || "Hola ADBA Diseño, quiero cotizar un proyecto.";
+      var target = "https://wa.me/525583938608?text=" + encodeURIComponent(text);
+      window.addEventListener("DOMContentLoaded", function () {
+        var btn = document.getElementById("wa-direct-btn");
+        if (btn) btn.setAttribute("href", target);
+      });
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <main class="card">
+    <img src="/images/adba-logo.png" alt="ADBA Diseño" class="logo" />
+    <h1>Abriendo WhatsApp de ADBA Diseño…</h1>
+    <p>
+      Si no te redirige automáticamente en un segundo, toca el botón de abajo
+      para iniciar conversación directa.
+    </p>
+    <a
+      id="wa-direct-btn"
+      class="cta"
+      href="https://wa.me/525583938608?text=Hola%20ADBA%20Dise%C3%B1o%2C%20quiero%20cotizar%20un%20proyecto."
+    >
+      Abrir WhatsApp ahora →
+    </a>
+    <a class="back" href="/">Volver a adbadiseno.com</a>
+  </main>
+</body>
+</html>
