@@ -15,25 +15,25 @@ $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 function adba_default_assistant_config(): array {
     return [
         'assistantName' => 'Asesor ADBA',
-        'greeting' => "Hola, soy el Asesor de ADBA Diseño. Pregúntame precios (ej. 'precio web', 'dtf uv', 'tarjetas') o dime cantidades (ej. '20 termos' o '5 metros dtf textil') y te hago la cuenta al instante.",
+        'greeting' => "¡Hola! Qué gusto saludarte 👋 Cuéntame qué proyecto tienes en mente — puedo darte precios al momento, hacerte cuentas (ej. '20 termos' o '5 metros dtf textil') o pasarte directo a WhatsApp con el equipo.",
         'activePromo' => '',
         'hours' => 'Lunes a Sábado de 09:00 a 19:00 hrs.',
         'address' => 'José T. Cuellar 79A Local H, Col. Obrera, 06800, CDMX.',
-        'depositPolicy' => '50% de anticipo al autorizar diseño y 50% contra entrega.',
+        'depositPolicy' => '50% de anticipo al autorizar tu diseño y 50% contra entrega.',
         'deliveryTime' => '24 a 48 horas hábiles en producción regular.',
-        'fallbackMessage' => 'Para darte una cotización exacta de este trabajo especial, escríbenos directo por WhatsApp al 55 8393 8608 y te atendemos personalmente.',
+        'fallbackMessage' => '¡Con mucho gusto te ayudamos con ese proyecto! Como requiere revisar medidas o acabados especiales, dale clic aquí abajo y te atiendo personalmente en WhatsApp en unos minutos.',
         'customRules' => [
             [
                 'id' => 'rule-archivos',
                 'keywords' => 'formato, formatos, vector, vectores, png, pdf, dpi, resolucion, fondo blanco, archivo',
-                'title' => 'Formatos de archivo aceptados',
-                'answer' => 'Recibimos vectores (AI, PDF, SVG, EPS) o PNG sin fondo a 300 DPI. Si tu imagen trae fondo blanco, nosotros te apoyamos a limpiarla o vectorizarla antes de producir.',
+                'title' => 'Formatos de archivo',
+                'answer' => '¡Sin problema! Lo ideal es enviarnos tu archivo en vector (AI, PDF, SVG o EPS) o en PNG sin fondo a 300 DPI. Y si solo lo tienes en JPG o con fondo blanco, no te preocupes: aquí en el taller te ayudamos a limpiarlo o vectorizarlo antes de producir.',
             ],
             [
                 'id' => 'rule-envios',
                 'keywords' => 'envio, envios, paqueteria, domicilio, uber flash',
                 'title' => 'Entregas y envíos',
-                'answer' => 'Puedes recoger directo en nuestro taller en Col. Obrera, CDMX o coordinar envío por Uber Flash en CDMX y paquetería a todo México.',
+                'answer' => 'Puedes pasar a recoger directo a nuestro taller en Col. Obrera (CDMX), o si prefieres te lo mandamos por Uber Flash en CDMX o por paquetería a cualquier parte de México.',
             ],
         ],
     ];
