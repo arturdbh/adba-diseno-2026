@@ -80,11 +80,11 @@ export function LeadFooter() {
             </a>
 
             <a
-              href="mailto:arturdbh@gmail.com"
+              href="mailto:artur@adbadiseno.com"
               className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#0d0b14] px-4 py-2 text-xs font-medium text-[#f3eff2] transition hover:border-[#b026ff]/60 hover:bg-[#141020]"
             >
               <Mail className="h-3.5 w-3.5 text-[#c864ff]" />
-              <span>arturdbh@gmail.com</span>
+              <span>artur@adbadiseno.com</span>
             </a>
           </div>
         </div>
