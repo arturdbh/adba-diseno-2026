@@ -22,7 +22,7 @@
   <link rel="icon" href="/images/adba-logo.png" />
   <meta
     http-equiv="refresh"
-    content="0;url=https://wa.me/525583938608?text=Hola%20ADBA%20Dise%C3%B1o%2C%20quiero%20cotizar%20un%20proyecto."
+    content="1;url=https://wa.me/525583938608?text=Hola%20ADBA%20Dise%C3%B1o%2C%20quiero%20cotizar%20un%20proyecto."
   />
   <style>
     :root {
@@ -128,11 +128,31 @@
       var custom = params.get("text") || params.get("m") || "";
       var text = custom.trim() || "Hola ADBA Diseño, quiero cotizar un proyecto.";
       var target = "https://wa.me/525583938608?text=" + encodeURIComponent(text);
+
+      try {
+        var utm = (params.get("utm_source") || params.get("ref") || "").toLowerCase();
+        var ref = (document.referrer || "").toLowerCase();
+        var comb = utm + " " + ref;
+        var src = "direct";
+        if (comb.indexOf("facebook") !== -1 || comb.indexOf("fbclid") !== -1 || utm === "fb") src = "facebook";
+        else if (comb.indexOf("instagram") !== -1 || utm === "ig") src = "instagram";
+        else if (comb.indexOf("tiktok") !== -1 || utm === "tt") src = "tiktok";
+        else if (comb.indexOf("google.") !== -1 || comb.indexOf("gclid") !== -1) src = "google";
+        else if (ref && ref.indexOf("adbadiseno.com") === -1) src = "other";
+
+        var payload = JSON.stringify({ type: "page_view", path: "/w/", source: src, label: "w_redirect" });
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon("/api/analytics", new Blob([payload], { type: "application/json" }));
+        }
+      } catch (e) {}
+
       window.addEventListener("DOMContentLoaded", function () {
         var btn = document.getElementById("wa-direct-btn");
         if (btn) btn.setAttribute("href", target);
       });
-      window.location.replace(target);
+      setTimeout(function () {
+        window.location.replace(target);
+      }, 120);
     })();
   </script>
 </head>
