@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
 import { LiveText } from "@/context/SiteContentProvider";
+import { trackAdbaEvent } from "@/lib/analytics-client";
 import { useScrolled } from "@/lib/editorial-hooks";
 
 /* ============================================================
@@ -91,6 +92,7 @@ export function LeadFooter() {
               href="https://www.facebook.com/adbadiseno"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackAdbaEvent("social_click", "facebook")}
               aria-label="Facebook de ADBA Diseño"
               className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#0d0b14] px-4 py-2 text-xs font-medium text-[#f3eff2] transition hover:border-[#00e5ff]/70 hover:bg-[#141020]"
             >
@@ -109,6 +111,7 @@ export function LeadFooter() {
               href="https://www.instagram.com/arturdbh/"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackAdbaEvent("social_click", "instagram")}
               aria-label="Instagram de ADBA Diseño"
               className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#0d0b14] px-4 py-2 text-xs font-medium text-[#f3eff2] transition hover:border-[#ff6700]/70 hover:bg-[#141020]"
             >
@@ -133,6 +136,7 @@ export function LeadFooter() {
               href="https://www.tiktok.com/@arturodbh"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackAdbaEvent("social_click", "tiktok")}
               aria-label="TikTok de ADBA Diseño"
               className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#0d0b14] px-4 py-2 text-xs font-medium text-[#f3eff2] transition hover:border-[#b026ff]/70 hover:bg-[#141020]"
             >

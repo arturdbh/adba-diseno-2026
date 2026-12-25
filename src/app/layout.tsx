@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AnalyticsTracker } from "@/components/AnalyticsTracker";
 import { ExperienceProvider } from "@/context/ExperienceProvider";
 import { SiteContentProvider } from "@/context/SiteContentProvider";
 import "./globals.css";
@@ -132,7 +133,10 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-[#000000] text-[#f3eff2] antialiased selection:bg-[#b026ff] selection:text-white">
         <SiteContentProvider>
-          <ExperienceProvider>{children}</ExperienceProvider>
+          <ExperienceProvider>
+            <AnalyticsTracker />
+            {children}
+          </ExperienceProvider>
         </SiteContentProvider>
       </body>
     </html>

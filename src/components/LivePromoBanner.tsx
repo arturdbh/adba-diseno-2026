@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { MessageCircle, Sparkles, X } from "lucide-react";
 import { useExperience } from "@/context/ExperienceProvider";
 import { useSiteContent } from "@/context/SiteContentProvider";
+import { trackAdbaEvent } from "@/lib/analytics-client";
 
 /* ============================================================
    LIVE PROMO BANNER (CINTILLO CON 3 POSICIONES Y 3 FORMAS)
@@ -31,10 +32,10 @@ const ACCENT_STYLES: Record<
   { bg: string; border: string; glow: string; iconColor: string }
 > = {
   spectrum: {
-    bg: "linear-gradient(120deg, rgba(16,24,42,0.96) 0%, rgba(44,16,56,0.96) 50%, rgba(56,16,32,0.96) 100%)",
-    border: "rgba(225, 29, 116, 0.45)",
-    glow: "rgba(225, 29, 116, 0.42)",
-    iconColor: "#f7c624",
+    bg: "linear-gradient(120deg, rgba(13,11,20,0.98) 0%, rgba(36,10,58,0.98) 52%, rgba(6,34,48,0.98) 100%)",
+    border: "rgba(176, 38, 255, 0.52)",
+    glow: "rgba(176, 38, 255, 0.45)",
+    iconColor: "#00e5ff",
   },
   gold: {
     bg: "linear-gradient(120deg, rgba(32,24,8,0.96) 0%, rgba(58,40,10,0.96) 100%)",
@@ -63,7 +64,7 @@ const ACCENT_STYLES: Record<
 };
 
 export function LivePromoBanner() {
-  const { worldState } = useExperience();
+  const { worldState, trackWhatsappClick } = useExperience();
   const { getText } = useSiteContent();
   const [dismissed, setDismissed] = useState(false);
 
@@ -75,6 +76,11 @@ export function LivePromoBanner() {
   const title = getText("cintillo.title", offer.title);
   const subtitle = getText("cintillo.subtitle", offer.subtitle || "");
   const ctaText = getText("cintillo.cta", offer.ctaText || "Cotizar ahora");
+
+  const handlePromoClick = () => {
+    trackAdbaEvent("promo_click", title);
+    trackWhatsappClick();
+  };
 
   const position: CintilloPosition =
     offer.position === "floating_bottom" || offer.position === "hero_inline"
@@ -236,10 +242,19 @@ export function LivePromoBanner() {
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[28px] items-center rounded-full bg-[#25D366] px-3 py-1 text-xs font-bold text-[#042411]"
+            onClick={handlePromoClick}
+            className="inline-flex min-h-[28px] items-center rounded-full bg-gradient-to-r from-[#b026ff] via-[#00e5ff] to-[#ff6700] px-3.5 py-1 text-xs font-bold text-[#08060e] transition hover:opacity-90"
           >
             {ctaText}
           </a>
+          <button
+            type="button"
+            onClick={() => setDismissed(true)}
+            aria-label="Cerrar cintillo"
+            className="rounded-full p-1 text-white/60 hover:bg-white/10 hover:text-white"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
         </div>
       </div>
     );
@@ -270,10 +285,19 @@ export function LivePromoBanner() {
           href={waHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[28px] items-center rounded-full bg-[#25D366] px-3.5 py-1 text-xs font-bold text-[#042411] transition hover:brightness-110"
+          onClick={handlePromoClick}
+          className="inline-flex min-h-[28px] items-center rounded-full bg-gradient-to-r from-[#b026ff] via-[#00e5ff] to-[#ff6700] px-3.5 py-1 text-xs font-bold text-[#08060e] transition hover:opacity-90"
         >
           {ctaText}
         </a>
+        <button
+          type="button"
+          onClick={() => setDismissed(true)}
+          aria-label="Cerrar cintillo"
+          className="rounded-full p-1 text-white/60 hover:bg-white/10 hover:text-white"
+        >
+          <X className="h-3.5 w-3.5" />
+        </button>
       </div>
     </div>
   );

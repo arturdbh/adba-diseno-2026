@@ -21,6 +21,7 @@ import {
   VisitorMood,
   WorldState,
 } from "@/contracts";
+import { trackAdbaEvent } from "@/lib/analytics-client";
 import { attachSocialMediaDirector } from "@/lib/event-bus/consumers/social-media-director";
 import { experienceEventBus } from "@/lib/event-bus/event-bus";
 import {
@@ -114,19 +115,19 @@ const DEFAULT_WORLD_STATE: WorldState = {
   season: "normal",
   featuredProjectId: "proj-nocturne-cafe",
   monthlyOffer: {
-    id: "offer-dic-2026",
-    title: "¡Aprovecha Descuento Especial en Impresiones y Páginas Web!",
-    subtitle: "Col. Obrera, CDMX · WhatsApp 5583938608",
+    id: "offer-ene-2027",
+    title: "Arranque 2027 · Paquetes Web desde $3,500 + IVA e Impresión 24–48 h",
+    subtitle: "Col. Obrera, CDMX · Envíos a todo México · WhatsApp 55 8393 8608",
     type: "banner",
     position: "top",
     accent: "spectrum",
-    active: false,
+    active: true,
     priority: 100,
     minInterestScore: 0,
     ctaText: "Cotizar ahora",
     ctaTarget: "#servicios-directos",
-    startsAt: new Date("2026-12-01T00:00:00Z"),
-    endsAt: new Date("2026-12-31T23:59:59Z"),
+    startsAt: new Date("2026-12-25T00:00:00Z"),
+    endsAt: new Date("2027-01-31T23:59:59Z"),
   },
   dreamEventActive: false,
   maintenanceMode: false,
@@ -650,6 +651,7 @@ export function ExperienceProvider({
   }, [publishEvent]);
 
   const trackWhatsappClick = useCallback(() => {
+    trackAdbaEvent("whatsapp_click", "whatsapp_cta");
     setBehavior((prev) => {
       const next = experienceDirector.behaviorEngine.recordSignal(prev, {
         type: "whatsapp",

@@ -17,6 +17,7 @@ import {
   useLockBodyScroll,
 } from "@/lib/editorial-hooks";
 import { EASE } from "@/lib/editorial-motion";
+import { trackAdbaEvent } from "@/lib/analytics-client";
 
 /* ============================================================
    STUDIO DIRECTORY OVERLAY — PANEL DIVIDIDO PROFESIONAL (SIN SCROLL)
@@ -322,6 +323,7 @@ export function EditorialMenuOverlay({
                   href="https://www.facebook.com/adbadiseno"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackAdbaEvent("social_click", "facebook")}
                   className="inline-flex items-center gap-1 font-medium text-[#f3eff2] transition hover:text-[#00e5ff]"
                 >
                   <span>Facebook</span>
@@ -331,6 +333,7 @@ export function EditorialMenuOverlay({
                   href="https://www.instagram.com/arturdbh/"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackAdbaEvent("social_click", "instagram")}
                   className="inline-flex items-center gap-1 font-medium text-[#f3eff2] transition hover:text-[#ff6700]"
                 >
                   <span>Instagram</span>
@@ -340,6 +343,7 @@ export function EditorialMenuOverlay({
                   href="https://www.tiktok.com/@arturodbh"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackAdbaEvent("social_click", "tiktok")}
                   className="inline-flex items-center gap-1 font-medium text-[#f3eff2] transition hover:text-[#c864ff]"
                 >
                   <span>TikTok</span>
