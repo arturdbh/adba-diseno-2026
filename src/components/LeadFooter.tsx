@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
 import { LiveText } from "@/context/SiteContentProvider";
@@ -196,8 +197,28 @@ export function LeadFooter() {
           ) : null}
         </AnimatePresence>
 
-        {/* Bottom Copyright Line */}
+        {/* Institutional Links & Bottom Copyright Line */}
         <div className="mt-8 border-t border-white/[0.08] pt-6 text-center text-xs text-[#a9a2aa]">
+          <nav
+            aria-label="Enlaces institucionales y legales"
+            className="mb-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-[#a9a2aa]"
+          >
+            <Link href="/acerca/" className="transition hover:text-white hover:underline">
+              Acerca de
+            </Link>
+            <Link href="/contacto/" className="transition hover:text-white hover:underline">
+              Contacto
+            </Link>
+            <Link href="/aviso-legal/" className="transition hover:text-white hover:underline">
+              Aviso legal
+            </Link>
+            <a
+              href="/llms.txt"
+              className="font-mono-tech text-[11px] text-[#a9a2aa]/80 transition hover:text-[#00e5ff]"
+            >
+              llms.txt
+            </a>
+          </nav>
           <LiveText
             id="footer.copyright"
             fallback="Diseñado por: ADBA Diseño 2027  Todos los derechos reservados."
