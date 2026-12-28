@@ -1,0 +1,63 @@
+# ADBA Diseño — Base de Conocimiento Completa para Agentes IA
+
+- **Nombre comercial:** ADBA Diseño (Arte Digital Impresión Digital y Pre-prensa)
+- **Dominio canónico:** https://www.adbadiseno.com/
+- **Ubicación:** José T. Cuellar 79A Local H, Col. Obrera, Alcaldía Cuauhtémoc, C.P. 06800, Ciudad de México, México
+- **Teléfono / WhatsApp:** +52 55 8393 8608 (enlace directo: https://www.adbadiseno.com/w/)
+- **Correo electrónico:** artur@adbadiseno.com
+- **Horario:** Lunes a Sábado de 09:00 a 19:00 hrs (hora CDMX)
+- **Facturación:** Todos los precios se muestran en MXN y requieren agregar IVA (+ IVA) en caso de facturación.
+- **Redes oficiales:**
+  - Facebook: https://www.facebook.com/adbadiseno
+  - Instagram: https://www.instagram.com/arturdbh/
+  - TikTok: https://www.tiktok.com/@arturodbh
+
+## Catálogo de 7 Servicios Oficiales
+
+### 1. Diseño Gráfico y Branding (`/estados/marca/`)
+- Logotipos vectoriales editables (AI, PDF, SVG, PNG HD).
+- Manual de identidad visual y calibración Pantone.
+- Papelería corporativa, tarjetas de presentación mate/brillo, menús, catálogos y sistemas visuales para redes sociales.
+
+### 2. Páginas Web en México (`/estados/web/`)
+Todos los paquetes del 1 al 4 incluyen **Dominio .com, Hosting y Certificado SSL gratis el primer año** (a partir del segundo año la renovación se cotiza por separado o con plan de mantenimiento).
+1. **Inicial / Emprendedor — $3,500 MXN + IVA:** Landing page directa con botón WhatsApp, diseño responsivo y SSL. Demo: https://www.adbadiseno.com/demos/inicial/
+2. **WordPress Autoadministrable — $5,500 MXN + IVA:** Hasta 5 secciones, panel editable por el cliente y optimización móvil. Demo: https://www.adbadiseno.com/demos/wordpress/
+3. **Pyme Pro + Agente IA 24/7 — $7,500 MXN + IVA (Más pedido):** Sitio corporativo + asistente cotizador inteligente 24/7 + SEO local CDMX/MX. Demo: https://www.adbadiseno.com/demos/pyme_ia/
+4. **Tienda Virtual E-Commerce — $10,500 MXN + IVA:** Catálogo de productos, carrito de compras y pasarela de pagos en México. Demo: https://www.adbadiseno.com/demos/tienda/
+5. **Shopify / Sistemas a Medida — Desde $14,500 MXN + IVA:** Integraciones personalizadas, paneles administrativos, automatizaciones y APIs. Demo: https://www.adbadiseno.com/demos/medida/
+- **Mantenimiento Web opcional:** Incluye actualizaciones de seguridad, respaldos, cambios menores de texto/imágenes y soporte técnico; no incluye rediseño completo ni módulos nuevos a medida.
+
+### 3. Impresión Digital Konica Minolta (`/estados/impresion/`)
+- Prensa digital profesional Konica Minolta a todo color CMYK.
+- Formatos desde tabloide rebasado **33 × 48 cm** hasta formato panorámico **33 × 120 cm**.
+- Papeles: couché 300g, cartulina sulfatada, opalina, adhesivo y papeles especiales.
+- Ideal para menús desplegables, pósters panorámicos, catálogos, trípticos, tarjetas y etiquetas desde 1 prueba hasta tirajes completos en 24–48 h.
+
+### 4. DTF UV 3D para Rígidos (`/estados/uv/`)
+- Transfer con relieve 3D brillante y barniz UV.
+- Aplicación en frío (pega y listo, sin calor ni planchado), resistente al agua y rayones.
+- Compatible con termos, tazas, vidrio, acrílico, metal, libretas y empaques.
+- Incluye simulador en línea gratuito en https://www.adbadiseno.com/estados/uv/.
+
+### 5. DTF Textil HD (`/estados/textil/`)
+- Estampado textil con base blanca de alta opacidad y poliamida elástica de tacto suave que no se cuartea.
+- Colores vivos sobre playeras negras, blancas, sudaderas, gorras y uniformes.
+- Venta por metro lineal listo para planchar o prenda terminada desde 1 pieza hasta mayoreo.
+- Incluye simulador en línea gratuito en https://www.adbadiseno.com/estados/textil/.
+
+### 6. Artículos Promocionales (`/estados/promocionales/`)
+- Termos insulados matte y acero inoxidable, tazas, libretas ejecutivas, plumas de aluminio, acrílicos y kits corporativos personalizados con DTF UV o grabado.
+- Precios preferenciales por volumen y entrega rápida en CDMX / envíos nacionales.
+
+### 7. Soporte PC (`/estados/soporte/`)
+- Diagnóstico, limpieza, mantenimiento preventivo y correctivo.
+- Actualización de SSD y memoria RAM para equipos lentos.
+- Instalación y configuración limpia de sistema operativo y programas profesionales de diseño.
+
+## Preguntas Frecuentes (FAQ)
+- **¿Cuál es el tiempo de entrega?** Regularmente 24 a 48 horas hábiles en impresión, DTF y promocionales; páginas web según paquete (5 a 15 días hábiles).
+- **¿Hacen envíos fuera de CDMX?** Sí, entregamos en tienda en Col. Obrera, CDMX y realizamos envíos a todo México por paquetería.
+- **¿Tienen mínimo de compra?** Impresión Konica Minolta y DTF desde 1 pieza o 1 prueba; promocionales y mayoreo cuentan con precio preferencial por volumen.
+- **¿Expiden factura?** Sí, todos los precios están expresados en MXN más IVA (+ IVA).
+- **¿Manejan lonas o viniles de gran formato?** No; nuestro taller está especializado en prensa digital Konica Minolta (hasta 33×120 cm), DTF UV 3D, DTF Textil HD, diseño, web, promocionales y soporte PC.

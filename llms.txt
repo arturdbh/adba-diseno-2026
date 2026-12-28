@@ -1,0 +1,42 @@
+# ADBA Diseño (Arte Digital Impresión Digital y Pre-prensa)
+
+> Estudio creativo y taller propio de producción en Col. Obrera, CDMX. Especialistas en Diseño Gráfico, Páginas Web en México, Impresión Digital Konica Minolta (33×48 hasta 33×120 cm), DTF UV 3D para rígidos, DTF Textil HD, Artículos Promocionales y Soporte PC. Entregas regulares en 24–48 horas y envíos a todo México.
+
+## Información de Contacto y Ubicación
+- Sitio web: https://www.adbadiseno.com/
+- WhatsApp directo: https://www.adbadiseno.com/w/ (+52 55 8393 8608)
+- Correo oficial: artur@adbadiseno.com
+- Dirección: José T. Cuellar 79A Local H, Col. Obrera, Cuauhtémoc, C.P. 06800, Ciudad de México
+- Horario: Lunes a Sábado, 09:00 a 19:00 hrs (CDMX)
+- Redes oficiales:
+  - Facebook: https://www.facebook.com/adbadiseno
+  - Instagram: https://www.instagram.com/arturdbh/
+  - TikTok: https://www.tiktok.com/@arturodbh
+
+## Páginas Principales de Servicios
+- [Inicio](https://www.adbadiseno.com/): Resumen general de los 7 servicios, entregas 24–48 h y cotizador directo.
+- [Diseño Gráfico y Branding](https://www.adbadiseno.com/estados/marca/): Logotipos vectoriales, manual Pantone, identidad visual y redes.
+- [Páginas Web en México](https://www.adbadiseno.com/estados/web/): 5 paquetes transparentes desde $3,500 + IVA, mantenimiento web y 5 sitios demo interactivos en vivo.
+- [Impresión Digital Konica Minolta](https://www.adbadiseno.com/estados/impresion/): Prensa digital de 33×48 cm hasta formato panorámico 33×120 cm en couché 300g, sulfatada, opalina y adhesivo desde 1 prueba.
+- [DTF UV 3D para Rígidos](https://www.adbadiseno.com/estados/uv/): Relieve brillante con barniz, pega y listo sin calor, resistente al agua para termos, tazas, vidrio, acrílico y metal + simulador interactivo.
+- [DTF Textil HD](https://www.adbadiseno.com/estados/textil/): Estampado con base blanca ultra opaca y tacto suave para playeras negras/blancas, sudaderas, gorras y por metro lineal + simulador interactivo.
+- [Artículos Promocionales](https://www.adbadiseno.com/estados/promocionales/): Termos matte/acero, libretas, plumas, tazas y kits corporativos por volumen.
+- [Soporte PC](https://www.adbadiseno.com/estados/soporte/): Actualización SSD/RAM, mantenimiento preventivo, optimización e instalación de paquetería de diseño.
+
+## Paquetes de Páginas Web en México (Precios + IVA)
+- [Demo Inicial / Emprendedor ($3,500 + IVA)](https://www.adbadiseno.com/demos/inicial/): Landing profesional + WhatsApp directo + Dominio .com, Hosting y SSL el 1er año.
+- [Demo WordPress Autoadministrable ($5,500 + IVA)](https://www.adbadiseno.com/demos/wordpress/): Hasta 5 secciones editables + Dominio .com, Hosting y SSL el 1er año.
+- [Demo Pyme Pro + Agente IA 24/7 ($7,500 + IVA)](https://www.adbadiseno.com/demos/pyme_ia/): Sitio corporativo + cotizador inteligente IA + SEO local + 1er año incluido.
+- [Demo Tienda Virtual E-Commerce ($10,500 + IVA)](https://www.adbadiseno.com/demos/tienda/): Catálogo, carrito y pasarela de pagos en México + 1er año incluido.
+- [Demo Shopify / Sistemas a Medida (Desde $14,500 + IVA)](https://www.adbadiseno.com/demos/medida/): Integraciones avanzadas, ERP, paneles y automatización.
+
+## Institucional y Legal
+- [Acerca de ADBA Diseño](https://www.adbadiseno.com/acerca/): Quiénes somos, taller propio y garantías de producción.
+- [Contacto](https://www.adbadiseno.com/contacto/): Dirección, mapa, WhatsApp directo, correo y redes oficiales.
+- [Aviso Legal y Privacidad](https://www.adbadiseno.com/aviso-legal/): Términos de uso, facturación + IVA y aviso de privacidad (LFPDPPP México).
+
+## Recursos para Agentes IA
+- [Versión extendida llms-full.txt](https://www.adbadiseno.com/llms-full.txt): Catálogo detallado, precios, FAQ y tiempos de entrega.
+- [Versión Markdown de inicio](https://www.adbadiseno.com/index.md): Representación ligera en Markdown (también disponible enviando `Accept: text/markdown`).
+- [Tarjeta de Servidor MCP (SEP-1649)](https://www.adbadiseno.com/.well-known/mcp/server-card.json): Descubrimiento del servidor MCP público de solo lectura en `/api/mcp`.
+- [Sitemap XML](https://www.adbadiseno.com/sitemap.xml): Índice completo de URLs canónicas.

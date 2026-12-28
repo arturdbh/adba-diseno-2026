@@ -1,0 +1,59 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schemas/server-card/v1.json",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "adba-diseno-mcp",
+    "title": "ADBA Diseño CDMX — Catálogo, Precios y Cotizador MCP",
+    "version": "1.0.0",
+    "description": "Servidor MCP público de solo lectura de ADBA Diseño (Col. Obrera, CDMX). Permite a agentes IA consultar los 7 servicios, los 5 paquetes de Páginas Web MX (+ IVA), generar estimados de cotización y obtener datos oficiales de contacto.",
+    "websiteUrl": "https://www.adbadiseno.com/"
+  },
+  "endpoint": "https://www.adbadiseno.com/api/mcp",
+  "transport": {
+    "type": "streamable-http",
+    "url": "https://www.adbadiseno.com/api/mcp"
+  },
+  "authentication": {
+    "type": "none",
+    "required": false
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "list_services",
+      "description": "Devuelve el catálogo oficial de los 7 servicios de ADBA Diseño con URLs, tiempos de entrega y características principales."
+    },
+    {
+      "name": "get_web_packages",
+      "description": "Lista los 5 paquetes de Páginas Web en México con precios en MXN (+ IVA), qué incluye el primer año y URLs de demos en vivo."
+    },
+    {
+      "name": "estimate_quote",
+      "description": "Genera una cotización orientativa y un enlace directo prellenado de WhatsApp para cualquier servicio de ADBA Diseño."
+    },
+    {
+      "name": "get_contact_info",
+      "description": "Devuelve dirección en Col. Obrera CDMX, horario, WhatsApp, correo oficial y redes sociales verificadas."
+    }
+  ],
+  "resources": [
+    {
+      "uri": "https://www.adbadiseno.com/llms.txt",
+      "name": "llms.txt",
+      "mimeType": "text/plain"
+    },
+    {
+      "uri": "https://www.adbadiseno.com/llms-full.txt",
+      "name": "llms-full.txt",
+      "mimeType": "text/plain"
+    }
+  ]
+}
