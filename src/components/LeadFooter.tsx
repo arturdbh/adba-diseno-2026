@@ -203,7 +203,7 @@ export function LeadFooter() {
             aria-label="Enlaces institucionales y legales"
             className="mb-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-[#a9a2aa]"
           >
-            <Link href="/acerca/" className="transition hover:text-white hover:underline">
+            <Link href="/about/" className="transition hover:text-white hover:underline">
               Acerca de
             </Link>
             <Link href="/contacto/" className="transition hover:text-white hover:underline">

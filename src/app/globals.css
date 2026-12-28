@@ -633,10 +633,10 @@
   background: radial-gradient(closest-side, rgb(var(--tinte) / 0.36), transparent);
 }
 
-/* Character Cutout Container — BREAKS OUT ABOVE THE TOP OF THE PANEL */
+/* Character Cutout Container — BREAKS OUT ABOVE AND IN FRONT OF THE PANEL */
 .as-pj-img {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   inset: 0;
   clip-path: inset(-42% -16% 0 -16% round 0 0 18px 18px);
   pointer-events: none;
@@ -654,7 +654,7 @@
   object-position: 50% 100%;
   transform-origin: 50% 100%;
   transition: transform 0.85s var(--as-ease-spring);
-  filter: drop-shadow(0 -8px 20px rgb(var(--tinte) / 0.3));
+  filter: drop-shadow(0 -8px 20px rgb(var(--tinte) / 0.32));
 }
 
 .as-s3 .as-card.as-pj .as-pj-img img {
@@ -665,27 +665,27 @@
   transform: translateY(-7%) scale(1.08);
 }
 
-/* Dark bottom gradient scrim so card title stays ultra legible */
+/* Compact bottom gradient scrim ONLY behind the card title (leaves character crisp & opaque) */
 .as-card.as-pj::before {
   content: "";
   position: absolute;
   inset: var(--top) 0 0;
-  z-index: 2;
+  z-index: 3;
   border-radius: 18px;
   background: linear-gradient(
     180deg,
-    transparent 46%,
-    rgb(12 9 12 / 0.62) 70%,
-    rgb(12 9 12 / 0.96) 100%
+    transparent 68%,
+    rgb(10 8 14 / 0.72) 84%,
+    rgb(10 8 14 / 0.96) 100%
   );
   pointer-events: none;
 }
 
-/* Crisp inner hairline border */
+/* Crisp inner hairline border BEHIND the 3D character so it never cuts across hands/props */
 .as-card.as-pj::after {
   content: "";
   position: absolute;
-  z-index: 3;
+  z-index: 1;
   inset: calc(var(--top) + 7px) 7px 7px;
   border-radius: 12px;
   border: 1px solid rgb(255 255 255 / 0.14);
@@ -694,7 +694,7 @@
 
 .as-card.as-pj .as-card-sheen {
   position: absolute;
-  z-index: 2;
+  z-index: 1;
   inset: var(--top) 0 0;
   border-radius: 18px;
   overflow: hidden;
@@ -819,7 +819,7 @@
 }
 
 .as-deck:has(.as-slot:hover) .as-slot:not(:hover) .as-card.as-pj {
-  filter: brightness(0.5) saturate(0.76);
+  filter: brightness(0.82) saturate(0.92);
 }
 
 .as-slot:hover .as-card.as-pj .as-pj-panel {
