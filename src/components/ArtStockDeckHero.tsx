@@ -356,7 +356,7 @@ export function ArtStockDeckHero() {
             <span className="as-live-dot" aria-hidden="true" />
             Haz clic en cualquier carta para traerla al frente
           </span>
-          <span>55 8393 8608 · Lun–Sáb 09:00–19:00</span>
+          <span>55 8393 8608 · Lun–Vie 11:00 am – 6:30 pm</span>
         </div>
       </div>
     </div>

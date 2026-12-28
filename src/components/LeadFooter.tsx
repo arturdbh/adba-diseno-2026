@@ -57,7 +57,7 @@ export function LeadFooter() {
                 <MapPin className="h-3.5 w-3.5 text-[#c864ff]" />
                 <LiveText
                   id="footer.address"
-                  fallback="José T. Cuellar 79A Local H, Col. Obrera, 06800, CDMX · Lun a Sáb 09:00–19:00"
+                  fallback="José T. Cuellar 79A Local H, Col. Obrera, 06800, CDMX · Lun a Vie 11:00 am – 6:30 pm"
                   label="Pie de Página · Dirección y horario"
                 />
                 <button
@@ -208,6 +208,9 @@ export function LeadFooter() {
             </Link>
             <Link href="/contacto/" className="transition hover:text-white hover:underline">
               Contacto
+            </Link>
+            <Link href="/privacidad/" className="transition hover:text-white hover:underline">
+              Política de privacidad
             </Link>
             <Link href="/aviso-legal/" className="transition hover:text-white hover:underline">
               Aviso legal

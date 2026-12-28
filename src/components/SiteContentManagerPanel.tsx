@@ -74,7 +74,7 @@ const HOME_FIELDS: EditableFieldDef[] = [
     id: "footer.address",
     label: "Pie de Página · Dirección y horario",
     fallback:
-      "José T. Cuellar 79A Local H, Col. Obrera, 06800, CDMX · Lun a Sáb 09:00–19:00",
+      "José T. Cuellar 79A Local H, Col. Obrera, 06800, CDMX · Lun a Vie 11:00 am – 6:30 pm",
   },
   {
     id: "footer.copyright",

@@ -82,7 +82,7 @@ export default function AcercaPage() {
               <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#00e5ff]" />
               <div>
                 <p className="font-bold text-white">Horario de taller</p>
-                <p className="mt-0.5 text-[#a9a2aa]">Lunes a Sábado · 09:00 a 19:00 hrs</p>
+                <p className="mt-0.5 text-[#a9a2aa]">Lunes a Viernes · 11:00 am a 6:30 pm</p>
               </div>
             </div>
             <div className="flex items-start gap-2.5 text-xs">

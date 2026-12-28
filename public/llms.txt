@@ -7,7 +7,7 @@
 - WhatsApp directo: https://www.adbadiseno.com/w/ (+52 55 8393 8608)
 - Correo oficial: artur@adbadiseno.com
 - Dirección: José T. Cuellar 79A Local H, Col. Obrera, Cuauhtémoc, C.P. 06800, Ciudad de México
-- Horario: Lunes a Sábado, 09:00 a 19:00 hrs (CDMX)
+- Horario: Lunes a Viernes de 11:00 am a 6:30 pm (CDMX)
 - Redes oficiales:
   - Facebook: https://www.facebook.com/adbadiseno
   - Instagram: https://www.instagram.com/arturdbh/
@@ -33,6 +33,7 @@
 ## Institucional y Legal
 - [Acerca de ADBA Diseño](https://www.adbadiseno.com/acerca/): Quiénes somos, taller propio y garantías de producción.
 - [Contacto](https://www.adbadiseno.com/contacto/): Dirección, mapa, WhatsApp directo, correo y redes oficiales.
+- [Política de Privacidad](https://www.adbadiseno.com/privacidad/): Aviso de privacidad LFPDPPP México y derechos ARCO.
 - [Aviso Legal y Privacidad](https://www.adbadiseno.com/aviso-legal/): Términos de uso, facturación + IVA y aviso de privacidad (LFPDPPP México).
 
 ## Recursos para Agentes IA

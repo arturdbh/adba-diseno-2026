@@ -351,7 +351,7 @@ export function EditorialMenuOverlay({
                 </a>
                 <span className="hidden items-center gap-1.5 sm:inline-flex">
                   <Clock className="h-3.5 w-3.5 text-[#c864ff]" />
-                  Lun a Sáb 09:00–19:00
+                  Lun a Vie 11:00 am – 6:30 pm
                 </span>
               </div>
             </div>

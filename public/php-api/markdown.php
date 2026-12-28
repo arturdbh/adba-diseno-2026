@@ -118,8 +118,16 @@ MD,
 - **Teléfono:** +52 55 8393 8608
 - **Correo oficial:** artur@adbadiseno.com
 - **Dirección:** José T. Cuellar 79A Local H, Col. Obrera, Cuauhtémoc, C.P. 06800, CDMX
-- **Horario:** Lunes a Sábado de 09:00 a 19:00 hrs
+- **Horario:** Lunes a Viernes de 11:00 am a 6:30 pm
 - **Redes oficiales:** [Facebook](https://www.facebook.com/adbadiseno) · [Instagram](https://www.instagram.com/arturdbh/) · [TikTok](https://www.tiktok.com/@arturodbh)
+MD,
+    '/privacidad/' => <<<'MD'
+# Política de Privacidad · ADBA Diseño
+
+- **Responsable:** ADBA Diseño — Arte Digital Impresión Digital y Pre-prensa (José T. Cuellar 79A Local H, Col. Obrera, 06800, CDMX).
+- **Horario:** Lunes a Viernes de 11:00 am a 6:30 pm.
+- **Contacto ARCO:** artur@adbadiseno.com · +52 55 8393 8608.
+- **Uso de datos (LFPDPPP México):** Exclusivamente para cotización, producción, entrega y facturación CFDI. Nunca vendemos ni compartimos datos personales con terceros.
 MD,
     '/aviso-legal/' => <<<'MD'
 # Aviso Legal y Privacidad · ADBA Diseño

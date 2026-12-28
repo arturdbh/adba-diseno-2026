@@ -6,7 +6,7 @@ import { ExperienceShell } from "@/components/ExperienceShell";
 export const metadata: Metadata = {
   title: "Contacto | ADBA Diseño CDMX · WhatsApp 55 8393 8608",
   description:
-    "Contáctanos por WhatsApp (55 8393 8608), correo artur@adbadiseno.com o visítanos en José T. Cuellar 79A Local H, Col. Obrera, CDMX. Lun a Sáb 09:00–19:00.",
+    "Contáctanos por WhatsApp (55 8393 8608), correo artur@adbadiseno.com o visítanos en José T. Cuellar 79A Local H, Col. Obrera, CDMX. Lun a Vie 11:00 am – 6:30 pm.",
   alternates: {
     canonical: "https://www.adbadiseno.com/contacto/",
   },
@@ -61,7 +61,7 @@ export default function ContactoPage() {
             <div className="rounded-2xl border border-white/10 bg-[#000000]/80 p-5">
               <Clock className="h-5 w-5 text-[#00e5ff]" />
               <p className="mt-3 text-sm font-bold text-white">Horario</p>
-              <p className="mt-1 text-xs text-[#a9a2aa]">Lun a Sáb · 09:00–19:00 h</p>
+              <p className="mt-1 text-xs text-[#a9a2aa]">Lun a Vie · 11:00 am a 6:30 pm</p>
             </div>
           </div>
 

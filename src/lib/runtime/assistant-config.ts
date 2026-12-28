@@ -34,7 +34,7 @@ export const DEFAULT_ASSISTANT_CONFIG: AssistantConfig = {
   greeting:
     "¡Hola! Qué gusto saludarte 👋 Cuéntame qué proyecto tienes en mente — puedo darte precios al momento, hacerte cuentas (ej. '20 termos' o '5 metros dtf textil') o pasarte directo a WhatsApp con el equipo.",
   activePromo: "",
-  hours: "Lunes a Sábado de 09:00 a 19:00 hrs.",
+  hours: "Lunes a Viernes de 11:00 am a 6:30 pm.",
   address: "José T. Cuellar 79A Local H, Col. Obrera, 06800, CDMX.",
   depositPolicy: "50% de anticipo al autorizar tu diseño y 50% contra entrega.",
   deliveryTime: "24 a 48 horas hábiles en producción regular.",

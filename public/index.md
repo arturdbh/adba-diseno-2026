@@ -4,7 +4,7 @@
 
 - **WhatsApp directo:** [55 8393 8608](https://www.adbadiseno.com/w/)
 - **Correo:** artur@adbadiseno.com
-- **Dirección:** José T. Cuellar 79A Local H, Col. Obrera, 06800, CDMX (Lun–Sáb 09:00–19:00)
+- **Dirección:** José T. Cuellar 79A Local H, Col. Obrera, 06800, CDMX (Lunes a Viernes de 11:00 am a 6:30 pm)
 
 ## 7 Servicios Especializados
 
@@ -19,6 +19,7 @@
 ## Enlaces Institucionales y Redes Oficiales
 - [Acerca de ADBA Diseño](https://www.adbadiseno.com/acerca/)
 - [Contacto y Mapa](https://www.adbadiseno.com/contacto/)
+- [Política de Privacidad](https://www.adbadiseno.com/privacidad/)
 - [Aviso Legal y Privacidad](https://www.adbadiseno.com/aviso-legal/)
 - [Facebook](https://www.facebook.com/adbadiseno) · [Instagram](https://www.instagram.com/arturdbh/) · [TikTok](https://www.tiktok.com/@arturodbh)
 - [Índice para agentes (`llms.txt`)](https://www.adbadiseno.com/llms.txt) · [Servidor MCP](https://www.adbadiseno.com/.well-known/mcp/server-card.json)

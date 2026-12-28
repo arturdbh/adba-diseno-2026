@@ -471,7 +471,7 @@ const WEB_MAINTENANCE_PLANS = [
       "Actualización mensual de seguridad, plugins y certificado SSL",
       "Respaldos semanales automáticos y restauración ante fallos",
       "Hasta 2 ajustes menores/mes (textos, precios o fotos enviadas)",
-      "Soporte técnico por WhatsApp en horario hábil (Lun–Sáb)",
+      "Soporte técnico por WhatsApp en horario hábil (Lun–Vie 11:00 am – 6:30 pm)",
     ],
   },
   {
@@ -510,7 +510,7 @@ const MAINTENANCE_INCLUDED = [
   "Actualizaciones de seguridad del sitio, plugins, plantillas y verificación de certificado SSL activo.",
   "Copias de seguridad periódicas (semanales en Esencial / diarias en Tienda Pro) y restauración en caso de caída.",
   "Cambios menores mensuales según tu plan: actualización de textos, precios, teléfonos, horarios, banners o fotos proporcionadas por el cliente.",
-  "Soporte técnico prioritario por WhatsApp en horario hábil (Lunes a Sábado).",
+  "Soporte técnico prioritario por WhatsApp en horario hábil (Lunes a Viernes de 11:00 am a 6:30 pm).",
 ];
 
 const MAINTENANCE_EXCLUDED = [

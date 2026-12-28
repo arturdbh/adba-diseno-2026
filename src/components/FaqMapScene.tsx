@@ -292,7 +292,7 @@ export function FaqMapScene() {
               </div>
               <div className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#000000] px-3.5 py-2.5 text-xs text-[#f3eff2]/85">
                 <Clock className="h-3.5 w-3.5 shrink-0 text-[#c864ff]" />
-                <span>Lun a Sáb · 09:00 a 19:00 hrs</span>
+                <span>Lun a Vie · 11:00 am a 6:30 pm</span>
               </div>
               <div className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#000000] px-3.5 py-2.5 text-xs text-[#f3eff2]/85">
                 <Phone className="h-3.5 w-3.5 shrink-0 text-[#c864ff]" />
