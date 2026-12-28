@@ -14,17 +14,64 @@ declare(strict_types=1);
 const ADBA_COOKIE_NAME = 'adba_admin_session';
 const ADBA_SESSION_TTL = 60 * 60 * 24 * 7; // 7 días
 
+function adba_legacy_data_dir(): string {
+    return dirname(__DIR__) . DIRECTORY_SEPARATOR . 'data';
+}
+
+/**
+ * Persistent data directory stored ONE LEVEL ABOVE public_html
+ * (e.g. /home/u.../domains/adbadiseno.com/adba-private-data) so Hostinger
+ * Git auto-deploys NEVER wipe admin-auth.json, sessions, prices, texts,
+ * world-state, or analytics — and files remain completely outside web root.
+ * Automatically migrates existing files from public_html/data if present,
+ * and falls back to public_html/data only if parent directory is not writable.
+ */
 function adba_data_dir(): string {
-    $dir = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'data';
-    if (!is_dir($dir)) {
-        @mkdir($dir, 0750, true);
+    static $resolved = null;
+    if (is_string($resolved)) {
+        return $resolved;
     }
-    $ht = $dir . DIRECTORY_SEPARATOR . '.htaccess';
+
+    $webRoot = dirname(__DIR__);
+    $legacyDir = $webRoot . DIRECTORY_SEPARATOR . 'data';
+    $parentDir = dirname($webRoot);
+    $persistentDir = $parentDir . DIRECTORY_SEPARATOR . 'adba-private-data';
+
+    $usePersistent = false;
+    if (is_dir($persistentDir) && is_writable($persistentDir)) {
+        $usePersistent = true;
+    } elseif ($parentDir !== $webRoot && is_writable($parentDir)) {
+        if (@mkdir($persistentDir, 0750, true) || is_dir($persistentDir)) {
+            $usePersistent = is_writable($persistentDir);
+        }
+    }
+
+    if ($usePersistent) {
+        // One-time migration from legacy public_html/data into ../adba-private-data
+        if (is_dir($legacyDir)) {
+            foreach (['admin-auth.json', 'session-secret.key', 'adba-prices.json', 'site-content.json', 'world-state.json', 'assistant-config.json', 'analytics-config.json', 'analytics-stats.json'] as $fname) {
+                $src = $legacyDir . DIRECTORY_SEPARATOR . $fname;
+                $dst = $persistentDir . DIRECTORY_SEPARATOR . $fname;
+                if (file_exists($src) && !file_exists($dst)) {
+                    @copy($src, $dst);
+                    @chmod($dst, 0600);
+                }
+            }
+        }
+        $resolved = $persistentDir;
+        return $resolved;
+    }
+
+    if (!is_dir($legacyDir)) {
+        @mkdir($legacyDir, 0750, true);
+    }
+    $ht = $legacyDir . DIRECTORY_SEPARATOR . '.htaccess';
     $htContent = "<IfModule mod_authz_core.c>\n  Require all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n  Order deny,allow\n  Deny from all\n</IfModule>\n";
     if (!file_exists($ht) || @file_get_contents($ht) !== $htContent) {
         @file_put_contents($ht, $htContent);
     }
-    return $dir;
+    $resolved = $legacyDir;
+    return $resolved;
 }
 
 function adba_auth_file(): string {
@@ -37,13 +84,23 @@ function adba_secret_file(): string {
 
 /**
  * One-time secure file bootstrap for Hostinger Shared Hosting:
- * If the site owner places a strong password (>= 8 chars) in data/set-password.txt
- * via Hostinger File Manager, hash it with password_hash(), rotate the session secret,
- * persist to data/admin-auth.json, and immediately delete set-password.txt.
+ * Checks BOTH ../adba-private-data/set-password.txt AND public_html/data/set-password.txt.
+ * Hashes the password with password_hash(), rotates the session secret, persists into
+ * adba_auth_file() (outside public_html), and immediately deletes set-password.txt.
  */
 function adba_consume_bootstrap_file(): void {
-    $bootstrap = adba_data_dir() . DIRECTORY_SEPARATOR . 'set-password.txt';
-    if (!file_exists($bootstrap)) {
+    $candidates = array_unique([
+        adba_data_dir() . DIRECTORY_SEPARATOR . 'set-password.txt',
+        adba_legacy_data_dir() . DIRECTORY_SEPARATOR . 'set-password.txt',
+    ]);
+    $bootstrap = null;
+    foreach ($candidates as $path) {
+        if (file_exists($path)) {
+            $bootstrap = $path;
+            break;
+        }
+    }
+    if ($bootstrap === null) {
         return;
     }
     $raw = @file_get_contents($bootstrap);

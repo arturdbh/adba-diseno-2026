@@ -104,6 +104,13 @@ MD,
 - Mantenimiento preventivo, limpieza térmica y diagnóstico.
 - Instalación limpia de sistema operativo y programas profesionales de diseño.
 MD,
+    '/about/' => <<<'MD'
+# Acerca de ADBA Diseño
+
+ADBA Diseño (*Arte Digital Impresión Digital y Pre-prensa*) es un estudio creativo y taller propio de producción ubicado en **José T. Cuellar 79A Local H, Col. Obrera, Cuauhtémoc, C.P. 06800, Ciudad de México** (Lunes a Viernes de 11:00 am a 6:30 pm).
+
+Integramos bajo un mismo techo Diseño Gráfico, Desarrollo de Páginas Web en México, Impresión Digital Konica Minolta (33×48 hasta 33×120 cm), DTF UV 3D, DTF Textil HD, Artículos Promocionales y Soporte PC, con entregas regulares en 24–48 h y envíos a todo México.
+MD,
     '/acerca/' => <<<'MD'
 # Acerca de ADBA Diseño
 
