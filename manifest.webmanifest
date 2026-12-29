@@ -1,0 +1,60 @@
+{
+  "name": "ADBA Diseño — Estudio Creativo CDMX",
+  "short_name": "ADBA Diseño",
+  "description": "Diseño Gráfico, Páginas Web MX, Impresión Digital Konica Minolta, DTF UV 3D, DTF Textil, Promocionales y Soporte PC en Col. Obrera, CDMX.",
+  "id": "/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#000000",
+  "theme_color": "#0d0b14",
+  "lang": "es-MX",
+  "categories": ["business", "design", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Páginas Web MX",
+      "short_name": "Web MX",
+      "url": "/estados/web/",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Impresión Konica",
+      "short_name": "Impresión",
+      "url": "/estados/impresion/",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "DTF UV y Textil",
+      "short_name": "DTF",
+      "url": "/estados/uv/",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Cotizar por WhatsApp",
+      "short_name": "WhatsApp",
+      "url": "/w/",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
