@@ -9,6 +9,7 @@ import {
   MessageCircle,
   Sparkles,
 } from "lucide-react";
+import { ParallaxCard } from "@/components/editorial/ParallaxCard";
 
 /* ============================================================
    PORTAFOLIO INTERACTIVO DE PÁGINAS WEB — 5 SITIOS DEMO COMPLETOS
@@ -136,15 +137,19 @@ export function WebPortfolioShowcase() {
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {WEB_DEMOS.map((demo) => (
-          <div
+        {WEB_DEMOS.map((demo, idx) => (
+          <ParallaxCard
             key={demo.id}
+            distance={idx % 3 === 1 ? -14 : 18}
+            className="h-full"
+          >
+          <div
             onPointerMove={handlePointerMove}
-            className="as-spotlight-card group flex flex-col justify-between overflow-hidden rounded-[22px] border border-white/[0.08] bg-[#0d0b14] transition duration-300 hover:-translate-y-1 hover:border-[#b026ff]/45"
+            className="as-spotlight-card group flex h-full flex-col justify-between overflow-hidden rounded-[22px] transition duration-300 hover:-translate-y-1 hover:border-[#b026ff]/35"
           >
             <div>
               {/* Top Meta Strip (clean monospace, zero fake browser traffic lights) */}
-              <div className="flex items-center justify-between gap-2 border-b border-white/[0.07] bg-[#0d0b10] px-4 py-2.5">
+              <div className="flex items-center justify-between gap-2 border-b border-white/[0.07] bg-black/35 px-4 py-2.5">
                 <div className="flex items-center gap-2 min-w-0">
                   <span className="font-mono-tech text-[10px] font-bold tracking-[0.14em] text-[#c864ff]">
                     {demo.num}
@@ -212,7 +217,7 @@ export function WebPortfolioShowcase() {
             </div>
 
             {/* Unified ArtStock Action Bar */}
-            <div className="flex items-center gap-2 border-t border-white/[0.07] bg-[#0f0d13] p-4">
+            <div className="flex items-center gap-2 border-t border-white/[0.07] bg-black/35 p-4">
               <Link
                 href={demo.href}
                 className="as-btn-primary inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold text-white"
@@ -224,7 +229,7 @@ export function WebPortfolioShowcase() {
               <button
                 type="button"
                 onClick={() => handleQuoteDemo(demo)}
-                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/14 bg-[#141020] px-3.5 py-2.5 text-xs font-semibold text-[#f3eff2] transition hover:border-[#b026ff] hover:bg-[#b026ff]/15 hover:text-white"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/14 bg-white/[0.05] px-3.5 py-2.5 text-xs font-semibold text-[#f3eff2] transition hover:border-[#b026ff] hover:bg-[#b026ff]/15 hover:text-white"
                 title="Cotizar un sitio como este por WhatsApp"
               >
                 <MessageCircle className="h-3.5 w-3.5 text-[#c864ff]" />
@@ -232,6 +237,7 @@ export function WebPortfolioShowcase() {
               </button>
             </div>
           </div>
+          </ParallaxCard>
         ))}
       </div>
     </section>

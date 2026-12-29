@@ -7,6 +7,7 @@ import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
 import { ArtStockDeckHero } from "@/components/ArtStockDeckHero";
 import { MarqueeTicker } from "@/components/editorial/MarqueeTicker";
 import { MediaFrame } from "@/components/editorial/MediaFrame";
+import { ParallaxCard } from "@/components/editorial/ParallaxCard";
 import { SplitText } from "@/components/editorial/SplitText";
 import { useExperience } from "@/context/ExperienceProvider";
 import { LiveText } from "@/context/SiteContentProvider";
@@ -239,11 +240,12 @@ export function LivingHero() {
           className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
         >
           <AnimatePresence mode="popLayout">
-            {visibleServices.map((svc) => {
+            {visibleServices.map((svc, idx) => {
               const originalIdx = DIRECT_SERVICES.findIndex((s) => s.id === svc.id);
+              const drift = idx % 4 === 0 ? 18 : idx % 4 === 1 ? -12 : idx % 4 === 2 ? 14 : -16;
               return (
+                <ParallaxCard key={svc.id} distance={drift} className="h-full">
                 <motion.article
-                  key={svc.id}
                   layout={!reduce}
                   onPointerMove={handleSpotlightMove}
                   onPointerLeave={handleSpotlightLeave}
@@ -272,10 +274,10 @@ export function LivingHero() {
                       src={svc.image}
                       alt={svc.title}
                       ratio="16 / 10"
-                      parallax={6}
-                      tint="linear-gradient(180deg, rgba(9,8,11,0.08), rgba(19,17,22,0.38))"
+                      parallax={8}
+                      tint="linear-gradient(180deg, rgba(9,8,11,0.06), rgba(14,14,20,0.32))"
                     >
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0d0b14] via-transparent to-black/30" />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0c0c12]/80 via-transparent to-black/25" />
 
                       <span className="font-mono-tech absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full border border-white/14 bg-[#000000]/80 px-2.5 py-1 text-[10px] uppercase tracking-[0.1em] text-[#f3eff2] backdrop-blur-md">
                         <span
@@ -350,6 +352,7 @@ export function LivingHero() {
                     </div>
                   </div>
                 </motion.article>
+                </ParallaxCard>
               );
             })}
           </AnimatePresence>

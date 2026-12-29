@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 import { ExperienceShell } from "@/components/ExperienceShell";
+import { ParallaxCard } from "@/components/editorial/ParallaxCard";
 
 export const metadata: Metadata = {
   title: "Política de Privacidad | ADBA Diseño CDMX",
@@ -16,9 +17,10 @@ export default function PrivacidadPage() {
   return (
     <ExperienceShell>
       <main className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
-        <article className="rounded-3xl border border-white/10 bg-[#0d0b14]/95 p-7 shadow-[0_24px_80px_rgba(0,0,0,0.75)] sm:p-12">
-          <p className="font-mono-tech inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#00e5ff]">
-            <ShieldCheck className="h-4 w-4 text-[#c864ff]" />
+        <ParallaxCard distance={14}>
+        <article className="apple-glass rounded-3xl p-7 sm:p-12">
+          <p className="font-mono-tech inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#c864ff]">
+            <ShieldCheck className="h-4 w-4 text-[#b026ff]" />
             LFPDPPP · México
           </p>
           <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
@@ -48,7 +50,7 @@ export default function PrivacidadPage() {
               <p className="mt-2">
                 La información de contacto, archivos de diseño y datos de facturación compartidos
                 por WhatsApp (+52 55 8393 8608), correo electrónico (
-                <a href="mailto:artur@adbadiseno.com" className="text-[#00e5ff] hover:underline">
+                <a href="mailto:artur@adbadiseno.com" className="text-[#c864ff] hover:underline">
                   artur@adbadiseno.com
                 </a>
                 ) o en mostrador se utiliza únicamente para cotizar, producir y entregar pedidos,
@@ -75,7 +77,7 @@ export default function PrivacidadPage() {
               <p className="mt-2">
                 Puedes solicitar en cualquier momento el acceso, rectificación, cancelación u
                 oposición (ARCO) de tus datos escribiendo a{" "}
-                <a href="mailto:artur@adbadiseno.com" className="text-[#00e5ff] hover:underline">
+                <a href="mailto:artur@adbadiseno.com" className="text-[#c864ff] hover:underline">
                   artur@adbadiseno.com
                 </a>
                 .
@@ -84,7 +86,7 @@ export default function PrivacidadPage() {
           </div>
 
           <div className="mt-8 flex flex-wrap gap-4 border-t border-white/10 pt-6 text-xs text-[#a9a2aa]">
-            <Link href="/" className="text-[#00e5ff] hover:underline">
+            <Link href="/" className="text-[#c864ff] hover:underline">
               ← Volver al inicio
             </Link>
             <Link href="/acerca/" className="hover:text-white hover:underline">
@@ -98,6 +100,7 @@ export default function PrivacidadPage() {
             </Link>
           </div>
         </article>
+        </ParallaxCard>
       </main>
     </ExperienceShell>
   );

@@ -45,7 +45,7 @@ export function ParallaxHeroBanner({
   title,
   subtitle,
   accentHex = "#c864ff",
-  glowRgba = "rgba(176, 38, 255, 0.36)",
+  glowRgba = "rgba(176, 38, 255, 0.12)",
   icon3D,
   showLogo = false,
   actions,
@@ -136,7 +136,7 @@ export function ParallaxHeroBanner({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
-          background: `radial-gradient(55% 65% at 76% 52%, rgb(${characterTintRgb} / 0.24), transparent 72%)`,
+          background: `radial-gradient(55% 65% at 76% 52%, rgb(${characterTintRgb} / 0.08), transparent 72%)`,
         }}
       />
 

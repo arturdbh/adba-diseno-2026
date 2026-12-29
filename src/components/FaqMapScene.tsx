@@ -9,6 +9,7 @@ import {
   Phone,
 } from "lucide-react";
 import { LiveText } from "@/context/SiteContentProvider";
+import { ParallaxCard } from "@/components/editorial/ParallaxCard";
 
 /* ============================================================
    PREGUNTAS Y RESPUESTAS (ESTILO ARTSTOCK + / ×) + MAPA OSCURO
@@ -114,13 +115,14 @@ export function FaqMapScene() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="border-t border-white/[0.09]">
+            <ParallaxCard distance={16}>
+            <div className="apple-glass rounded-[24px] px-5 py-2 sm:px-7">
               {ADBA_FAQS.map((item) => {
                 const isOpen = openId === item.id;
                 return (
                   <div
                     key={item.id}
-                    className="border-b border-white/[0.09] transition-colors"
+                    className="border-b border-white/[0.08] last:border-b-0 transition-colors"
                   >
                     <button
                       id={`btn-${item.id}`}
@@ -143,7 +145,7 @@ export function FaqMapScene() {
                         aria-hidden="true"
                         className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                           isOpen
-                            ? "rotate-180 border-[#b026ff] bg-[#b026ff] text-white shadow-[0_0_20px_-4px_rgba(176,38,255,0.85)]"
+                            ? "rotate-180 border-[#b026ff] bg-[#b026ff] text-white shadow-[0_0_12px_-4px_rgba(176,38,255,0.45)]"
                             : "border-white/15 bg-transparent text-[#f3eff2] group-hover:border-white/35"
                         }`}
                       >
@@ -174,6 +176,7 @@ export function FaqMapScene() {
                 );
               })}
             </div>
+            </ParallaxCard>
           </div>
         </div>
 
@@ -239,7 +242,8 @@ export function FaqMapScene() {
             </div>
           </div>
 
-          <div className="w-full rounded-[24px] border border-white/[0.1] bg-[#0d0b14] p-2.5 shadow-[0_28px_70px_-24px_rgba(0,0,0,0.9)]">
+          <ParallaxCard distance={14}>
+          <div className="apple-glass w-full rounded-[24px] p-2.5">
             <div className="relative h-[280px] w-full overflow-hidden rounded-[18px] border border-white/10 bg-[#000000] sm:h-[330px]">
               <div
                 style={
@@ -300,6 +304,7 @@ export function FaqMapScene() {
               </div>
             </div>
           </div>
+          </ParallaxCard>
         </div>
       </div>
     </section>

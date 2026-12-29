@@ -434,7 +434,7 @@ export function AnalyticsManagerPanel() {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#b026ff] via-[#00e5ff] to-[#ff6700] px-5 py-2.5 text-xs font-bold text-[#08060e] transition hover:opacity-90 disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-full bg-[#b026ff] px-5 py-2.5 text-xs font-bold text-white transition hover:bg-[#bf40ff] disabled:opacity-60"
             >
               <Save className="h-3.5 w-3.5" />
               <span>{saving ? "Guardando..." : "Guardar analítica"}</span>

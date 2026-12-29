@@ -15,6 +15,7 @@ import { Icon3DName, Icon3DVariant } from "@/components/Icon3D";
 import { ParallaxHeroBanner } from "@/components/ParallaxHeroBanner";
 import { GalleryLightbox } from "@/components/editorial/GalleryLightbox";
 import { MediaFrame } from "@/components/editorial/MediaFrame";
+import { ParallaxCard } from "@/components/editorial/ParallaxCard";
 import { SplitText } from "@/components/editorial/SplitText";
 import { useExperience } from "@/context/ExperienceProvider";
 import { LiveText } from "@/context/SiteContentProvider";
@@ -94,7 +95,7 @@ const SERVICE_CHARACTER_MAP: Record<
   marca: {
     image: "/images/char-diseno.png?v=4",
     alt: "Diseñador gráfico 3D de ADBA con tableta y lápiz digital",
-    tintRgb: "255 64 170",
+    tintRgb: "176 38 255",
     bubble: "Vectores · Pantone",
     chip: "Identidad y Branding",
   },
@@ -115,7 +116,7 @@ const SERVICE_CHARACTER_MAP: Record<
   uv: {
     image: "/images/char-uv.png?v=4",
     alt: "Especialista 3D sosteniendo un termo negro personalizado con DTF UV relieve 3D",
-    tintRgb: "214 79 208",
+    tintRgb: "176 38 255",
     bubble: "Relieve 3D UV",
     chip: "Termos · Tazas · Rígidos",
   },
@@ -594,6 +595,7 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
 
         {/* EDITORIAL SUMMARY BOX FOR EVERY SINGLE SERVICE PAGE */}
         <section className="mt-12">
+          <ParallaxCard distance={14}>
           <div
             style={{ "--card-glow": state.glowRgba } as React.CSSProperties}
             className="apple-glass rounded-[28px] p-6 sm:p-9"
@@ -662,6 +664,7 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
               </div>
             </div>
           </div>
+          </ParallaxCard>
         </section>
 
         {/* SERVICE-ONLY INTERACTIVE SIMULATORS (STRICTLY IN THEIR OWN PAGE) */}
@@ -701,17 +704,21 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
 
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {OFFICIAL_WEB_PACKAGES.map((pkg, pIdx) => (
-                <div
+                <ParallaxCard
                   key={pkg.name}
+                  distance={pIdx % 3 === 1 ? -14 : 18}
+                  className="h-full"
+                >
+                <div
                   style={
                     {
                       "--card-glow": pkg.featured
-                        ? "rgba(176, 38, 255, 0.55)"
-                        : "rgba(176, 38, 255, 0.28)",
+                        ? "rgba(176, 38, 255, 0.16)"
+                        : "rgba(176, 38, 255, 0.09)",
                     } as React.CSSProperties
                   }
-                  className={`apple-glass flex flex-col justify-between rounded-[26px] p-6 ${
-                    pkg.featured ? "border-[#b026ff]/60 ring-1 ring-[#b026ff]/40" : ""
+                  className={`apple-glass flex h-full flex-col justify-between rounded-[26px] p-6 ${
+                    pkg.featured ? "border-[#b026ff]/50 ring-1 ring-[#b026ff]/30" : ""
                   }`}
                 >
                   <div>
@@ -791,11 +798,13 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                     <span>Contratar {pkg.name.split(" / ")[0]}</span>
                   </button>
                 </div>
+                </ParallaxCard>
               ))}
             </div>
 
             {/* TRANSPARENT COMMERCIAL TERMS FOR WEB PACKAGES */}
-            <div className="mt-6 grid gap-3 rounded-[24px] border border-white/10 bg-[#0d0b14] p-5 text-xs text-[#a9a2aa] md:grid-cols-3">
+            <ParallaxCard distance={12}>
+            <div className="apple-glass mt-6 grid gap-3 rounded-[24px] p-5 text-xs text-[#a9a2aa] md:grid-cols-3">
               <div>
                 <p className="font-semibold text-[#f3eff2]">Precios + IVA y pagos</p>
                 <p className="mt-1 leading-relaxed">
@@ -825,6 +834,7 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                 </p>
               </div>
             </div>
+            </ParallaxCard>
 
             {/* WEB MAINTENANCE PLANS: COST, WHAT IS INCLUDED & WHAT IS NOT */}
             <div className="mt-10">
@@ -844,17 +854,21 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
 
               <div className="grid gap-5 md:grid-cols-3">
                 {WEB_MAINTENANCE_PLANS.map((plan, mIdx) => (
-                  <div
+                  <ParallaxCard
                     key={plan.name}
+                    distance={mIdx === 1 ? -14 : 16}
+                    className="h-full"
+                  >
+                  <div
                     style={
                       {
                         "--card-glow": plan.featured
-                          ? "rgba(176, 38, 255, 0.5)"
-                          : "rgba(176, 38, 255, 0.25)",
+                          ? "rgba(176, 38, 255, 0.16)"
+                          : "rgba(176, 38, 255, 0.09)",
                       } as React.CSSProperties
                     }
-                    className={`apple-glass flex flex-col justify-between rounded-[26px] p-6 ${
-                      plan.featured ? "border-[#b026ff]/60 ring-1 ring-[#b026ff]/40" : ""
+                    className={`apple-glass flex h-full flex-col justify-between rounded-[26px] p-6 ${
+                      plan.featured ? "border-[#b026ff]/50 ring-1 ring-[#b026ff]/30" : ""
                     }`}
                   >
                     <div>
@@ -919,12 +933,14 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                       <span>Solicitar {plan.name.replace("Mantenimiento ", "")}</span>
                     </button>
                   </div>
+                  </ParallaxCard>
                 ))}
               </div>
 
               {/* CLEAR SCOPE: WHAT IS INCLUDED VS NOT INCLUDED (UNIFIED ARTSTOCK PALETTE) */}
               <div className="mt-5 grid gap-5 md:grid-cols-2">
-                <div className="rounded-[24px] border border-[#b026ff]/30 bg-[#0d0b14] p-5">
+                <ParallaxCard distance={14} className="h-full">
+                <div className="apple-glass h-full rounded-[24px] border-[#b026ff]/25 p-5">
                   <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#d896ff]">
                     <CheckCircle2 className="h-4 w-4 shrink-0 text-[#b026ff]" />
                     <span>Qué SÍ incluye el mantenimiento</span>
@@ -938,8 +954,10 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                     ))}
                   </ul>
                 </div>
+                </ParallaxCard>
 
-                <div className="rounded-[24px] border border-white/12 bg-[#0d0b14] p-5">
+                <ParallaxCard distance={-12} className="h-full">
+                <div className="apple-glass h-full rounded-[24px] p-5">
                   <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#a9a2aa]">
                     <XCircle className="h-4 w-4 shrink-0 text-[#a9a2aa]" />
                     <span>Qué NO incluye (se cotiza aparte)</span>
@@ -953,6 +971,7 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                     ))}
                   </ul>
                 </div>
+                </ParallaxCard>
               </div>
             </div>
 
@@ -988,12 +1007,16 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
 
           <div className="grid gap-6 md:grid-cols-3">
             {state.gallery.map((photo, idx) => (
-              <button
+              <ParallaxCard
                 key={photo.title}
+                distance={idx === 1 ? -14 : 18}
+                className="h-full"
+              >
+              <button
                 type="button"
                 onClick={() => setLightboxIndex(idx)}
                 style={{ "--card-glow": state.glowRgba } as React.CSSProperties}
-                className="apple-glass group overflow-hidden rounded-[26px] text-left transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1"
+                className="apple-glass group h-full w-full overflow-hidden rounded-[26px] text-left transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1"
               >
                 <MediaFrame
                   src={photo.src}
@@ -1018,6 +1041,7 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                   </p>
                 </div>
               </button>
+              </ParallaxCard>
             ))}
           </div>
         </section>
@@ -1049,11 +1073,15 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
           </div>
 
           <div className="grid gap-5 md:grid-cols-3">
-            {state.realOfferings.map((item) => (
-              <div
+            {state.realOfferings.map((item, idx) => (
+              <ParallaxCard
                 key={item.id}
+                distance={idx === 1 ? -14 : 16}
+                className="h-full"
+              >
+              <div
                 style={{ "--card-glow": state.glowRgba } as React.CSSProperties}
-                className="apple-glass flex flex-col justify-between rounded-[26px] p-6"
+                className="apple-glass flex h-full flex-col justify-between rounded-[26px] p-6"
               >
                 <div>
                   <span
@@ -1080,6 +1108,7 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                   <span>Cotizar esta opción</span>
                 </button>
               </div>
+              </ParallaxCard>
             ))}
           </div>
         </section>

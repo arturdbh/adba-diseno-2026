@@ -49,7 +49,7 @@ const DECK_CARDS: DeckCardItem[] = [
     href: "/estados/impresion",
     image: "/images/char-impresion.png?v=4",
     alt: "Especialista 3D de impresión sosteniendo pruebas a todo color y abanico Pantone CMYK",
-    tinteRgb: "255 103 0",
+    tinteRgb: "176 38 255",
   },
   {
     id: "diseno",
@@ -71,7 +71,7 @@ const DECK_CARDS: DeckCardItem[] = [
     href: "/estados/web",
     image: "/images/char-web.png?v=4",
     alt: "Diseñadora web 3D con lentes y laptop mostrando interfaces digitales modernas",
-    tinteRgb: "0 229 255",
+    tinteRgb: "176 38 255",
   },
   {
     id: "uv",
@@ -93,7 +93,7 @@ const DECK_CARDS: DeckCardItem[] = [
     href: "/estados/textil",
     image: "/images/char-textil.png?v=4",
     alt: "Creadora 3D urbana sosteniendo una playera negra con estampado DTF Textil fénix a todo color",
-    tinteRgb: "255 103 0",
+    tinteRgb: "176 38 255",
   },
 ];
 
@@ -181,7 +181,7 @@ export function ArtStockDeckHero() {
   };
 
   return (
-    <div className="as-hero rounded-[30px] border border-white/[0.08] bg-[#000000]/72 px-4 backdrop-blur-[2px] sm:px-6">
+    <div className="as-hero rounded-[30px] border border-white/[0.1] bg-[#000000]/70 px-4 backdrop-blur-xl sm:px-6">
       {/* 100% ArtStock Layered Background (SIN silueta ADBA): Particles + Grid + Perspective Floor + Viewfinder + Crimson Glow */}
       <div className="as-particulas" aria-hidden="true" />
       <div className="as-hero-grid" aria-hidden="true" />

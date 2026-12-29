@@ -7,6 +7,7 @@ import { ExperienceShell } from "@/components/ExperienceShell";
 import { LeadFooter } from "@/components/LeadFooter";
 import { NavigationBar } from "@/components/NavigationBar";
 import { ParallaxHeroBanner } from "@/components/ParallaxHeroBanner";
+import { ParallaxCard } from "@/components/editorial/ParallaxCard";
 import { CITY_STATES, CityStateId } from "@/lib/city/adba-city";
 import {
   buildSeoJsonLd,
@@ -147,10 +148,10 @@ export default async function ProgrammaticSeoPage({
           </p>
 
           <div className="mt-6 grid gap-5 md:grid-cols-3">
-            {linkedState.realOfferings.map((item) => (
+            {linkedState.realOfferings.map((item, idx) => (
+              <ParallaxCard key={item.id} distance={idx === 1 ? -14 : 16} className="h-full">
               <article
-                key={item.id}
-                className="rounded-2xl border border-white/10 bg-[#0d0b14]/90 p-5 shadow-lg"
+                className="apple-glass h-full rounded-2xl p-5"
               >
                 <span className="font-mono-tech inline-block rounded-full border border-[#b026ff]/40 bg-[#b026ff]/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#d896ff]">
                   {item.highlight}
@@ -158,11 +159,12 @@ export default async function ProgrammaticSeoPage({
                 <h3 className="mt-3 text-base font-bold text-white">{item.title}</h3>
                 <p className="mt-2 text-xs leading-relaxed text-[#a9a2aa]">{item.summary}</p>
               </article>
+              </ParallaxCard>
             ))}
           </div>
 
           {/* Local Workshop Trust Strip */}
-          <div className="mt-6 grid gap-4 rounded-2xl border border-white/10 bg-[#0d0b14]/80 p-5 sm:grid-cols-3">
+          <div className="apple-glass mt-6 grid gap-4 rounded-2xl p-5 sm:grid-cols-3">
             <div className="flex items-start gap-2.5 text-xs">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#c864ff]" />
               <div>
@@ -199,24 +201,25 @@ export default async function ProgrammaticSeoPage({
             Preguntas frecuentes de {linkedState.name} ({page.city})
           </h2>
           <div className="mt-5 grid gap-5 md:grid-cols-2">
-            {page.faqs.map((faq) => (
+            {page.faqs.map((faq, idx) => (
+              <ParallaxCard key={faq.question} distance={idx % 2 === 0 ? 14 : -12} className="h-full">
               <div
-                key={faq.question}
                 style={
                   {
-                    "--card-glow": "rgba(176, 38, 255, 0.35)",
+                    "--card-glow": "rgba(176, 38, 255, 0.14)",
                   } as React.CSSProperties
                 }
-                className="apple-glass rounded-2xl p-5"
+                className="apple-glass h-full rounded-2xl p-5"
               >
                 <h3 className="flex items-start gap-2.5 text-sm font-semibold text-white">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#00e5ff]" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#c864ff]" />
                   <span>{faq.question}</span>
                 </h3>
                 <p className="mt-2.5 text-xs leading-relaxed text-white/75">
                   {faq.answer}
                 </p>
               </div>
+              </ParallaxCard>
             ))}
           </div>
         </section>
@@ -231,7 +234,7 @@ export default async function ProgrammaticSeoPage({
               <Link
                 key={sib.slug}
                 href={`/servicios/${sib.slug}/`}
-                className="group rounded-2xl border border-white/10 bg-[#0d0b14]/85 p-4 transition hover:border-[#b026ff]/60 hover:bg-[#141020]"
+                className="apple-glass group rounded-2xl p-4"
               >
                 <p className="text-xs font-bold text-white group-hover:text-[#d896ff]">
                   {sib.title.replace(" | ADBA Diseño", "")}

@@ -32,33 +32,33 @@ const ACCENT_STYLES: Record<
   { bg: string; border: string; glow: string; iconColor: string }
 > = {
   spectrum: {
-    bg: "linear-gradient(120deg, rgba(13,11,20,0.98) 0%, rgba(36,10,58,0.98) 52%, rgba(6,34,48,0.98) 100%)",
-    border: "rgba(176, 38, 255, 0.52)",
-    glow: "rgba(176, 38, 255, 0.45)",
-    iconColor: "#00e5ff",
+    bg: "rgba(14, 14, 20, 0.72)",
+    border: "rgba(255, 255, 255, 0.14)",
+    glow: "rgba(176, 38, 255, 0.18)",
+    iconColor: "#c864ff",
   },
   gold: {
-    bg: "linear-gradient(120deg, rgba(32,24,8,0.96) 0%, rgba(58,40,10,0.96) 100%)",
-    border: "rgba(247, 198, 36, 0.5)",
-    glow: "rgba(247, 198, 36, 0.42)",
+    bg: "rgba(22, 18, 10, 0.76)",
+    border: "rgba(247, 198, 36, 0.35)",
+    glow: "rgba(247, 198, 36, 0.16)",
     iconColor: "#f7c624",
   },
   cyan: {
-    bg: "linear-gradient(120deg, rgba(8,24,38,0.96) 0%, rgba(12,38,62,0.96) 100%)",
-    border: "rgba(86, 180, 233, 0.5)",
-    glow: "rgba(86, 180, 233, 0.42)",
+    bg: "rgba(10, 18, 24, 0.76)",
+    border: "rgba(86, 180, 233, 0.35)",
+    glow: "rgba(86, 180, 233, 0.16)",
     iconColor: "#56b4e9",
   },
   magenta: {
-    bg: "linear-gradient(120deg, rgba(38,10,28,0.96) 0%, rgba(62,12,42,0.96) 100%)",
-    border: "rgba(225, 29, 116, 0.55)",
-    glow: "rgba(225, 29, 116, 0.48)",
+    bg: "rgba(24, 10, 20, 0.76)",
+    border: "rgba(225, 29, 116, 0.38)",
+    glow: "rgba(225, 29, 116, 0.18)",
     iconColor: "#ff5ca8",
   },
   emerald: {
-    bg: "linear-gradient(120deg, rgba(8,32,22,0.96) 0%, rgba(12,48,30,0.96) 100%)",
-    border: "rgba(37, 211, 102, 0.5)",
-    glow: "rgba(37, 211, 102, 0.4)",
+    bg: "rgba(10, 22, 16, 0.76)",
+    border: "rgba(37, 211, 102, 0.35)",
+    glow: "rgba(37, 211, 102, 0.16)",
     iconColor: "#25D366",
   },
 };
@@ -243,7 +243,7 @@ export function LivePromoBanner() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={handlePromoClick}
-            className="inline-flex min-h-[28px] items-center rounded-full bg-gradient-to-r from-[#b026ff] via-[#00e5ff] to-[#ff6700] px-3.5 py-1 text-xs font-bold text-[#08060e] transition hover:opacity-90"
+            className="inline-flex min-h-[28px] items-center rounded-full bg-[#b026ff] px-3.5 py-1 text-xs font-bold text-white transition hover:bg-[#bf40ff]"
           >
             {ctaText}
           </a>
@@ -266,7 +266,7 @@ export function LivePromoBanner() {
         background: palette.bg,
         borderColor: palette.border,
       }}
-      className={`relative z-40 border-b px-4 text-center text-xs text-white ${
+      className={`relative z-40 border-b px-4 text-center text-xs text-white backdrop-blur-2xl ${
         shape === "card" ? "py-3" : "py-2"
       }`}
     >
@@ -286,7 +286,7 @@ export function LivePromoBanner() {
           target="_blank"
           rel="noopener noreferrer"
           onClick={handlePromoClick}
-          className="inline-flex min-h-[28px] items-center rounded-full bg-gradient-to-r from-[#b026ff] via-[#00e5ff] to-[#ff6700] px-3.5 py-1 text-xs font-bold text-[#08060e] transition hover:opacity-90"
+          className="inline-flex min-h-[28px] items-center rounded-full bg-[#b026ff] px-3.5 py-1 text-xs font-bold text-white transition hover:bg-[#bf40ff]"
         >
           {ctaText}
         </a>

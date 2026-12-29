@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { ExperienceShell } from "@/components/ExperienceShell";
+import { ParallaxCard } from "@/components/editorial/ParallaxCard";
 
 export const metadata: Metadata = {
   title: "Contacto | ADBA Diseño CDMX · WhatsApp 55 8393 8608",
@@ -16,8 +17,9 @@ export default function ContactoPage() {
   return (
     <ExperienceShell>
       <main className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-white/10 bg-[#0d0b14]/95 p-7 shadow-[0_24px_80px_rgba(0,0,0,0.75)] sm:p-12">
-          <p className="font-mono-tech text-xs font-semibold uppercase tracking-[0.2em] text-[#00e5ff]">
+        <ParallaxCard distance={14}>
+        <div className="apple-glass rounded-3xl p-7 sm:p-12">
+          <p className="font-mono-tech text-xs font-semibold uppercase tracking-[0.2em] text-[#c864ff]">
             Contacto Directo · Col. Obrera, CDMX
           </p>
           <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
@@ -29,47 +31,56 @@ export default function ContactoPage() {
           </p>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <ParallaxCard distance={12}>
             <a
               href="https://www.adbadiseno.com/w/"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-2xl border border-[#b026ff]/45 bg-[#141020] p-5 transition hover:border-[#00e5ff]"
+              className="apple-glass block h-full rounded-2xl border-[#b026ff]/40 p-5 transition hover:border-[#b026ff]"
             >
-              <MessageCircle className="h-5 w-5 text-[#00e5ff]" />
+              <MessageCircle className="h-5 w-5 text-[#c864ff]" />
               <p className="mt-3 text-sm font-bold text-white">WhatsApp Directo</p>
               <p className="mt-1 font-mono-tech text-xs text-[#d896ff]">55 8393 8608</p>
             </a>
+            </ParallaxCard>
 
+            <ParallaxCard distance={-10}>
             <a
               href="tel:+525583938608"
-              className="rounded-2xl border border-white/10 bg-[#000000]/80 p-5 transition hover:border-[#b026ff]"
+              className="apple-glass block h-full rounded-2xl p-5 transition hover:border-[#b026ff]"
             >
               <Phone className="h-5 w-5 text-[#c864ff]" />
               <p className="mt-3 text-sm font-bold text-white">Teléfono</p>
               <p className="mt-1 font-mono-tech text-xs text-[#a9a2aa]">+52 55 8393 8608</p>
             </a>
+            </ParallaxCard>
 
+            <ParallaxCard distance={12}>
             <a
               href="mailto:artur@adbadiseno.com"
-              className="rounded-2xl border border-white/10 bg-[#000000]/80 p-5 transition hover:border-[#b026ff]"
+              className="apple-glass block h-full rounded-2xl p-5 transition hover:border-[#b026ff]"
             >
-              <Mail className="h-5 w-5 text-[#ff6700]" />
+              <Mail className="h-5 w-5 text-[#c864ff]" />
               <p className="mt-3 text-sm font-bold text-white">Correo Oficial</p>
               <p className="mt-1 font-mono-tech text-xs text-[#a9a2aa]">artur@adbadiseno.com</p>
             </a>
+            </ParallaxCard>
 
-            <div className="rounded-2xl border border-white/10 bg-[#000000]/80 p-5">
-              <Clock className="h-5 w-5 text-[#00e5ff]" />
+            <ParallaxCard distance={-10}>
+            <div className="apple-glass h-full rounded-2xl p-5">
+              <Clock className="h-5 w-5 text-[#c864ff]" />
               <p className="mt-3 text-sm font-bold text-white">Horario</p>
               <p className="mt-1 text-xs text-[#a9a2aa]">Lun a Vie · 11:00 am a 6:30 pm</p>
             </div>
+            </ParallaxCard>
           </div>
 
           {/* Declarative WebMCP Quote Form (opens WhatsApp prefilled) */}
+          <ParallaxCard distance={10}>
           <form
             action="https://www.adbadiseno.com/w/"
             method="GET"
-            className="mt-8 rounded-2xl border border-white/10 bg-[#000000]/75 p-6"
+            className="apple-glass mt-8 rounded-2xl p-6"
             {...({
               toolname: "quote_adba_project",
               tooldescription:
@@ -93,19 +104,21 @@ export default function ContactoPage() {
                 type="text"
                 required
                 placeholder="Ej. Quiero cotizar 2 metros de DTF Textil o Paquete Web Pyme Pro..."
-                className="flex-1 rounded-xl border border-white/15 bg-[#0d0b14] px-4 py-3 text-xs text-white placeholder:text-white/35 focus:border-[#00e5ff] focus:outline-none"
+                className="flex-1 rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-xs text-white placeholder:text-white/35 focus:border-[#b026ff] focus:outline-none"
               />
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#b026ff] via-[#00e5ff] to-[#ff6700] px-6 py-3 text-xs font-bold text-[#08060e] transition hover:opacity-90"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#b026ff] px-6 py-3 text-xs font-bold text-white transition hover:bg-[#bf40ff]"
               >
                 <span>Enviar por WhatsApp</span>
               </button>
             </div>
           </form>
+          </ParallaxCard>
 
           {/* Address + Dark Map */}
-          <div className="mt-8 rounded-2xl border border-white/10 bg-[#000000]/75 p-4">
+          <ParallaxCard distance={12}>
+          <div className="apple-glass mt-8 rounded-2xl p-4">
             <p className="mb-3 flex items-center gap-2 text-xs font-semibold text-[#f3eff2]">
               <MapPin className="h-4 w-4 text-[#c864ff]" />
               José T. Cuellar 79A Local H, Col. Obrera, Cuauhtémoc, C.P. 06800, Ciudad de México
@@ -132,6 +145,7 @@ export default function ContactoPage() {
               </div>
             </div>
           </div>
+          </ParallaxCard>
 
           <div className="mt-6 flex flex-wrap items-center gap-4 text-xs text-[#a9a2aa]">
             <Link href="/acerca/" className="hover:text-white hover:underline">
@@ -146,7 +160,7 @@ export default function ContactoPage() {
               href="https://www.facebook.com/adbadiseno"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#00e5ff]"
+              className="hover:text-[#c864ff]"
             >
               Facebook
             </a>
@@ -155,7 +169,7 @@ export default function ContactoPage() {
               href="https://www.instagram.com/arturdbh/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#ff6700]"
+              className="hover:text-[#c864ff]"
             >
               Instagram
             </a>
@@ -170,6 +184,7 @@ export default function ContactoPage() {
             </a>
           </div>
         </div>
+        </ParallaxCard>
       </main>
     </ExperienceShell>
   );

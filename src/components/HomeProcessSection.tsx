@@ -4,6 +4,7 @@ import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { CheckCircle2, Clock, FileCheck2, Sparkles } from "lucide-react";
 import { ScrollIlluminateText } from "@/components/ScrollIlluminateText";
+import { ParallaxCard } from "@/components/editorial/ParallaxCard";
 import { SplitText } from "@/components/editorial/SplitText";
 import { LiveText } from "@/context/SiteContentProvider";
 import { riseIn, stagger } from "@/lib/editorial-motion";
@@ -123,18 +124,22 @@ export function HomeProcessSection() {
           viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
           className="mt-10 grid gap-5 md:grid-cols-3"
         >
-          {STEPS.map((step) => (
-            <motion.div
+          {STEPS.map((step, idx) => (
+            <ParallaxCard
               key={step.num}
+              distance={idx === 1 ? -16 : 18}
+              className="h-full"
+            >
+            <motion.div
               variants={riseIn(reduce, 24, 0.8)}
               onPointerMove={handleStepMove}
               onPointerLeave={handleStepLeave}
-              className="as-spotlight-card relative overflow-hidden rounded-[22px] p-7"
+              className="as-spotlight-card relative h-full overflow-hidden rounded-[22px] p-7"
             >
-              {/* Crimson top accent line */}
+              {/* Solid subtle accent top hairline */}
               <div
                 aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#b026ff] via-[#c864ff]/60 to-transparent"
+                className="absolute inset-x-0 top-0 h-[1.5px] bg-[#b026ff]/50"
               />
 
               <span className="as-step-num block">{step.num}</span>
@@ -154,6 +159,7 @@ export function HomeProcessSection() {
                 />
               </p>
             </motion.div>
+            </ParallaxCard>
           ))}
         </motion.div>
 
@@ -164,17 +170,22 @@ export function HomeProcessSection() {
           viewport={{ once: true, margin: "-8% 0px -8% 0px" }}
           className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
         >
-          {GUARANTEES.map(({ icon: Icon, label }) => (
-            <motion.div
+          {GUARANTEES.map(({ icon: Icon, label }, idx) => (
+            <ParallaxCard
               key={label}
+              distance={idx % 2 === 0 ? 12 : -10}
+              className="h-full"
+            >
+            <motion.div
               variants={riseIn(reduce, 18, 0.7)}
-              className="flex items-center gap-3 rounded-2xl border border-white/[0.09] bg-[#0d0b14] px-4 py-3.5 text-xs font-semibold text-[#f3eff2] transition hover:border-[#b026ff]/40"
+              className="apple-glass flex h-full items-center gap-3 rounded-2xl px-4 py-3.5 text-xs font-semibold text-[#f3eff2]"
             >
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#b026ff]/30 bg-[#b026ff]/12 text-[#c864ff]">
                 <Icon className="h-4 w-4" />
               </span>
               <span>{label}</span>
             </motion.div>
+            </ParallaxCard>
           ))}
         </motion.div>
       </div>

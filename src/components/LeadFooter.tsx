@@ -76,7 +76,7 @@ export function LeadFooter() {
           <div className="flex flex-wrap items-center gap-2.5">
             <a
               href="tel:+525583938608"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#0d0b14] px-4 py-2 text-xs font-medium text-[#f3eff2] transition hover:border-[#b026ff]/60 hover:bg-[#141020]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-xs font-medium text-[#f3eff2] backdrop-blur-xl transition hover:border-[#b026ff]/60 hover:bg-white/[0.08]"
             >
               <Phone className="h-3.5 w-3.5 text-[#c864ff]" />
               <span>55 8393 8608</span>
@@ -84,7 +84,7 @@ export function LeadFooter() {
 
             <a
               href="mailto:artur@adbadiseno.com"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#0d0b14] px-4 py-2 text-xs font-medium text-[#f3eff2] transition hover:border-[#b026ff]/60 hover:bg-[#141020]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-xs font-medium text-[#f3eff2] backdrop-blur-xl transition hover:border-[#b026ff]/60 hover:bg-white/[0.08]"
             >
               <Mail className="h-3.5 w-3.5 text-[#c864ff]" />
               <span>artur@adbadiseno.com</span>
@@ -96,13 +96,13 @@ export function LeadFooter() {
               rel="noopener noreferrer"
               onClick={() => trackAdbaEvent("social_click", "facebook")}
               aria-label="Facebook de ADBA Diseño"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#0d0b14] px-4 py-2 text-xs font-medium text-[#f3eff2] transition hover:border-[#00e5ff]/70 hover:bg-[#141020]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-xs font-medium text-[#f3eff2] backdrop-blur-xl transition hover:border-[#b026ff]/60 hover:bg-white/[0.08]"
             >
               <svg
                 aria-hidden="true"
                 viewBox="0 0 24 24"
                 fill="currentColor"
-                className="h-3.5 w-3.5 text-[#00e5ff]"
+                className="h-3.5 w-3.5 text-[#c864ff]"
               >
                 <path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.1H7.6v3h2.6V21h3.3z" />
               </svg>
@@ -115,7 +115,7 @@ export function LeadFooter() {
               rel="noopener noreferrer"
               onClick={() => trackAdbaEvent("social_click", "instagram")}
               aria-label="Instagram de ADBA Diseño"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#0d0b14] px-4 py-2 text-xs font-medium text-[#f3eff2] transition hover:border-[#ff6700]/70 hover:bg-[#141020]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-xs font-medium text-[#f3eff2] backdrop-blur-xl transition hover:border-[#b026ff]/60 hover:bg-white/[0.08]"
             >
               <svg
                 aria-hidden="true"
@@ -125,7 +125,7 @@ export function LeadFooter() {
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="h-3.5 w-3.5 text-[#ff6700]"
+                className="h-3.5 w-3.5 text-[#c864ff]"
               >
                 <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
@@ -140,7 +140,7 @@ export function LeadFooter() {
               rel="noopener noreferrer"
               onClick={() => trackAdbaEvent("social_click", "tiktok")}
               aria-label="TikTok de ADBA Diseño"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#0d0b14] px-4 py-2 text-xs font-medium text-[#f3eff2] transition hover:border-[#b026ff]/70 hover:bg-[#141020]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-xs font-medium text-[#f3eff2] backdrop-blur-xl transition hover:border-[#b026ff]/60 hover:bg-white/[0.08]"
             >
               <svg
                 aria-hidden="true"

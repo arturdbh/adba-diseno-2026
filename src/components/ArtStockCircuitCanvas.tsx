@@ -42,8 +42,8 @@ export function ArtStockCircuitCanvas() {
     const G = 28;
     const M = G * 4;
     const T = 78;
-    // Paleta oficial ADBA Remisión: Neón Púrpura (#b026ff), Azul Eléctrico (#00e5ff) y Naranja Neón (#ff6700)
-    const COLORS = ["176,38,255", "176,38,255", "0,229,255", "255,103,0"];
+    // Paleta sólida sobria sobre negro profundo (púrpura sutil + plata)
+    const COLORS = ["176,38,255", "176,38,255", "255,255,255"];
 
     let W = 0;
     let H = 0;
@@ -111,8 +111,8 @@ export function ArtStockCircuitCanvas() {
       });
       bx.stroke();
 
-      // Neon purple crosshairs at intersections
-      bx.strokeStyle = "rgba(176,38,255,0.2)";
+      // Subtle crosshairs at intersections
+      bx.strokeStyle = "rgba(176,38,255,0.1)";
       bx.beginPath();
       cols.forEach((c) => {
         rows.forEach((r) => drawCross(bx, c, r));
@@ -155,9 +155,9 @@ export function ArtStockCircuitCanvas() {
 
       const g = ctx.createLinearGradient(tx, ty, hx, hy);
       g.addColorStop(0, `rgba(${q.c},0)`);
-      g.addColorStop(1, `rgba(${q.c},${(0.8 * fade).toFixed(3)})`);
+      g.addColorStop(1, `rgba(${q.c},${(0.42 * fade).toFixed(3)})`);
       ctx.strokeStyle = g;
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 1.25;
       ctx.beginPath();
       ctx.moveTo(tx, ty);
       ctx.lineTo(hx, hy);
@@ -165,12 +165,12 @@ export function ArtStockCircuitCanvas() {
 
       if (q.d > q.L) return;
 
-      const hg = ctx.createRadialGradient(hx, hy, 0, hx, hy, 11);
-      hg.addColorStop(0, `rgba(${q.c},${(0.45 * fade).toFixed(3)})`);
+      const hg = ctx.createRadialGradient(hx, hy, 0, hx, hy, 9);
+      hg.addColorStop(0, `rgba(${q.c},${(0.24 * fade).toFixed(3)})`);
       hg.addColorStop(1, `rgba(${q.c},0)`);
       ctx.fillStyle = hg;
       ctx.beginPath();
-      ctx.arc(hx, hy, 11, 0, Math.PI * 2);
+      ctx.arc(hx, hy, 9, 0, Math.PI * 2);
       ctx.fill();
 
       // Illuminate nearest crosshair when pulse crosses it

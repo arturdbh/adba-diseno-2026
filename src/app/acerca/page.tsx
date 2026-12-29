@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Clock, MapPin, ShieldCheck, Sparkles } from "lucide-react";
 import { ExperienceShell } from "@/components/ExperienceShell";
+import { ParallaxCard } from "@/components/editorial/ParallaxCard";
 
 export const metadata: Metadata = {
   title: "Acerca de ADBA Diseño | Taller en Col. Obrera, CDMX",
@@ -39,7 +40,7 @@ export default function AcercaPage() {
   return (
     <ExperienceShell>
       <main className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-white/10 bg-[#0d0b14]/95 p-7 shadow-[0_24px_80px_rgba(0,0,0,0.75)] sm:p-12">
+        <div className="apple-glass rounded-3xl p-7 sm:p-12">
           <p className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[#b026ff]/40 bg-[#b026ff]/15 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#d896ff]">
             <Sparkles className="h-3.5 w-3.5 text-[#00e5ff]" />
             Acerca de ADBA Diseño
@@ -58,21 +59,22 @@ export default function AcercaPage() {
           </p>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            {PILLARS.map((item) => (
+            {PILLARS.map((item, idx) => (
+              <ParallaxCard key={item.title} distance={idx % 2 === 0 ? 14 : -12} className="h-full">
               <div
-                key={item.title}
-                className="rounded-2xl border border-white/10 bg-[#000000]/75 p-5"
+                className="apple-glass h-full rounded-2xl p-5"
               >
                 <div className="flex items-center gap-2 text-sm font-bold text-white">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#00e5ff]" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#c864ff]" />
                   <span>{item.title}</span>
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-[#a9a2aa]">{item.desc}</p>
               </div>
+              </ParallaxCard>
             ))}
           </div>
 
-          <div className="mt-8 grid gap-4 rounded-2xl border border-white/10 bg-[#000000]/80 p-5 sm:grid-cols-3">
+          <div className="mt-8 grid gap-4 rounded-2xl border border-white/12 bg-white/[0.04] p-5 backdrop-blur-xl sm:grid-cols-3">
             <div className="flex items-start gap-2.5 text-xs">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#c864ff]" />
               <div>
@@ -103,7 +105,7 @@ export default function AcercaPage() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="/contacto/"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#b026ff] via-[#00e5ff] to-[#ff6700] px-6 py-3 text-xs font-bold text-[#08060e] transition hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-full bg-[#b026ff] px-6 py-3 text-xs font-bold text-white transition hover:bg-[#bf40ff]"
             >
               <span>Ir a Contacto y Ubicación</span>
               <ArrowRight className="h-4 w-4" />

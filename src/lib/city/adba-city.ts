@@ -55,7 +55,7 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
     subdomain: "web.adbadiseno.com",
     route: "/estados/web",
     accent: "#c864ff",
-    glowRgba: "rgba(176, 38, 255, 0.42)",
+    glowRgba: "rgba(176, 38, 255, 0.14)",
     question: "¿Quieres conseguir clientes?",
     heroHeadline: "Tu negocio generando clientes mientras trabajas.",
     heroSubtitle:
@@ -113,7 +113,7 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
     subdomain: "impresion.adbadiseno.com",
     route: "/estados/impresion",
     accent: "#c864ff",
-    glowRgba: "rgba(176, 38, 255, 0.42)",
+    glowRgba: "rgba(176, 38, 255, 0.14)",
     question: "¿Necesitas impresión a todo color hasta 120 cm?",
     heroHeadline: "Impresión Digital Konica Minolta de 33 hasta 120 cm a todo color.",
     heroSubtitle:
@@ -171,7 +171,7 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
     subdomain: "uv.adbadiseno.com",
     route: "/estados/uv",
     accent: "#d896ff",
-    glowRgba: "rgba(176, 38, 255, 0.42)",
+    glowRgba: "rgba(176, 38, 255, 0.14)",
     question: "¿Qué se llevan de tu marca?",
     heroHeadline: "Tu logo con relieve 3D en termos, tazas, plumas y rígidos.",
     heroSubtitle:
@@ -229,7 +229,7 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
     subdomain: "textil.adbadiseno.com",
     route: "/estados/textil",
     accent: "#c864ff",
-    glowRgba: "rgba(176, 38, 255, 0.42)",
+    glowRgba: "rgba(176, 38, 255, 0.14)",
     question: "¿Qué representa tu equipo?",
     heroHeadline: "Playeras, sudaderas y gorras que no se agrietan.",
     heroSubtitle:
@@ -287,7 +287,7 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
     subdomain: "marca.adbadiseno.com",
     route: "/estados/marca",
     accent: "#d896ff",
-    glowRgba: "rgba(176, 38, 255, 0.42)",
+    glowRgba: "rgba(176, 38, 255, 0.14)",
     question: "¿Cómo te recuerdan?",
     heroHeadline: "La gente forma una opinión antes de conocerte.",
     heroSubtitle:
@@ -345,7 +345,7 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
     subdomain: "promos.adbadiseno.com",
     route: "/estados/promocionales",
     accent: "#c864ff",
-    glowRgba: "rgba(176, 38, 255, 0.42)",
+    glowRgba: "rgba(176, 38, 255, 0.14)",
     question: "¿Qué regalos representan tu marca?",
     heroHeadline: "Artículos promocionales que tus clientes sí conservan.",
     heroSubtitle:
@@ -403,7 +403,7 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
     subdomain: "pc.adbadiseno.com",
     route: "/estados/soporte",
     accent: "#c864ff",
-    glowRgba: "rgba(176, 38, 255, 0.42)",
+    glowRgba: "rgba(176, 38, 255, 0.14)",
     question: "¿Tu computadora está lenta o le faltan programas?",
     heroHeadline: "Reparación, programas y velocidad real para tu PC.",
     heroSubtitle:
@@ -461,7 +461,7 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
     subdomain: "asesor.adbadiseno.com",
     route: "/estados/asesor",
     accent: "#c864ff",
-    glowRgba: "rgba(176, 38, 255, 0.42)",
+    glowRgba: "rgba(176, 38, 255, 0.14)",
     question: "¿No sabes por dónde empezar?",
     heroHeadline: "Cuéntanos tu idea. Te mostramos el camino.",
     heroSubtitle:
