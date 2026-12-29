@@ -1,6 +1,14 @@
 Options -Indexes
 RewriteEngine On
 
+# Force single canonical host: https://www.adbadiseno.com (301 permanent)
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^adbadiseno\.com$ [NC]
+RewriteRule ^(.*)$ https://www.adbadiseno.com/$1 [R=301,L]
+
+# Consolidate duplicate /acerca route into canonical /about/
+RewriteRule ^acerca/?$ https://www.adbadiseno.com/about/ [R=301,L]
+
 # Protect private data directory and internal PHP helper
 RewriteRule ^data(/|$) - [F,L]
 RewriteRule ^php-api/_auth_lib\.php$ - [F,L]

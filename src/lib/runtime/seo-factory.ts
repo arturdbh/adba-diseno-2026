@@ -3,14 +3,14 @@ import { SeoPage, SeoPageSchema } from "@/contracts";
 /* ============================================================
    PROGRAMMATIC SEO FACTORY — WWW.ADBADISENO.COM (CDMX)
    - Dominio canónico oficial: https://www.adbadiseno.com
-   - 100% servicios reales de ADBA ad (SIN Lonas ni Viniles).
+   - 100% servicios reales de ADBA Diseño (SIN Lonas ni Viniles).
    ============================================================ */
 
 const RAW_SEO_PAGES: SeoPage[] = [
   {
     id: "seo-diseno-web-cdmx",
     slug: "diseno-web-cdmx",
-    title: "Páginas Web en México y CDMX desde $3,500 + IVA | ADBA ad",
+    title: "Páginas Web México desde $3,500 + IVA | ADBA Diseño",
     description:
       "5 Paquetes Oficiales de Páginas Web en México con Dominio .com, Hosting, SSL, botón WhatsApp, Agente IA y SEO local en Google CDMX.",
     h1: "Páginas Web en México pensadas para convertir visitas en clientes",
@@ -47,13 +47,14 @@ const RAW_SEO_PAGES: SeoPage[] = [
   {
     id: "seo-impresion-digital-konica-cdmx",
     slug: "impresion-digital-konica-cdmx",
-    title: "Impresión Digital Konica Minolta 33 a 120 cm CDMX | ADBA ad",
+    title: "Impresión Konica Minolta Col. Obrera CDMX | ADBA Diseño",
     description:
       "Impresión digital láser a todo color en prensa Konica Minolta desde tabloide rebasado 33×48 cm hasta formato panorámico 33×120 cm en Col. Obrera, CDMX.",
     h1: "Impresión Digital Konica Minolta de 33 hasta 120 cm a todo color en CDMX",
     city: "CDMX",
     keywords: [
       "impresión digital konica minolta cdmx",
+      "impresión digital col obrera cdmx",
       "impresión 33x120 cm cdmx",
       "tabloide rebasado 33x48",
       "impresión couché col obrera",
@@ -72,7 +73,17 @@ const RAW_SEO_PAGES: SeoPage[] = [
       {
         question: "¿Hay tiraje mínimo de impresión digital?",
         answer:
-          "No. Imprimimos desde 1 prueba de color hasta cientos de pliegos con entrega regular en 24–48h en Col. Obrera.",
+          "No. Imprimimos desde 1 prueba de color hasta cientos de pliegos con entrega regular en 24–48h en Col. Obrera, CDMX.",
+      },
+      {
+        question: "¿En qué formato debo enviar mis archivos para impresión Konica?",
+        answer:
+          "Aceptamos PDF en alta resolución (300 DPI en CMYK con rebases de 3 mm), AI o EPS en curvas. Si necesitas formación, imposición o ajustes de pre-prensa, lo preparamos en taller.",
+      },
+      {
+        question: "¿Dónde recogen o envían los trabajos impresos?",
+        answer:
+          "Puedes recoger directo en nuestro taller de José T. Cuellar 79A Local H, Col. Obrera (Cuauhtémoc, CDMX) de lunes a viernes de 11:00 am a 6:30 pm, o solicitar envío por mensajería.",
       },
     ],
     generated: true,
@@ -80,15 +91,16 @@ const RAW_SEO_PAGES: SeoPage[] = [
   {
     id: "seo-dtf-uv-cdmx",
     slug: "dtf-uv-cdmx",
-    title: "DTF UV CDMX | Relieve 3D en Termos y Tazas | ADBA ad",
+    title: "DTF UV 3D Col. Obrera CDMX | Termos y Tazas | ADBA Diseño",
     description:
-      "Impresión DTF UV en CDMX con barniz brillante en relieve 3D para termos metálicos, tazas, vasos de cristal, plumas, madera y acrílico. Entregas 24–48h.",
+      "Impresión DTF UV en Col. Obrera, CDMX con barniz brillante en relieve 3D para termos metálicos, tazas, vidrio, plumas, madera y acrílico. Entregas 24–48h.",
     h1: "DTF UV en CDMX: personalización con relieve 3D para rígidos",
     city: "CDMX",
     keywords: [
       "dtf uv cdmx",
+      "dtf uv col obrera cdmx",
       "impresión dtf uv termos",
-      "stickers dtf uv relieve",
+      "stickers dtf uv relieve 3d",
       "promocionales personalizados cdmx",
     ],
     canonicalUrl: "https://www.adbadiseno.com/servicios/dtf-uv-cdmx",
@@ -104,7 +116,12 @@ const RAW_SEO_PAGES: SeoPage[] = [
       {
         question: "¿Entregan planillas o el producto ya terminado?",
         answer:
-          "Ambas opciones: planillas DTF UV listas para despegar y pegar, o termos, tazas y plumas ya personalizados en 24–48h.",
+          "Ambas opciones: planillas DTF UV listas para despegar y pegar sin calor ni plancha, o termos, tazas y plumas ya personalizados en 24–48h.",
+      },
+      {
+        question: "¿Cómo debo preparar mi archivo para DTF UV?",
+        answer:
+          "Envíalo en PNG con fondo transparente a 300 DPI o en vector (AI, PDF, SVG). Si solo tienes una imagen pixelada, en taller te apoyamos con la vectorización.",
       },
     ],
     generated: true,
@@ -112,16 +129,17 @@ const RAW_SEO_PAGES: SeoPage[] = [
   {
     id: "seo-dtf-textil-cdmx",
     slug: "dtf-textil-cdmx",
-    title: "DTF Textil CDMX | Playeras, Gorras y Sudaderas | ADBA ad",
+    title: "DTF Textil Col. Obrera CDMX | Playeras HD | ADBA Diseño",
     description:
-      "DTF Textil elástico en CDMX para playeras, gorras, mandiles, sudaderas y tote bags en negro, blanco y colores. Por metro lineal o prenda maquilada.",
+      "DTF Textil elástico en Col. Obrera, CDMX para playeras negras y de color, gorras, mandiles y sudaderas. Por metro lineal o prenda maquilada.",
     h1: "DTF Textil en CDMX: playeras, gorras y mandiles que no se agrietan",
     city: "CDMX",
     keywords: [
       "dtf textil cdmx",
+      "dtf textil col obrera",
       "playeras personalizadas cdmx",
-      "gorras y mandiles personalizados",
-      "maquila dtf textil col obrera",
+      "medios tonos dtf prenda oscura",
+      "maquila dtf textil cdmx",
     ],
     canonicalUrl: "https://www.adbadiseno.com/servicios/dtf-textil-cdmx",
     ogImageAssetId: "/images/svc3d-textil-1.jpg?v=3",
@@ -133,20 +151,31 @@ const RAW_SEO_PAGES: SeoPage[] = [
         answer:
           "No. Usamos tintas de alta cobertura y poliamida elástica de tacto suave que soporta decenas de lavadas en algodón, poliéster y mezclilla.",
       },
+      {
+        question: "¿Hacen medios tonos para DTF en playera negra?",
+        answer:
+          "Sí. Preparamos tramados de medios tonos profesionales para prenda oscura, logrando tacto más ligero, mejor respiración de la tela y acabado profesional.",
+      },
+      {
+        question: "¿Venden DTF por metro lineal o también la prenda terminada?",
+        answer:
+          "Ofrecemos ambos: metros de transfer DTF listos para planchar en tu taller o producción completa en playeras, sudaderas, gorras y mandiles en 24–48h.",
+      },
     ],
     generated: true,
   },
   {
     id: "seo-branding-cdmx",
     slug: "branding-cdmx",
-    title: "Diseño Gráfico y Logotipos CDMX | ADBA ad",
+    title: "Diseño Gráfico, Vectorización y Pre-Prensa | ADBA Diseño",
     description:
-      "Diseño de logotipos vectoriales modernos en CDMX (AI, PDF, SVG, PNG), Manual de Marca Pantone, tarjetas mate/brillo, papelería, volantes y redes sociales.",
-    h1: "Diseño Gráfico en CDMX: identidad lista para imprenta y pantallas",
+      "Diseño de logotipos vectoriales, vectorizaciones limpias, medios tonos DTF, separaciones de color y formaciones en Col. Obrera, CDMX.",
+    h1: "Diseño Gráfico en CDMX: identidad y pre-prensa lista para producir",
     city: "CDMX",
     keywords: [
       "diseño gráfico cdmx",
-      "diseño de logotipo cdmx",
+      "vectorización de logotipos cdmx",
+      "separación de color serigrafía cdmx",
       "tarjetas de presentación col obrera",
       "manual de marca pantone",
     ],
@@ -159,6 +188,16 @@ const RAW_SEO_PAGES: SeoPage[] = [
         question: "¿Qué archivos entregan con el diseño de logotipo?",
         answer:
           "Entregamos archivos vectoriales 100% editables (AI, PDF, SVG, EPS) más PNG transparente a 300 DPI listos para cualquier impresión o medio digital.",
+      },
+      {
+        question: "¿También hacen vectorizaciones, separaciones de color y formaciones?",
+        answer:
+          "Sí. Realizamos vectorizaciones limpias de logos pixelados, medios tonos para DTF en prenda oscura, separaciones/selecciones de color para serigrafía y formaciones listas para prensa.",
+      },
+      {
+        question: "¿Pueden diseñar e imprimir tarjetas y papelería en el mismo lugar?",
+        answer:
+          "Sí. Diseñamos e imprimimos directamente en nuestro taller de Col. Obrera con prensa Konica Minolta sin intermediarios ni errores de color.",
       },
     ],
     generated: true,
@@ -179,9 +218,19 @@ export function buildSeoJsonLd(page: SeoPage): Record<string, unknown> {
     "@graph": [
       {
         "@type": "LocalBusiness",
-        name: "ADBA ad - Arte Digital Impresión Digital y Pre-prensa",
-        url: "https://www.adbadiseno.com",
+        name: "ADBA Diseño — Arte Digital Impresión Digital y Pre-prensa",
+        url: "https://www.adbadiseno.com/",
         telephone: "+525583938608",
+        email: "artur@adbadiseno.com",
+        openingHours: "Mo-Fr 11:00-18:30",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "José T. Cuellar 79A Local H",
+          addressLocality: "Cuauhtémoc",
+          addressRegion: "Ciudad de México",
+          postalCode: "06800",
+          addressCountry: "MX",
+        },
         areaServed: page.city,
         description: page.description,
       },
@@ -192,7 +241,8 @@ export function buildSeoJsonLd(page: SeoPage): Record<string, unknown> {
         areaServed: page.city,
         provider: {
           "@type": "Organization",
-          name: "ADBA ad",
+          name: "ADBA Diseño",
+          url: "https://www.adbadiseno.com/",
         },
       },
       {

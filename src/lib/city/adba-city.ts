@@ -101,7 +101,7 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
         highlight: "Respuesta inmediata",
       },
     ],
-    seoTitle: "Páginas Web en México y SEO CDMX | ADBA ad",
+    seoTitle: "Páginas Web en México y SEO CDMX | ADBA Diseño",
     seoDescription:
       "5 Paquetes Oficiales de Páginas Web en México con Dominio, Hosting, SSL, WhatsApp y SEO en Google CDMX.",
   },
@@ -159,7 +159,7 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
         highlight: "Entrega rápida 24–48h",
       },
     ],
-    seoTitle: "Impresión Digital Konica CDMX 33–120 cm | ADBA ad",
+    seoTitle: "Impresión Digital Konica 33–120 cm CDMX | ADBA Diseño",
     seoDescription:
       "Impresión digital en prensa Konica Minolta de 33×48 cm hasta 33×120 cm a todo color en Col. Obrera, CDMX.",
   },
@@ -217,7 +217,7 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
         highlight: "Sin placas ni moldes",
       },
     ],
-    seoTitle: "DTF UV 3D en Termos, Tazas y Plumas CDMX | ADBA ad",
+    seoTitle: "DTF UV 3D en Termos y Tazas CDMX | ADBA Diseño",
     seoDescription:
       "Estampado DTF UV con barniz brillante relieve 3D en termos, tazas, plumas, vasos, madera y acrílico en Col. Obrera, CDMX.",
   },
@@ -275,7 +275,7 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
         highlight: "Flexible para tu volumen",
       },
     ],
-    seoTitle: "DTF Textil en Playeras, Sudaderas y Gorras CDMX | ADBA ad",
+    seoTitle: "DTF Textil Playeras y Gorras CDMX | ADBA Diseño",
     seoDescription:
       "DTF Textil elástico para prendas negras, blancas y de colores en CDMX. Venta por metro lineal o pieza maquilada.",
   },
@@ -333,7 +333,7 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
         highlight: "Publicidad coherente",
       },
     ],
-    seoTitle: "Diseño Gráfico, Logotipos y Tarjetas CDMX | ADBA ad",
+    seoTitle: "Diseño Gráfico, Logos y Pre-Prensa CDMX | ADBA Diseño",
     seoDescription:
       "Diseño de logotipos vectoriales, Manual de Marca con Pantone, tarjetas mate/brillo, volantes y redes en CDMX.",
   },
@@ -391,7 +391,7 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
         highlight: "Precios por volumen",
       },
     ],
-    seoTitle: "Artículos Promocionales Personalizados CDMX | ADBA ad",
+    seoTitle: "Artículos Promocionales CDMX | ADBA Diseño",
     seoDescription:
       "Termos de acero, tazas cerámicas y mágicas, libretas curpiel, plumas de aluminio, cilindros y USBs con tu logo en CDMX.",
   },
@@ -449,7 +449,7 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
         highlight: "Servicio rápido CDMX",
       },
     ],
-    seoTitle: "Soporte Técnico y Programas de Diseño CDMX | ADBA ad",
+    seoTitle: "Soporte Técnico PC y Programas CDMX | ADBA Diseño",
     seoDescription:
       "Instalación de programas de diseño, arquitectura y oficina, formateo, limpieza de virus y upgrade SSD/RAM en Col. Obrera, CDMX.",
   },
@@ -500,7 +500,7 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
         highlight: "Respuesta rápida",
       },
     ],
-    seoTitle: "Asesor de Proyectos y Diagnóstico | ADBA ad",
+    seoTitle: "Asesor de Proyectos y Cotización | ADBA Diseño",
     seoDescription:
       "Describe tu negocio y recibe una recomendación clara en diseño, DTF, promocionales y páginas web.",
   },

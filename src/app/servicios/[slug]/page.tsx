@@ -1,17 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CheckCircle2, MessageCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Clock, MapPin, MessageCircle, ShieldCheck } from "lucide-react";
 import { AdbaAssistant } from "@/components/AdbaAssistant";
 import { ExperienceShell } from "@/components/ExperienceShell";
 import { LeadFooter } from "@/components/LeadFooter";
 import { NavigationBar } from "@/components/NavigationBar";
 import { ParallaxHeroBanner } from "@/components/ParallaxHeroBanner";
+import { CITY_STATES, CityStateId } from "@/lib/city/adba-city";
 import {
   buildSeoJsonLd,
   getSeoPageBySlug,
   SEO_PAGES,
 } from "@/lib/runtime/seo-factory";
+
+const SLUG_TO_STATE: Record<string, CityStateId> = {
+  "diseno-web-cdmx": "web",
+  "impresion-digital-konica-cdmx": "impresion",
+  "dtf-uv-cdmx": "uv",
+  "dtf-textil-cdmx": "textil",
+  "branding-cdmx": "marca",
+};
 
 export function generateStaticParams() {
   return SEO_PAGES.map((page) => ({ slug: page.slug }));
@@ -24,7 +33,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const page = getSeoPageBySlug(slug);
-  if (!page) return { title: "ADBA ad" };
+  if (!page) return { title: "ADBA Diseño" };
 
   const canonical = page.canonicalUrl.endsWith("/")
     ? page.canonicalUrl
@@ -59,6 +68,9 @@ export default async function ProgrammaticSeoPage({
   const page = getSeoPageBySlug(slug);
   if (!page) notFound();
 
+  const stateId = SLUG_TO_STATE[page.slug] ?? "marca";
+  const linkedState = CITY_STATES[stateId];
+  const siblingPages = SEO_PAGES.filter((p) => p.slug !== page.slug);
   const jsonLd = buildSeoJsonLd(page);
 
   return (
@@ -70,42 +82,121 @@ export default async function ProgrammaticSeoPage({
       <NavigationBar />
 
       <main className="mx-auto max-w-7xl px-4 pb-20 pt-6 sm:px-6 lg:px-8">
-        <Link
-          href="/"
-          className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/18 bg-white/[0.08] px-4 py-2 text-xs font-medium text-white backdrop-blur-xl transition hover:bg-white/15"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          <span>Inicio</span>
-        </Link>
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 rounded-full border border-white/18 bg-white/[0.08] px-4 py-2 text-xs font-medium text-white backdrop-blur-xl transition hover:bg-white/15"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Inicio</span>
+          </Link>
+
+          <Link
+            href={`/estados/${stateId}/`}
+            className="inline-flex items-center gap-2 rounded-full border border-[#b026ff]/45 bg-[#b026ff]/15 px-4 py-2 text-xs font-semibold text-[#d896ff] transition hover:bg-[#b026ff]/25 hover:text-white"
+          >
+            <span>Ver galería y catálogo de {linkedState.name}</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
 
         <ParallaxHeroBanner
           compact
           image={page.ogImageAssetId}
           imageAlt={page.h1}
-          badge={`Servicio en ${page.city}`}
-          accentHex="#56b4e9"
-          glowRgba="rgba(86, 180, 233, 0.45)"
+          badge={`Servicio en Col. Obrera, ${page.city}`}
+          accentHex="#b026ff"
+          glowRgba="rgba(176, 38, 255, 0.42)"
           title={page.h1}
           subtitle={page.description}
           actions={
-            <a
-              href={`https://wa.me/525583938608?text=${encodeURIComponent(
-                `Hola ADBA ad! Quiero cotizar ${page.h1}.`
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-xs font-bold text-[#042411] shadow-lg transition hover:brightness-110 sm:text-sm"
-            >
-              <MessageCircle className="h-4 w-4" />
-              <span>Cotizar por WhatsApp</span>
-            </a>
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={`https://wa.me/525583938608?text=${encodeURIComponent(
+                  `Hola ADBA Diseño! Quiero cotizar ${page.h1}.`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-xs font-bold text-[#042411] shadow-lg transition hover:brightness-110 sm:text-sm"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span>Cotizar por WhatsApp</span>
+              </a>
+              <Link
+                href={`/estados/${stateId}/`}
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-5 py-3 text-xs font-semibold text-white transition hover:border-[#00e5ff] hover:bg-white/[0.12] sm:text-sm"
+              >
+                <span>Ver ejemplos y detalles</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           }
         />
+
+        {/* Detailed Service Offerings & Technical Highlights (Eliminates thin content) */}
+        <section className="mt-14">
+          <h2 className="font-display text-2xl font-semibold text-white">
+            Qué incluye nuestro servicio de {linkedState.name} en {page.city}
+          </h2>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#a9a2aa]">
+            {linkedState.heroSubtitle} Atendemos pedidos locales en{" "}
+            <strong className="text-white">
+              Col. Obrera, Algarín, Doctores, Centro Histórico, Roma, Condesa y Alcaldía Cuauhtémoc
+            </strong>
+            , además de envíos seguros por paquetería a toda la República Mexicana.
+          </p>
+
+          <div className="mt-6 grid gap-5 md:grid-cols-3">
+            {linkedState.realOfferings.map((item) => (
+              <article
+                key={item.id}
+                className="rounded-2xl border border-white/10 bg-[#0d0b14]/90 p-5 shadow-lg"
+              >
+                <span className="font-mono-tech inline-block rounded-full border border-[#b026ff]/40 bg-[#b026ff]/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#d896ff]">
+                  {item.highlight}
+                </span>
+                <h3 className="mt-3 text-base font-bold text-white">{item.title}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-[#a9a2aa]">{item.summary}</p>
+              </article>
+            ))}
+          </div>
+
+          {/* Local Workshop Trust Strip */}
+          <div className="mt-6 grid gap-4 rounded-2xl border border-white/10 bg-[#0d0b14]/80 p-5 sm:grid-cols-3">
+            <div className="flex items-start gap-2.5 text-xs">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#c864ff]" />
+              <div>
+                <p className="font-bold text-white">Taller propio en Col. Obrera</p>
+                <p className="mt-0.5 text-[#a9a2aa]">
+                  José T. Cuellar 79A Local H, Col. Obrera, Cuauhtémoc, 06800, CDMX.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-2.5 text-xs">
+              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#00e5ff]" />
+              <div>
+                <p className="font-bold text-white">Entregas ágiles 24–48 h</p>
+                <p className="mt-0.5 text-[#a9a2aa]">
+                  Atención directa Lun a Vie de 11:00 am a 6:30 pm · WhatsApp 55 8393 8608.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-2.5 text-xs">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#ff6700]" />
+              <div>
+                <p className="font-bold text-white">Pre-prensa y facturación MXN</p>
+                <p className="mt-0.5 text-[#a9a2aa]">
+                  Revisamos tus archivos antes de producir; precios transparentes (+ IVA).
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* FAQ Section */}
         <section className="mt-14">
           <h2 className="font-display text-2xl font-semibold text-white">
-            Preguntas frecuentes ({page.city})
+            Preguntas frecuentes de {linkedState.name} ({page.city})
           </h2>
           <div className="mt-5 grid gap-5 md:grid-cols-2">
             {page.faqs.map((faq) => (
@@ -113,19 +204,42 @@ export default async function ProgrammaticSeoPage({
                 key={faq.question}
                 style={
                   {
-                    "--card-glow": "rgba(86, 180, 233, 0.35)",
+                    "--card-glow": "rgba(176, 38, 255, 0.35)",
                   } as React.CSSProperties
                 }
                 className="apple-glass rounded-2xl p-5"
               >
                 <h3 className="flex items-start gap-2.5 text-sm font-semibold text-white">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#56b4e9]" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#00e5ff]" />
                   <span>{faq.question}</span>
                 </h3>
                 <p className="mt-2.5 text-xs leading-relaxed text-white/75">
                   {faq.answer}
                 </p>
               </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Internal Cross-Links to Other CDMX Services */}
+        <section className="mt-14 border-t border-white/10 pt-10">
+          <h2 className="font-display text-xl font-semibold text-white">
+            Otros servicios de ADBA Diseño en Col. Obrera, CDMX
+          </h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {siblingPages.map((sib) => (
+              <Link
+                key={sib.slug}
+                href={`/servicios/${sib.slug}/`}
+                className="group rounded-2xl border border-white/10 bg-[#0d0b14]/85 p-4 transition hover:border-[#b026ff]/60 hover:bg-[#141020]"
+              >
+                <p className="text-xs font-bold text-white group-hover:text-[#d896ff]">
+                  {sib.title.replace(" | ADBA Diseño", "")}
+                </p>
+                <p className="mt-1.5 line-clamp-2 text-[11px] leading-relaxed text-[#a9a2aa]">
+                  {sib.description}
+                </p>
+              </Link>
             ))}
           </div>
         </section>

@@ -48,12 +48,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.75,
     },
     {
-      url: `${BASE_URL}/acerca/`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.75,
-    },
-    {
       url: `${BASE_URL}/contacto/`,
       lastModified: now,
       changeFrequency: "monthly",
