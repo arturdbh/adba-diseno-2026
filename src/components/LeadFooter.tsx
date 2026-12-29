@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
 import { LiveText } from "@/context/SiteContentProvider";
+import { PwaInstallButton } from "@/components/MobileAppShell";
 import { trackAdbaEvent } from "@/lib/analytics-client";
 import { useScrolled } from "@/lib/editorial-hooks";
 
@@ -151,6 +152,8 @@ export function LeadFooter() {
               </svg>
               <span>TikTok</span>
             </a>
+
+            <PwaInstallButton />
           </div>
         </div>
 
