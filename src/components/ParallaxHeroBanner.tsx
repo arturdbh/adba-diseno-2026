@@ -3,6 +3,7 @@
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Icon3D, Icon3DName, Icon3DVariant } from "@/components/Icon3D";
+import { LiveCharacter3D } from "@/components/LiveCharacter3D";
 
 /* ============================================================
    PARALLAX HERO BANNER — ESCENARIO ARTSTOCK CON CERO TRASLAPE
@@ -223,12 +224,11 @@ export function ParallaxHeroBanner({
             >
               <div className="as-svc-panel" aria-hidden="true" />
               <div className="as-svc-char">
-                <img
+                <LiveCharacter3D
                   src={characterImage}
                   alt={characterAlt ?? imageAlt}
-                  width={650}
-                  height={850}
-                  decoding="async"
+                  eager
+                  active
                 />
               </div>
             </div>

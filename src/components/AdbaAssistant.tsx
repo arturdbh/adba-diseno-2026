@@ -84,13 +84,19 @@ export function AdbaAssistant() {
   const loadedRef = useRef(false);
   const chatEndRef = useRef<HTMLDivElement | null>(null);
 
-  // Sync navbar "Asesoría" button with this single Assistant drawer
+  // Sync navbar "Asesoría" button & mobile bottom app bar "Asesor" tab with this Assistant drawer
   useEffect(() => {
     if (agentOpen) {
       setOpen(true);
       closeAgentModal();
     }
   }, [agentOpen, closeAgentModal]);
+
+  useEffect(() => {
+    const onToggle = () => setOpen((v) => !v);
+    window.addEventListener("adba:toggle-assistant", onToggle);
+    return () => window.removeEventListener("adba:toggle-assistant", onToggle);
+  }, []);
 
   // Fetch live prices & admin-controlled assistant config on first open
   useEffect(() => {
@@ -218,7 +224,7 @@ export function AdbaAssistant() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls="adba-assistant-dialog"
-        className="fixed bottom-4 right-4 z-[65] flex items-center gap-2.5 rounded-2xl border border-[#b026ff]/45 bg-[#0d0b14] px-4 py-2.5 text-xs font-semibold text-[#f3eff2] shadow-[0_18px_50px_rgba(0,0,0,0.92),0_0_32px_-10px_rgba(176,38,255,0.55)] transition hover:scale-[1.03] hover:border-[#c864ff] sm:bottom-6 sm:right-5 sm:py-3"
+        className="fixed bottom-4 right-4 z-[65] hidden items-center gap-2.5 rounded-2xl border border-[#b026ff]/45 bg-[#0d0b14] px-4 py-2.5 text-xs font-semibold text-[#f3eff2] shadow-[0_18px_50px_rgba(0,0,0,0.92),0_0_32px_-10px_rgba(176,38,255,0.55)] transition hover:scale-[1.03] hover:border-[#c864ff] md:bottom-6 md:right-5 md:flex md:py-3"
       >
         <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#b026ff] text-white shadow-[0_6px_18px_-4px_rgba(176,38,255,0.75)]">
           {open ? <X className="h-4 w-4" /> : <Compass className="h-4 w-4" />}
@@ -244,7 +250,7 @@ export function AdbaAssistant() {
             initial={{ opacity: 0, y: 20, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
-            className="fixed bottom-20 right-4 z-[65] flex h-[min(520px,calc(100dvh-6rem))] max-h-[calc(100dvh-6rem)] w-[calc(100vw-2rem)] max-w-md flex-col overflow-hidden rounded-3xl border border-[#b026ff]/35 bg-[#000000] shadow-[0_32px_95px_rgba(0,0,0,0.98),0_0_50px_-20px_rgba(176,38,255,0.45)] sm:bottom-24 sm:right-6"
+            className="fixed bottom-[82px] right-3 z-[65] flex h-[min(520px,calc(100dvh-7.5rem))] max-h-[calc(100dvh-7.5rem)] w-[calc(100vw-1.5rem)] max-w-md flex-col overflow-hidden rounded-3xl border border-[#b026ff]/35 bg-[#000000] shadow-[0_32px_95px_rgba(0,0,0,0.98),0_0_50px_-20px_rgba(176,38,255,0.45)] md:bottom-24 md:right-6 md:w-[calc(100vw-2rem)]"
           >
             {/* Header */}
             <div className="border-b border-white/10 bg-[#0d0b14] p-4">

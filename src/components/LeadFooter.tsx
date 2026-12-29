@@ -26,7 +26,7 @@ export function LeadFooter() {
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         aria-label="Volver al inicio"
-        className={`fixed bottom-5 left-5 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#0d0b14] text-white shadow-lg transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#b026ff] hover:bg-[#b026ff] ${
+        className={`fixed bottom-[86px] left-4 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#0d0b14] text-white shadow-lg transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#b026ff] hover:bg-[#b026ff] md:bottom-5 md:left-5 ${
           showBackToTop
             ? "translate-y-0 opacity-100"
             : "pointer-events-none translate-y-4 opacity-0"
@@ -198,7 +198,7 @@ export function LeadFooter() {
         </AnimatePresence>
 
         {/* Institutional Links & Bottom Copyright Line */}
-        <div className="mt-8 border-t border-white/[0.08] pt-6 text-center text-xs text-[#a9a2aa]">
+        <div className="mt-8 border-t border-white/[0.08] pb-20 pt-6 text-center text-xs text-[#a9a2aa] md:pb-0">
           <nav
             aria-label="Enlaces institucionales y legales"
             className="mb-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-[#a9a2aa]"
@@ -215,12 +215,6 @@ export function LeadFooter() {
             <Link href="/aviso-legal/" className="transition hover:text-white hover:underline">
               Aviso legal
             </Link>
-            <a
-              href="/llms.txt"
-              className="font-mono-tech text-[11px] text-[#a9a2aa]/80 transition hover:text-[#00e5ff]"
-            >
-              llms.txt
-            </a>
           </nav>
           <LiveText
             id="footer.copyright"

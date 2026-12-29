@@ -101,7 +101,7 @@ export function LivePromoBanner() {
   // 1. FLOATING BOTTOM POSITION (left side so it never overlaps Assistant on right)
   if (position === "floating_bottom") {
     return (
-      <div className="fixed bottom-5 left-4 z-40 max-w-[calc(100vw-2rem)] sm:max-w-sm">
+      <div className="fixed bottom-[86px] left-3 z-40 max-w-[calc(100vw-1.5rem)] md:bottom-5 md:left-4 md:max-w-sm">
         <div
           style={{
             background: palette.bg,

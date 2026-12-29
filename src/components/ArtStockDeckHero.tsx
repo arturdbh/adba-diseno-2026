@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, ChevronRight, MessageCircle, Pause, Play } from "lucide-react";
 import { Magnetic } from "@/components/editorial/MagneticButton";
+import { LiveCharacter3D } from "@/components/LiveCharacter3D";
 import { useExperience } from "@/context/ExperienceProvider";
 import { LiveText } from "@/context/SiteContentProvider";
 
@@ -46,8 +47,8 @@ const DECK_CARDS: DeckCardItem[] = [
     tagline: "Konica 33–120 cm",
     ctaLabel: "Ir a Impresión Digital",
     href: "/estados/impresion",
-    image: "/images/char-impresion.png?v=3",
-    alt: "Personaje 3D sacando impresiones a todo color de prensa digital Konica Minolta",
+    image: "/images/char-impresion.png?v=4",
+    alt: "Especialista 3D de impresión sosteniendo pruebas a todo color y abanico Pantone CMYK",
     tinteRgb: "255 103 0",
   },
   {
@@ -57,8 +58,8 @@ const DECK_CARDS: DeckCardItem[] = [
     tagline: "Logos e Identidad",
     ctaLabel: "Ir a Diseño Gráfico",
     href: "/estados/marca",
-    image: "/images/char-diseno.png?v=3",
-    alt: "Personaje 3D de diseñador gráfico con tableta digital y lápiz óptico",
+    image: "/images/char-diseno.png?v=4",
+    alt: "Diseñador gráfico 3D de ADBA Diseño con tableta digital y lápiz óptico neón",
     tinteRgb: "176 38 255",
   },
   {
@@ -68,8 +69,8 @@ const DECK_CARDS: DeckCardItem[] = [
     tagline: "5 Paquetes · Demos",
     ctaLabel: "Ir a Páginas Web",
     href: "/estados/web",
-    image: "/images/char-web.png?v=3",
-    alt: "Personaje 3D de diseñador web con lentes y laptop mostrando diseño UI",
+    image: "/images/char-web.png?v=4",
+    alt: "Diseñadora web 3D con lentes y laptop mostrando interfaces digitales modernas",
     tinteRgb: "0 229 255",
   },
   {
@@ -79,8 +80,8 @@ const DECK_CARDS: DeckCardItem[] = [
     tagline: "Termos y Rígidos 3D",
     ctaLabel: "Ir a DTF UV 3D",
     href: "/estados/uv",
-    image: "/images/char-uv.png?v=3",
-    alt: "Personaje 3D sosteniendo un termo negro con logotipo DTF UV en relieve 3D",
+    image: "/images/char-uv.png?v=4",
+    alt: "Especialista 3D con barba sosteniendo un termo negro con logotipo DTF UV en relieve 3D",
     tinteRgb: "176 38 255",
   },
   {
@@ -90,8 +91,8 @@ const DECK_CARDS: DeckCardItem[] = [
     tagline: "Playeras y Gorras",
     ctaLabel: "Ir a DTF Textil",
     href: "/estados/textil",
-    image: "/images/char-textil.png?v=3",
-    alt: "Personaje 3D sosteniendo una playera negra con estampado DTF Textil a todo color",
+    image: "/images/char-textil.png?v=4",
+    alt: "Creadora 3D urbana sosteniendo una playera negra con estampado DTF Textil fénix a todo color",
     tinteRgb: "255 103 0",
   },
 ];
@@ -237,13 +238,13 @@ export function ArtStockDeckHero() {
                       >
                         <span className="as-pj-panel" aria-hidden="true" />
                         <span className="as-pj-img">
-                          <img
+                          <LiveCharacter3D
                             src={card.image}
                             alt={card.alt}
-                            width={650}
-                            height={850}
-                            loading={isCenter ? "eager" : "lazy"}
-                            decoding="async"
+                            characterId={card.id}
+                            eager={isCenter}
+                            active={isCenter}
+                            paused={paused}
                           />
                         </span>
                         <div className="as-pj-tx">

@@ -553,7 +553,10 @@
 
 .as-deck.is-paused .as-float,
 .as-deck.is-paused .as-card-sheen::after,
-.as-deck.is-paused .as-pj-img img {
+.as-deck.is-paused .as-pj-img .as-live-char,
+.as-live-char.is-paused,
+.as-live-char.is-paused .as-prop-spark,
+.as-live-char.is-paused .as-prop-glow {
   animation-play-state: paused !important;
 }
 
@@ -645,23 +648,49 @@
   justify-content: center;
 }
 
-.as-pj-img img {
+.as-pj-img .as-live-char {
+  position: relative;
+  display: inline-block;
   width: 104%;
   max-width: none;
-  height: auto;
   max-height: 112%;
-  object-fit: contain;
-  object-position: 50% 100%;
   transform-origin: 50% 100%;
   transition: transform 0.85s var(--as-ease-spring);
   filter: drop-shadow(0 -8px 20px rgb(var(--tinte) / 0.32));
+  will-change: transform;
 }
 
-.as-s3 .as-card.as-pj .as-pj-img img {
+.as-pj-img .as-live-base,
+.as-svc-char .as-live-base {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+.as-live-blink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  opacity: 0;
+  transition: opacity 42ms linear;
+  pointer-events: none;
+}
+
+.as-live-blink.is-closed {
+  opacity: 1;
+}
+
+.as-s3 .as-card.as-pj .as-pj-img .as-live-char {
   transform: translateY(-4%) scale(1.05);
 }
 
-.as-slot:hover .as-card.as-pj .as-pj-img img {
+.as-slot:hover .as-card.as-pj .as-pj-img .as-live-char {
   transform: translateY(-7%) scale(1.08);
 }
 
@@ -948,39 +977,154 @@
   pointer-events: none;
 }
 
-.as-svc-char img {
+.as-svc-char .as-live-char {
+  position: relative;
+  display: inline-block;
   width: 102%;
   max-width: none;
-  height: auto;
   max-height: 108%;
-  object-fit: contain;
-  object-position: 50% 100%;
   transform-origin: 50% 92%;
   filter: drop-shadow(0 -10px 26px rgb(var(--tinte, 176 38 255) / 0.4));
   animation: as-char-alive 6.4s ease-in-out infinite;
+  will-change: transform;
 }
 
 /* Expressive 3D Look-Around + Gentle Lean + Breathing + Micro-Greeting Nod */
 @keyframes as-char-alive {
   0% {
-    transform: perspective(750px) translateY(0px) rotateY(-7deg) rotateZ(-1.8deg) scale(1);
+    transform: perspective(750px) translateY(0px) rotateY(-5deg) rotateZ(-1.2deg) scale(1);
   }
   25% {
-    transform: perspective(750px) translateY(-10px) rotateY(4deg) rotateZ(1.4deg) scale(1.03);
+    transform: perspective(750px) translateY(-7px) rotateY(4deg) rotateZ(1.1deg) scale(1.025);
   }
   50% {
-    transform: perspective(750px) translateY(-5px) rotateY(8deg) rotateZ(2deg) scale(1.02);
+    transform: perspective(750px) translateY(-3px) rotateY(6deg) rotateZ(1.4deg) scale(1.015);
   }
   75% {
-    transform: perspective(750px) translateY(-12px) rotateY(-4deg) rotateZ(-1.4deg) scale(1.035);
+    transform: perspective(750px) translateY(-9px) rotateY(-3deg) rotateZ(-1deg) scale(1.03);
   }
   100% {
-    transform: perspective(750px) translateY(0px) rotateY(-7deg) rotateZ(-1.8deg) scale(1);
+    transform: perspective(750px) translateY(0px) rotateY(-5deg) rotateZ(-1.2deg) scale(1);
   }
 }
 
-.as-s3 .as-card.as-pj .as-pj-img img {
-  animation: as-char-alive 7.2s ease-in-out infinite;
+/* Individual organic personality motion per hero character */
+@keyframes as-alive-impresion {
+  0%, 100% { transform: perspective(760px) translateY(-3%) rotateY(-5deg) rotateZ(-1.4deg) scale(1.04); }
+  35% { transform: perspective(760px) translateY(-6%) rotateY(6deg) rotateZ(1.8deg) scale(1.06); }
+  70% { transform: perspective(760px) translateY(-4.5%) rotateY(2deg) rotateZ(-0.6deg) scale(1.05); }
+}
+
+@keyframes as-alive-diseno {
+  0%, 100% { transform: perspective(760px) translateY(-3.5%) rotateY(4deg) rotateZ(1deg) scale(1.045); }
+  45% { transform: perspective(760px) translateY(-6.5%) rotateY(-6deg) rotateZ(-1.5deg) scale(1.065); }
+  75% { transform: perspective(760px) translateY(-4.5%) rotateY(-2deg) rotateZ(0.6deg) scale(1.05); }
+}
+
+@keyframes as-alive-web {
+  0%, 100% { transform: perspective(760px) translateY(-3.5%) rotateY(-4deg) rotateZ(-0.9deg) scale(1.045); }
+  40% { transform: perspective(760px) translateY(-6%) rotateY(5deg) rotateZ(1.3deg) scale(1.06); }
+  72% { transform: perspective(760px) translateY(-5%) rotateY(-1deg) rotateZ(-0.4deg) scale(1.055); }
+}
+
+@keyframes as-alive-uv {
+  0%, 100% { transform: perspective(760px) translateY(-3%) rotateY(5deg) rotateZ(1.2deg) scale(1.045); }
+  42% { transform: perspective(760px) translateY(-7%) rotateY(-5deg) rotateZ(-1.3deg) scale(1.065); }
+  76% { transform: perspective(760px) translateY(-4.5%) rotateY(2deg) rotateZ(0.5deg) scale(1.05); }
+}
+
+@keyframes as-alive-textil {
+  0%, 100% { transform: perspective(760px) translateY(-3%) rotateY(-4deg) rotateZ(-1.5deg) scale(1.045); }
+  32% { transform: perspective(760px) translateY(-6.5%) rotateY(5deg) rotateZ(1.6deg) scale(1.065); }
+  66% { transform: perspective(760px) translateY(-5%) rotateY(-3deg) rotateZ(-0.8deg) scale(1.055); }
+}
+
+.as-s3 .as-card.as-pj .as-pj-img .as-live-char.as-alive-impresion { animation: as-alive-impresion 6.6s ease-in-out infinite; }
+.as-s3 .as-card.as-pj .as-pj-img .as-live-char.as-alive-diseno { animation: as-alive-diseno 6.2s ease-in-out infinite; }
+.as-s3 .as-card.as-pj .as-pj-img .as-live-char.as-alive-web { animation: as-alive-web 6.8s ease-in-out infinite; }
+.as-s3 .as-card.as-pj .as-pj-img .as-live-char.as-alive-uv { animation: as-alive-uv 6.4s ease-in-out infinite; }
+.as-s3 .as-card.as-pj .as-pj-img .as-live-char.as-alive-textil { animation: as-alive-textil 5.9s ease-in-out infinite; }
+
+/* Localized animated studio sparks & gleams anchored to each character's tool */
+.as-prop-spark,
+.as-prop-glow {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 999px;
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.as-live-char.is-active .as-prop-spark,
+.as-live-char.is-active .as-prop-glow,
+.as-slot:hover .as-live-char .as-prop-spark,
+.as-slot:hover .as-live-char .as-prop-glow {
+  opacity: 1;
+}
+
+@keyframes as-prop-pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.75); opacity: 0.45; }
+  50% { transform: translate(-50%, -50%) scale(1.25); opacity: 0.95; }
+}
+
+@keyframes as-prop-sweep {
+  0%, 100% { transform: translate(-50%, -50%) rotate(-18deg) scale(0.9); opacity: 0.25; }
+  50% { transform: translate(-50%, -50%) rotate(14deg) scale(1.18); opacity: 0.78; }
+}
+
+.as-prop-diseno-nib {
+  left: 20%;
+  top: 70%;
+  width: 12%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(176, 38, 255, 0.85) 38%, rgba(0, 229, 255, 0) 75%);
+  animation: as-prop-pulse 2.2s ease-in-out infinite;
+}
+
+.as-prop-diseno-tablet {
+  left: 25%;
+  top: 78%;
+  width: 34%;
+  height: 16%;
+  background: radial-gradient(ellipse, rgba(0, 229, 255, 0.52) 0%, rgba(176, 38, 255, 0.28) 55%, transparent 78%);
+  animation: as-prop-sweep 3.4s ease-in-out infinite;
+}
+
+.as-prop-impresion-fan {
+  left: 74%;
+  top: 52%;
+  width: 34%;
+  height: 26%;
+  background: radial-gradient(ellipse, rgba(255, 208, 64, 0.42) 0%, rgba(255, 103, 0, 0.22) 55%, transparent 76%);
+  animation: as-prop-sweep 3.2s ease-in-out infinite;
+}
+
+.as-prop-web-laptop {
+  left: 76%;
+  top: 70%;
+  width: 34%;
+  height: 24%;
+  background: radial-gradient(ellipse, rgba(0, 229, 255, 0.48) 0%, rgba(176, 38, 255, 0.25) 55%, transparent 76%);
+  animation: as-prop-pulse 2.9s ease-in-out infinite;
+}
+
+.as-prop-uv-tumbler {
+  left: 80%;
+  top: 53%;
+  width: 24%;
+  height: 22%;
+  background: radial-gradient(ellipse, rgba(0, 229, 255, 0.65) 0%, rgba(176, 38, 255, 0.35) 48%, transparent 74%);
+  animation: as-prop-sweep 2.6s ease-in-out infinite;
+}
+
+.as-prop-textil-phoenix {
+  left: 50%;
+  top: 79%;
+  width: 44%;
+  height: 28%;
+  background: radial-gradient(ellipse, rgba(255, 103, 0, 0.42) 0%, rgba(176, 38, 255, 0.24) 55%, transparent 78%);
+  animation: as-prop-pulse 2.7s ease-in-out infinite;
 }
 
 @keyframes as-svc-card-float {

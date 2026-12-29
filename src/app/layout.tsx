@@ -1,22 +1,39 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { AnalyticsTracker } from "@/components/AnalyticsTracker";
+import { MobileAppShell } from "@/components/MobileAppShell";
 import { WebMcpRegistry } from "@/components/WebMcpRegistry";
 import { ExperienceProvider } from "@/context/ExperienceProvider";
 import { SiteContentProvider } from "@/context/SiteContentProvider";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  themeColor: "#0d0b14",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.adbadiseno.com"),
   title: "ADBA Diseño CDMX | Web, Impresión Konica, DTF y Promos",
   description:
     "Estudio en Col. Obrera, CDMX: Diseño Gráfico, Páginas Web, Impresión Konica Minolta 33–120 cm, DTF UV 3D, DTF Textil, Promocionales y Soporte PC.",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "ADBA Diseño",
+  },
   alternates: {
     canonical: "https://www.adbadiseno.com/",
   },
   icons: {
-    icon: "/images/adba-logo.png",
-    shortcut: "/images/adba-logo.png",
-    apple: "/images/adba-logo.png",
+    icon: [
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    shortcut: "/icons/icon-192.png",
+    apple: "/icons/apple-touch-icon.png",
   },
   keywords: [
     "paginas web mexico",
@@ -333,6 +350,7 @@ export default function RootLayout({
             <AnalyticsTracker />
             <WebMcpRegistry />
             {children}
+            <MobileAppShell />
           </ExperienceProvider>
         </SiteContentProvider>
       </body>
