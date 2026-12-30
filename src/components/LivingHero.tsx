@@ -266,10 +266,10 @@ export function LivingHero() {
                           transition: { duration: 0.25, ease: EASE },
                         }
                   }
-                  className="as-spotlight-card group flex h-full flex-col overflow-hidden rounded-[22px]"
+                  className="as-spotlight-card as-vision-card group flex h-full flex-col rounded-[22px]"
                 >
-                  {/* Clean Studio Photography */}
-                  <Link href={svc.href} className="block overflow-hidden">
+                  {/* Clean Studio Photography — Elevated Spatial Z-Plane */}
+                  <Link href={svc.href} className="as-z-mid block overflow-hidden rounded-t-[21px]">
                     <MediaFrame
                       src={svc.image}
                       alt={svc.title}
@@ -296,8 +296,8 @@ export function LivingHero() {
                     </MediaFrame>
                   </Link>
 
-                  {/* Clean Obsidian Body */}
-                  <div className="flex flex-1 flex-col justify-between p-5 pt-4">
+                  {/* Clean Obsidian Body — Elevated Foreground Plane */}
+                  <div className="as-z-front flex flex-1 flex-col justify-between p-5 pt-4">
                     <div>
                       <div className="flex items-baseline justify-between gap-2">
                         <span

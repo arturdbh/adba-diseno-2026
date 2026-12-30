@@ -123,13 +123,13 @@ export default function ContactoPage() {
               <MapPin className="h-4 w-4 text-[#7dd3fc]" />
               José T. Cuellar 79A Local H, Col. Obrera, Cuauhtémoc, C.P. 06800, Ciudad de México
             </p>
-            <div className="relative h-[300px] w-full overflow-hidden rounded-xl">
+            <div className="relative h-[300px] w-full overflow-hidden rounded-xl border border-[#c8e0f8]/16">
               <div
                 style={{
                   position: "absolute",
                   inset: 0,
                   filter:
-                    "invert(92%) hue-rotate(180deg) brightness(94%) contrast(92%) saturate(85%)",
+                    "invert(94%) hue-rotate(196deg) brightness(76%) contrast(108%) saturate(145%)",
                 }}
               >
                 <iframe
@@ -143,6 +143,15 @@ export default function ContactoPage() {
                   referrerPolicy="strict-origin-when-cross-origin"
                 />
               </div>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-xl"
+                style={{
+                  background:
+                    "radial-gradient(ellipse at center, transparent 58%, rgba(10, 16, 25, 0.52) 100%)",
+                  boxShadow: "inset 0 0 0 1px rgba(125, 211, 252, 0.14)",
+                }}
+              />
             </div>
           </div>
           </ParallaxCard>

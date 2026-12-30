@@ -98,9 +98,9 @@
 .apple-glass,
 .apple-card,
 .adba-glass {
-  background: rgba(22, 32, 46, 0.56);
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  background: rgba(22, 32, 46, 0.58);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
   border: 1px solid rgba(200, 224, 248, 0.14);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.15),
@@ -591,9 +591,9 @@
   border: 1px solid rgb(200 224 248 / 0.16);
   background:
     radial-gradient(110% 55% at 50% 0%, rgb(var(--tinte) / 0.08), transparent 60%),
-    rgba(22, 32, 46, 0.52);
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
+    rgba(22, 32, 46, 0.56);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.16),
     0 26px 56px -24px rgb(3 8 16 / 0.9);
@@ -642,7 +642,7 @@
   max-height: 112%;
   transform-origin: 50% 100%;
   transition: transform 0.85s var(--as-ease-spring);
-  filter: drop-shadow(0 -6px 14px rgb(var(--tinte) / 0.07));
+  filter: drop-shadow(0 12px 20px rgba(3, 8, 16, 0.55));
   will-change: transform;
 }
 
@@ -956,7 +956,7 @@
   max-width: none;
   max-height: 108%;
   transform-origin: 50% 92%;
-  filter: drop-shadow(0 -6px 14px rgb(var(--tinte, 125 211 252) / 0.07));
+  filter: drop-shadow(0 12px 20px rgba(3, 8, 16, 0.55));
   animation: as-char-alive 6.4s ease-in-out infinite;
   will-change: transform;
 }
@@ -1164,9 +1164,9 @@
    ============================================================ */
 .as-spotlight-card {
   position: relative;
-  background: rgba(22, 32, 46, 0.54);
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  background: rgba(22, 32, 46, 0.56);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
   border: 1px solid rgba(200, 224, 248, 0.14);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
@@ -1233,6 +1233,129 @@
 
 .as-intro-logo {
   animation: as-intro-logo 3.8s var(--as-ease-out) both;
+}
+
+/* ============================================================
+   ZERO-CPU ARCHITECTURAL STUDIO BACKDROP, BOKEH & GLASS STAGE
+   ============================================================ */
+.as-studio-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(200, 224, 248, 0.08) 1px, transparent 0),
+    linear-gradient(rgba(200, 224, 248, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200, 224, 248, 0.025) 1px, transparent 1px);
+  background-size: 28px 28px, 112px 112px, 112px 112px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 95%);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 95%);
+}
+
+.as-studio-beam {
+  background: radial-gradient(
+    ellipse 62% 52% at 62% 38%,
+    rgba(125, 211, 252, 0.14),
+    rgba(56, 130, 196, 0.06) 44%,
+    transparent 74%
+  );
+  transform: rotate(-16deg);
+}
+
+.as-bokeh {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  background: radial-gradient(circle at 35% 35%, rgba(186, 230, 253, 0.24), rgba(125, 211, 252, 0.04) 58%, transparent 74%);
+  animation: as-bokeh-drift 18s ease-in-out infinite alternate;
+}
+
+.as-bokeh-1 { top: 14%; right: 10%; width: 120px; height: 120px; filter: blur(18px); opacity: 0.42; animation-duration: 19s; }
+.as-bokeh-2 { top: 38%; left: 7%; width: 84px; height: 84px; filter: blur(14px); opacity: 0.34; animation-duration: 23s; animation-delay: -5s; }
+.as-bokeh-3 { top: 64%; right: 16%; width: 140px; height: 140px; filter: blur(24px); opacity: 0.32; animation-duration: 25s; animation-delay: -9s; }
+.as-bokeh-4 { top: 22%; left: 26%; width: 34px; height: 34px; filter: blur(4px); opacity: 0.38; animation-duration: 15s; animation-delay: -3s; }
+
+@keyframes as-bokeh-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(14px, -22px, 0) scale(1.08); }
+}
+
+/* Physical Frosted-Glass Perspective Stage beneath the 5 Hero 3D Characters */
+.as-glass-stage-wrap {
+  position: relative;
+  z-index: 1;
+  width: min(860px, 92%);
+  height: 76px;
+  margin: -34px auto 4px;
+  perspective: 720px;
+  pointer-events: none;
+}
+
+.as-glass-stage {
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  transform: rotateX(68deg);
+  transform-origin: 50% 40%;
+  background:
+    linear-gradient(180deg, rgba(186, 230, 253, 0.16) 0%, rgba(30, 48, 72, 0.34) 48%, rgba(15, 25, 40, 0.56) 100%);
+  border: 1px solid rgba(200, 224, 248, 0.24);
+  border-bottom: 3px solid rgba(186, 230, 253, 0.42);
+  box-shadow:
+    inset 0 2px 12px rgba(255, 255, 255, 0.14),
+    0 22px 44px -12px rgba(3, 8, 16, 0.92),
+    0 8px 26px -10px rgba(125, 211, 252, 0.22);
+}
+
+.as-glass-stage::after {
+  content: "";
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 16%;
+  height: 46%;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, rgba(125, 211, 252, 0.2), transparent 72%);
+  filter: blur(10px);
+}
+
+/* Apple VisionOS True Multi-Plane Spatial Z-Depth inside ParallaxCard */
+.as-vision-stage {
+  transform-style: preserve-3d;
+}
+
+.as-vision-card {
+  transform-style: preserve-3d;
+}
+
+.as-vision-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--g-on, 0);
+  background: radial-gradient(
+    280px circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 255, 255, 0.085),
+    rgba(125, 211, 252, 0.04) 38%,
+    transparent 68%
+  );
+  transition: opacity 0.35s ease;
+}
+
+.as-z-mid {
+  transform: translateZ(18px);
+}
+
+.as-z-front {
+  transform: translateZ(28px);
+}
+
+@keyframes as-artifact-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-9px); }
+}
+
+.as-artifact-float {
+  animation: as-artifact-float 6.2s ease-in-out infinite;
 }
 
 @keyframes as-intro-letter {

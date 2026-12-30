@@ -4,6 +4,7 @@ import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { CheckCircle2, Clock, FileCheck2, Sparkles } from "lucide-react";
 import { ScrollIlluminateText } from "@/components/ScrollIlluminateText";
+import { FloatingStudioArtifact } from "@/components/editorial/FloatingStudioArtifact";
 import { ParallaxCard } from "@/components/editorial/ParallaxCard";
 import { SplitText } from "@/components/editorial/SplitText";
 import { LiveText } from "@/context/SiteContentProvider";
@@ -98,23 +99,36 @@ export function HomeProcessSection() {
           ]}
         />
 
-        <div className="max-w-2xl">
-          <p className="as-kicker">
-            <LiveText
-              id="home.process.eyebrow"
-              fallback="Así de simple trabajamos"
-              label="Proceso · Etiqueta"
-            />
-          </p>
-          <div className="mt-2.5">
-            <SplitText
-              as="h2"
-              by="word"
-              each={0.045}
-              text="De tu idea al producto terminado en 3 pasos."
-              className="font-display text-2xl font-extrabold uppercase tracking-[-0.03em] text-[#f4f8fd] sm:text-3xl lg:text-[2.35rem]"
-            />
+        <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+          <div className="max-w-2xl">
+            <p className="as-kicker">
+              <LiveText
+                id="home.process.eyebrow"
+                fallback="Así de simple trabajamos"
+                label="Proceso · Etiqueta"
+              />
+            </p>
+            <div className="mt-2.5">
+              <SplitText
+                as="h2"
+                by="word"
+                each={0.045}
+                text="De tu idea al producto terminado en 3 pasos."
+                className="font-display text-2xl font-extrabold uppercase tracking-[-0.03em] text-[#f4f8fd] sm:text-3xl lg:text-[2.35rem]"
+              />
+            </div>
           </div>
+
+          {/* Photorealistic 3D Studio Render — DTF UV Matte-Obsidian Tumbler */}
+          <FloatingStudioArtifact
+            src="/images/prod3d-termo-uv.webp"
+            alt="Termo negro mate con emblema DTF UV relieve 3D producido en ADBA Diseño"
+            width={640}
+            height={763}
+            label="DTF UV · Relieve 3D Real"
+            className="mx-auto w-36 shrink-0 sm:w-44 md:mx-0 md:w-48"
+            travel={18}
+          />
         </div>
 
         <motion.div
@@ -134,16 +148,16 @@ export function HomeProcessSection() {
               variants={riseIn(reduce, 24, 0.8)}
               onPointerMove={handleStepMove}
               onPointerLeave={handleStepLeave}
-              className="as-spotlight-card relative h-full overflow-hidden rounded-[22px] p-7"
+              className="as-spotlight-card as-vision-card relative h-full rounded-[22px] p-7"
             >
               {/* Solid subtle accent top hairline */}
               <div
                 aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-[1.5px] bg-[#38bdf8]/50"
+                className="absolute inset-x-4 top-0 h-[1.5px] rounded-full bg-[#38bdf8]/50"
               />
 
-              <span className="as-step-num block">{step.num}</span>
-              <h3 className="font-display mt-4 text-xl font-bold tracking-[-0.02em] text-[#f4f8fd]">
+              <span className="as-step-num as-z-mid block">{step.num}</span>
+              <h3 className="font-display as-z-front mt-4 text-xl font-bold tracking-[-0.02em] text-[#f4f8fd]">
                 <LiveText
                   id={`home.process.step.${step.num}.title`}
                   fallback={step.title}

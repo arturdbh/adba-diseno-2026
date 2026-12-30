@@ -93,35 +93,35 @@ const SERVICE_CHARACTER_MAP: Record<
   }
 > = {
   marca: {
-    image: "/images/char-diseno.png?v=4",
+    image: "/images/char-diseno.png?v=6",
     alt: "Diseñador gráfico 3D de ADBA con tableta y lápiz digital",
     tintRgb: "125 211 252",
     bubble: "Vectores · Pantone",
     chip: "Identidad y Branding",
   },
   web: {
-    image: "/images/char-web.png?v=4",
+    image: "/images/char-web.png?v=6",
     alt: "Diseñadora web 3D de ADBA con laptop e interfaces digitales",
     tintRgb: "125 211 252",
     bubble: "5 Paquetes + IVA",
     chip: "Dominio y Hosting 1er Año",
   },
   impresion: {
-    image: "/images/char-impresion.png?v=4",
+    image: "/images/char-impresion.png?v=6",
     alt: "Especialista 3D de impresión sosteniendo pruebas a todo color y abanico Pantone CMYK",
     tintRgb: "125 211 252",
     bubble: "Konica 33–120 cm",
     chip: "Prensa Digital CMYK",
   },
   uv: {
-    image: "/images/char-uv.png?v=4",
+    image: "/images/char-uv.png?v=6",
     alt: "Especialista 3D sosteniendo un termo negro personalizado con DTF UV relieve 3D",
     tintRgb: "125 211 252",
     bubble: "Relieve 3D UV",
     chip: "Termos · Tazas · Rígidos",
   },
   textil: {
-    image: "/images/char-textil.png?v=4",
+    image: "/images/char-textil.png?v=6",
     alt: "Creadora 3D mostrando una playera negra con estampado DTF Textil HD",
     tintRgb: "125 211 252",
     bubble: "DTF Textil HD",
@@ -142,7 +142,7 @@ const SERVICE_CHARACTER_MAP: Record<
     chip: "Diagnóstico en Taller",
   },
   asesor: {
-    image: "/images/char-diseno.png?v=4",
+    image: "/images/char-diseno.png?v=6",
     alt: "Asesor digital 3D de ADBA Diseño",
     tintRgb: "125 211 252",
     bubble: "Precios al instante",

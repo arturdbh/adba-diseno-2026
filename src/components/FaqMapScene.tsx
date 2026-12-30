@@ -9,6 +9,7 @@ import {
   Phone,
 } from "lucide-react";
 import { LiveText } from "@/context/SiteContentProvider";
+import { FloatingStudioArtifact } from "@/components/editorial/FloatingStudioArtifact";
 import { ParallaxCard } from "@/components/editorial/ParallaxCard";
 
 /* ============================================================
@@ -107,11 +108,22 @@ export function FaqMapScene() {
               href="https://wa.me/525583938608?text=Hola%20ADBA%20ad%20%5BConsulta%20General%5D%20Tengo%20una%20pregunta%20sobre%20sus%20servicios."
               target="_blank"
               rel="noopener noreferrer"
-              className="as-btn-primary mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold text-white"
+              className="as-btn-primary mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold text-[#0a1019]"
             >
               <MessageCircle className="h-4 w-4" />
               <span>¿Otra duda? Escríbenos por WhatsApp</span>
             </a>
+
+            {/* Photorealistic 3D Spatial Glass Web Display Render */}
+            <FloatingStudioArtifact
+              src="/images/prod3d-web-glass.webp"
+              alt="Interfaz web espacial en cristal 3D diseñada por ADBA Diseño"
+              width={640}
+              height={538}
+              label="Diseño Web MX · Cristal Espacial"
+              className="mt-10 hidden w-64 lg:flex"
+              travel={16}
+            />
           </div>
 
           <div className="lg:col-span-7">
@@ -244,7 +256,7 @@ export function FaqMapScene() {
 
           <ParallaxCard distance={14}>
           <div className="apple-glass w-full rounded-[24px] p-2.5">
-            <div className="relative h-[280px] w-full overflow-hidden rounded-[18px] border border-white/10 bg-[#0a1019] sm:h-[330px]">
+            <div className="relative h-[280px] w-full overflow-hidden rounded-[18px] border border-[#c8e0f8]/16 bg-[#0a1019] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] sm:h-[330px]">
               <div
                 style={
                   mapMode === "dark"
@@ -254,13 +266,14 @@ export function FaqMapScene() {
                         width: "100%",
                         height: "100%",
                         filter:
-                          "invert(92%) hue-rotate(180deg) brightness(94%) contrast(92%) saturate(85%)",
+                          "invert(94%) hue-rotate(196deg) brightness(76%) contrast(108%) saturate(145%)",
                       }
                     : {
                         position: "absolute",
                         inset: 0,
                         width: "100%",
                         height: "100%",
+                        filter: "brightness(92%) contrast(106%) saturate(108%)",
                       }
                 }
               >
@@ -287,6 +300,18 @@ export function FaqMapScene() {
                   referrerPolicy="strict-origin-when-cross-origin"
                 />
               </div>
+              {/* Subtle Midnight-Slate & Glacier-Ice atmospheric frame blend */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-[18px]"
+                style={{
+                  background:
+                    mapMode === "dark"
+                      ? "radial-gradient(ellipse at center, transparent 58%, rgba(10, 16, 25, 0.52) 100%)"
+                      : "radial-gradient(ellipse at center, transparent 68%, rgba(10, 16, 25, 0.35) 100%)",
+                  boxShadow: "inset 0 0 0 1px rgba(125, 211, 252, 0.14)",
+                }}
+              />
             </div>
 
             <div className="mt-2.5 grid gap-2 sm:grid-cols-3">

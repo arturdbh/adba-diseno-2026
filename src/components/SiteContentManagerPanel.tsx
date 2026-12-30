@@ -120,8 +120,10 @@ export function SiteContentManagerPanel() {
     "banner" | "bug" | "card"
   >("banner");
   const [cintilloAccent, setCintilloAccent] = useState<
-    "spectrum" | "gold" | "cyan" | "magenta" | "emerald"
+    "spectrum" | "gold" | "cyan" | "magenta" | "emerald" | "custom"
   >("spectrum");
+  const [cintilloCustomBg, setCintilloCustomBg] = useState("#38bdf8");
+  const [cintilloCustomBtn, setCintilloCustomBtn] = useState("#f1f7ff");
   const [cintilloSaving, setCintilloSaving] = useState(false);
   const [cintilloMsg, setCintilloMsg] = useState<string | null>(null);
   const [cintilloErr, setCintilloErr] = useState<string | null>(null);
@@ -146,7 +148,9 @@ export function SiteContentManagerPanel() {
             ctaText?: string;
             position?: "top" | "hero_inline" | "floating_bottom";
             type?: "banner" | "bug" | "card";
-            accent?: "spectrum" | "gold" | "cyan" | "magenta" | "emerald";
+            accent?: "spectrum" | "gold" | "cyan" | "magenta" | "emerald" | "custom";
+            customBgColor?: string;
+            customButtonColor?: string;
           };
         };
       }) => {
@@ -161,6 +165,8 @@ export function SiteContentManagerPanel() {
             setCintilloShape(offer.type);
           }
           if (offer.accent) setCintilloAccent(offer.accent);
+          if (offer.customBgColor) setCintilloCustomBg(offer.customBgColor);
+          if (offer.customButtonColor) setCintilloCustomBtn(offer.customButtonColor);
         }
       })
       .catch(() => {});
@@ -209,6 +215,8 @@ export function SiteContentManagerPanel() {
             position: cintilloPosition,
             type: cintilloShape,
             accent: cintilloAccent,
+            customBgColor: cintilloCustomBg,
+            customButtonColor: cintilloCustomBtn,
           },
         }),
       });
@@ -345,7 +353,7 @@ export function SiteContentManagerPanel() {
           </div>
           <div>
             <label className="block text-[11px] font-medium text-white/75">
-              Texto del botón verde
+              Texto del botón
             </label>
             <input
               type="text"
@@ -424,10 +432,10 @@ export function SiteContentManagerPanel() {
             </div>
           </div>
 
-          {/* 5 Colores */}
+          {/* Colores + Selector Libre Personalizado */}
           <div>
             <label className="block text-[11px] font-semibold text-white/80">
-              Color / Estilo visual
+              Color del cintillo / cápsula (bug)
             </label>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
               {(
@@ -437,6 +445,7 @@ export function SiteContentManagerPanel() {
                   ["cyan", "Azul"],
                   ["magenta", "Rosa"],
                   ["emerald", "Verde"],
+                  ["custom", "Personalizado"],
                 ] as const
               ).map(([val, lbl]) => (
                 <button
@@ -454,6 +463,40 @@ export function SiteContentManagerPanel() {
               ))}
             </div>
           </div>
+
+          {cintilloAccent === "custom" ? (
+            <div className="grid gap-3 rounded-2xl border border-[#7dd3fc]/25 bg-[#0a1019]/75 p-4 sm:grid-cols-2 md:col-span-3">
+              <label className="flex items-center justify-between gap-3 text-xs text-white/85">
+                <span>Color de fondo / borde / ícono</span>
+                <span className="inline-flex items-center gap-2">
+                  <input
+                    type="color"
+                    value={cintilloCustomBg}
+                    onChange={(e) => setCintilloCustomBg(e.target.value)}
+                    className="h-8 w-10 cursor-pointer rounded-lg border border-white/20 bg-transparent"
+                  />
+                  <span className="font-mono-tech text-[11px] text-[#9aa9bc]">
+                    {cintilloCustomBg}
+                  </span>
+                </span>
+              </label>
+
+              <label className="flex items-center justify-between gap-3 text-xs text-white/85">
+                <span>Color del botón CTA</span>
+                <span className="inline-flex items-center gap-2">
+                  <input
+                    type="color"
+                    value={cintilloCustomBtn}
+                    onChange={(e) => setCintilloCustomBtn(e.target.value)}
+                    className="h-8 w-10 cursor-pointer rounded-lg border border-white/20 bg-transparent"
+                  />
+                  <span className="font-mono-tech text-[11px] text-[#9aa9bc]">
+                    {cintilloCustomBtn}
+                  </span>
+                </span>
+              </label>
+            </div>
+          ) : null}
         </div>
 
         {cintilloMsg ? (

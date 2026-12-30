@@ -47,7 +47,7 @@ const DECK_CARDS: DeckCardItem[] = [
     tagline: "Konica 33–120 cm",
     ctaLabel: "Ir a Impresión Digital",
     href: "/estados/impresion",
-    image: "/images/char-impresion.png?v=4",
+    image: "/images/char-impresion.png?v=6",
     alt: "Especialista 3D de impresión sosteniendo pruebas a todo color y abanico Pantone CMYK",
     tinteRgb: "125 211 252",
   },
@@ -58,7 +58,7 @@ const DECK_CARDS: DeckCardItem[] = [
     tagline: "Logos e Identidad",
     ctaLabel: "Ir a Diseño Gráfico",
     href: "/estados/marca",
-    image: "/images/char-diseno.png?v=4",
+    image: "/images/char-diseno.png?v=6",
     alt: "Diseñador gráfico 3D de ADBA Diseño con tableta digital y lápiz óptico neón",
     tinteRgb: "125 211 252",
   },
@@ -69,7 +69,7 @@ const DECK_CARDS: DeckCardItem[] = [
     tagline: "5 Paquetes · Demos",
     ctaLabel: "Ir a Páginas Web",
     href: "/estados/web",
-    image: "/images/char-web.png?v=4",
+    image: "/images/char-web.png?v=6",
     alt: "Diseñadora web 3D con lentes y laptop mostrando interfaces digitales modernas",
     tinteRgb: "125 211 252",
   },
@@ -80,7 +80,7 @@ const DECK_CARDS: DeckCardItem[] = [
     tagline: "Termos y Rígidos 3D",
     ctaLabel: "Ir a DTF UV 3D",
     href: "/estados/uv",
-    image: "/images/char-uv.png?v=4",
+    image: "/images/char-uv.png?v=6",
     alt: "Especialista 3D con barba sosteniendo un termo negro con logotipo DTF UV en relieve 3D",
     tinteRgb: "125 211 252",
   },
@@ -91,7 +91,7 @@ const DECK_CARDS: DeckCardItem[] = [
     tagline: "Playeras y Gorras",
     ctaLabel: "Ir a DTF Textil",
     href: "/estados/textil",
-    image: "/images/char-textil.png?v=4",
+    image: "/images/char-textil.png?v=6",
     alt: "Creadora 3D urbana sosteniendo una playera negra con estampado DTF Textil fénix a todo color",
     tinteRgb: "125 211 252",
   },
@@ -261,6 +261,11 @@ export function ArtStockDeckHero() {
           );
         })}
       </ul>
+
+      {/* Physical Frosted-Glass Studio Platform + Soft Reflection beneath the 5 Hero Characters */}
+      <div className="as-glass-stage-wrap" aria-hidden="true">
+        <div className="as-glass-stage" />
+      </div>
 
       {/* Active Card Quick Bar + Motion Toggle */}
       <div className="relative z-10 mt-2 flex flex-wrap items-center justify-center gap-2">

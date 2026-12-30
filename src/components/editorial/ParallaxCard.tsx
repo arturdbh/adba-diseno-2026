@@ -15,7 +15,7 @@ interface ParallaxCardProps {
   className?: string;
   /** Vertical scroll travel in pixels (positive drifts subtly upward on scroll, negative drifts slightly slower for layered depth). */
   distance?: number;
-  /** Optional multiplier for subtle in-place 3D hover tilt (default 1). */
+  /** Optional multiplier for Apple VisionOS in-place 3D hover tilt (default 1). */
   tiltIntensity?: number;
 }
 
@@ -24,21 +24,23 @@ function clamp(v: number, min: number, max: number) {
 }
 
 /**
- * Clean Glass Parallax Card:
- * - Zero magnetic/proximity pull (neighboring cards NEVER shift toward each other or crowd the grid).
- * - Subtle in-place 3D tilt strictly while hovering directly inside the card (zero X/Y drift, zero scale expansion).
- * - Gentle GPU-accelerated scroll depth parallax.
+ * Apple VisionOS / Apple TV+ Spatial 3D Card Wrapper:
+ * - Zero proximity pull: neighboring cards NEVER move toward each other or crowd the grid.
+ * - True multi-plane Z-depth (`transform-style: preserve-3d`) so inner elements with `.as-z-mid`
+ *   and `.as-z-front` physically separate in 3D space on direct hover, paired with a silky
+ *   specular glass glare (`--gx`, `--gy`).
+ * - Lightweight GPU scroll depth parallax (zero global window pointer listeners!).
  */
 export function ParallaxCard({
   children,
   className = "",
-  distance = 16,
+  distance = 14,
   tiltIntensity = 1,
 }: ParallaxCardProps) {
   const outerRef = useRef<HTMLDivElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
   const reduce = useReducedMotion() ?? false;
 
-  // Gentle scroll parallax on outer wrapper
   const { scrollYProgress } = useScroll({
     target: outerRef,
     offset: ["start end", "end start"],
@@ -46,30 +48,40 @@ export function ParallaxCard({
   const rawScrollY = useTransform(scrollYProgress, [0, 1], [distance, -distance]);
   const scrollY = useSpring(rawScrollY, { stiffness: 120, damping: 28, mass: 0.35 });
 
-  // Strict in-place 3D hover tilt (only fires when pointer is inside THIS card; zero lateral shift)
   const rawRotateX = useMotionValue(0);
   const rawRotateY = useMotionValue(0);
 
-  const springCfg = { stiffness: 220, damping: 26, mass: 0.4 };
+  const springCfg = { stiffness: 210, damping: 24, mass: 0.42 };
   const rotateX = useSpring(rawRotateX, springCfg);
   const rotateY = useSpring(rawRotateY, springCfg);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (reduce || e.pointerType === "touch") return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const nx = clamp(((e.clientX - rect.left) / rect.width - 0.5) * 2, -1, 1);
-    const ny = clamp(((e.clientY - rect.top) / rect.height - 0.5) * 2, -1, 1);
+    const el = stageRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const px = clamp((e.clientX - rect.left) / rect.width, 0, 1);
+    const py = clamp((e.clientY - rect.top) / rect.height, 0, 1);
+    const nx = (px - 0.5) * 2;
+    const ny = (py - 0.5) * 2;
 
-    const sizeScale = rect.width > 640 ? 0.32 : rect.width > 460 ? 0.6 : 1;
-    const maxDeg = 3.5 * sizeScale * tiltIntensity;
+    const sizeScale = rect.width > 640 ? 0.28 : rect.width > 460 ? 0.58 : 1;
+    const maxDeg = 4.6 * sizeScale * tiltIntensity;
 
     rawRotateY.set(nx * maxDeg);
     rawRotateX.set(-ny * maxDeg);
+    el.style.setProperty("--gx", `${(px * 100).toFixed(1)}%`);
+    el.style.setProperty("--gy", `${(py * 100).toFixed(1)}%`);
+    el.style.setProperty("--g-on", "1");
   };
 
   const handlePointerLeave = () => {
     rawRotateX.set(0);
     rawRotateY.set(0);
+    const el = stageRef.current;
+    if (el) {
+      el.style.setProperty("--g-on", "0");
+    }
   };
 
   if (reduce) {
@@ -77,20 +89,18 @@ export function ParallaxCard({
   }
 
   return (
-    <motion.div
-      ref={outerRef}
-      style={{ y: scrollY }}
-      className={`will-change-transform ${className}`}
-    >
+    <motion.div ref={outerRef} style={{ y: scrollY }} className={className}>
       <motion.div
+        ref={stageRef}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
         style={{
-          transformPerspective: 1000,
+          transformPerspective: 1050,
           rotateX,
           rotateY,
+          transformStyle: "preserve-3d",
         }}
-        className="h-full w-full will-change-transform"
+        className="as-vision-stage relative h-full w-full"
       >
         {children}
       </motion.div>
