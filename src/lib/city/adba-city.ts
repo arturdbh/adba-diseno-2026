@@ -133,7 +133,7 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
       {
         src: "/images/svc3d-impresion-3.jpg?v=3",
         title: "Pruebas de Color, Opalina y Etiquetas Adhesivas",
-        caption: "Control exacto de color desde 1 prueba hasta tirajes urgentes en 24–48h.",
+        caption: "Control exacto de color desde 1 prueba hasta tirajes urgentes en 24 horas hábiles.",
       },
     ],
     realOfferings: [
@@ -156,7 +156,7 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
         title: "Tirajes Cortos, Urgentes y Papelería Comercial",
         summary:
           "Tarjetas de presentación, volantes, folletos, dipticos, trípticos, catálogos y etiquetas listas sin esperar placas de offset.",
-        highlight: "Entrega rápida 24–48h",
+        highlight: "Entrega rápida 24 horas hábiles",
       },
     ],
     seoTitle: "Impresión Digital Konica 33–120 cm CDMX | ADBA Diseño",
@@ -191,7 +191,7 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
       {
         src: "/images/svc3d-uv-3.jpg?v=3",
         title: "Plumas Metálicas, Acrílico y Libretas Ejecutivas",
-        caption: "Planillas DTF UV listas para aplicar o artículos terminados en 24–48h.",
+        caption: "Planillas DTF UV listas para aplicar o artículos terminados en 24 horas hábiles.",
       },
     ],
     realOfferings: [
@@ -200,7 +200,7 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
         title: "DTF UV 3D en Termos, Tazas y Plumas",
         summary:
           "Se adhiere a metal, cristal, cerámica, madera y acrílico con barniz brillante de alto relieve.",
-        highlight: "Entrega 24–48h en Col. Obrera",
+        highlight: "Entrega 24 horas hábiles en Col. Obrera",
       },
       {
         id: "uv-resistencia",
@@ -265,7 +265,7 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
         title: "Sudaderas y Gorras con tu Marca",
         summary:
           "Uniformes duraderos para cafeterías, negocios y marcas propias de ropa.",
-        highlight: "Entrega 24–48h hábiles",
+        highlight: "Entrega 24 horas hábiles",
       },
       {
         id: "textil-metro",
@@ -381,7 +381,7 @@ export const CITY_STATES: Record<CityStateId, CityStateDefinition> = {
         title: "Tazas Cerámicas y Tazas Mágicas",
         summary:
           "Impresión vibrante ideal para oficinas, regalos corporativos y campañas de marca.",
-        highlight: "Entrega rápida 24–48h",
+        highlight: "Entrega rápida 24 horas hábiles",
       },
       {
         id: "promo-ejecutivo",

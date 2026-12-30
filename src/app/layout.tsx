@@ -154,7 +154,7 @@ const ADBA_STRUCTURED_GRAPH_JSONLD = {
       "@id": "https://www.adbadiseno.com/#localbusiness",
       name: "ADBA Diseño — Arte Digital Impresión Digital y Pre-prensa",
       description:
-        "Taller propio en Col. Obrera, CDMX: Diseño Gráfico, Páginas Web en México desde $3,500 + IVA, Impresión Digital Konica Minolta (33×48 hasta 33×120 cm), DTF UV 3D, DTF Textil HD, Promocionales y Soporte PC. Entregas regulares en 24–48 h.",
+        "Taller propio en Col. Obrera, CDMX: Diseño Gráfico, Páginas Web en México desde $3,500 + IVA, Impresión Digital Konica Minolta (33×48 hasta 33×120 cm), DTF UV 3D, DTF Textil HD, Promocionales y Soporte PC. Entregas regulares en 24 horas hábiles.",
       url: "https://www.adbadiseno.com/",
       logo: "https://www.adbadiseno.com/images/adba-logo.png",
       image: "https://www.adbadiseno.com/images/svc3d-web-1.jpg?v=3",
@@ -345,7 +345,7 @@ const ADBA_STRUCTURED_GRAPH_JSONLD = {
           name: "¿Cuánto tardan las entregas en ADBA Diseño?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Las entregas regulares de impresión digital Konica Minolta, DTF UV 3D, DTF Textil y promocionales son de 24 a 48 horas hábiles en Col. Obrera, CDMX. Las páginas web se entregan en 5 a 15 días hábiles según el paquete.",
+            text: "Las entregas regulares de impresión digital Konica Minolta, DTF UV 3D, DTF Textil y promocionales son de 24 horas hábiles en Col. Obrera, CDMX. Las páginas web se entregan en 5 a 15 días hábiles según el paquete.",
           },
         },
         {

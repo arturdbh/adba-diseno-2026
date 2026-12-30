@@ -22,7 +22,7 @@ const DEFAULT_WORLD_STATE: WorldState = WorldStateSchema.parse({
   featuredProjectId: "proj-nocturne-cafe",
   monthlyOffer: {
     id: "offer-ene-2027",
-    title: "Arranque 2027 · Paquetes Web desde $3,500 + IVA e Impresión 24–48 h",
+    title: "Arranque 2027 · Paquetes Web desde $3,500 + IVA e Impresión 24 horas hábiles",
     subtitle: "Col. Obrera, CDMX · Envíos a todo México · WhatsApp 55 8393 8608",
     type: "banner",
     position: "top",

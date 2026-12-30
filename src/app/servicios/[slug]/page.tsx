@@ -177,7 +177,7 @@ export default async function ProgrammaticSeoPage({
             <div className="flex items-start gap-2.5 text-xs">
               <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#00e5ff]" />
               <div>
-                <p className="font-bold text-white">Entregas ágiles 24–48 h</p>
+                <p className="font-bold text-white">Entregas ágiles 24 horas hábiles</p>
                 <p className="mt-0.5 text-[#9aa9bc]">
                   Atención directa Lun a Vie de 11:00 am a 6:30 pm · WhatsApp 55 8393 8608.
                 </p>

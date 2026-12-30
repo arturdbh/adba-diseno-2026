@@ -132,7 +132,7 @@ const SERVICE_CHARACTER_MAP: Record<
     alt: "Especialista 3D sosteniendo taza y libreta promocional personalizada",
     tintRgb: "125 211 252",
     bubble: "Con tu logotipo",
-    chip: "Entregas 24–48h CDMX",
+    chip: "Entregas 24 horas hábiles CDMX",
   },
   soporte: {
     image: "/images/char-soporte.png?v=3",
@@ -218,7 +218,7 @@ const SERVICE_SUMMARIES: Record<CityStateId, EditorialSummary> = {
       "Personalización con barniz brillante en relieve 3D resistente al agua, alcohol y uso diario.",
     paragraphs: [
       "El DTF UV revoluciona la personalización sobre objetos rígidos sin necesidad de calor, planchas ni placas costosas. Cada gráfico se imprime con tinta CMYK + base blanca + barniz UV curado que crea un relieve táctil elegante.",
-      "Se adhiere firmemente a termos de acero inoxidable, tazas cerámicas, vasos de cristal, plumas metálicas, placas de acrílico, madera y libretas, ofreciendo acabados corporativos listos en 24 a 48 horas.",
+      "Se adhiere firmemente a termos de acero inoxidable, tazas cerámicas, vasos de cristal, plumas metálicas, placas de acrílico, madera y libretas, ofreciendo acabados corporativos listos en 24 horas hábiles.",
     ],
     specs: [
       {
@@ -365,7 +365,7 @@ const SERVICE_SUMMARIES: Record<CityStateId, EditorialSummary> = {
         text: "Atención humana directa por WhatsApp (55 8393 8608) sin formularios eternos.",
       },
       {
-        title: "Entrega 24–48h",
+        title: "Entrega 24 horas hábiles",
         text: "Producción en taller propio con 50% de anticipo y 50% contra entrega.",
       },
       {
@@ -1068,7 +1068,7 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
               </h2>
             </div>
             <span className="text-xs text-white/60">
-              50% anticipo · Entrega regular 24–48h en Col. Obrera, CDMX
+              50% anticipo · Entrega regular 24 horas hábiles en Col. Obrera, CDMX
             </span>
           </div>
 

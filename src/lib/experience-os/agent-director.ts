@@ -21,7 +21,7 @@ export const AGENT_PROFILES: Record<AgentType, AgentProfile> = {
     name: "Asesor Comercial",
     role: "Precios · Paquetes · WhatsApp",
     accent: "#56b4e9",
-    specialty: "Precios, tiempos de entrega 24–48h, volúmenes y cotizaciones.",
+    specialty: "Precios, tiempos de entrega 24 horas hábiles, volúmenes y cotizaciones.",
   },
   [AgentType.CREATIVE]: {
     type: AgentType.CREATIVE,
@@ -117,15 +117,15 @@ export function generateAgentReply(
     case AgentType.TECHNICAL:
       if (/(uv|termo|vaso|taza|pluma|acrilico|acrílico)/.test(q)) {
         content =
-          "El DTF UV estampa tu logo con barniz brillante en relieve 3D sin calor ni planchado sobre termos de acero, tazas, vasos de cristal, plumas metálicas, madera y acrílico. Puedes subir tu logotipo y probarlo en vivo en nuestra página de DTF UV (entregas 24–48h en Col. Obrera).";
+          "El DTF UV estampa tu logo con barniz brillante en relieve 3D sin calor ni planchado sobre termos de acero, tazas, vasos de cristal, plumas metálicas, madera y acrílico. Puedes subir tu logotipo y probarlo en vivo en nuestra página de DTF UV (entregas 24 horas hábiles en Col. Obrera).";
         suggestedAction = { label: "Probar DTF UV", targetSection: "/estados/uv" };
       } else if (/(textil|playera|sudadera|gorra|mandil|tote|ropa|metro)/.test(q)) {
         content =
-          "Nuestro DTF Textil usa poliamida elástica de máxima durabilidad para playeras, gorras, mandiles, sudaderas y tote bags en negro, blanco y colores. No se agrieta ni despinta; disponible por metro lineal o prenda maquilada en 24–48h.";
+          "Nuestro DTF Textil usa poliamida elástica de máxima durabilidad para playeras, gorras, mandiles, sudaderas y tote bags en negro, blanco y colores. No se agrieta ni despinta; disponible por metro lineal o prenda maquilada en 24 horas hábiles.";
         suggestedAction = { label: "Probar DTF Textil", targetSection: "/estados/textil" };
       } else {
         content =
-          "En Impresión Digital contamos con prensa Konica Minolta a todo color desde carta y tabloide rebasado (33 × 48 cm) hasta formato panorámico largo de 33 × 120 cm en couché 150–300g, sulfatada, opalina y papel adhesivo. Recibimos vectores (AI, PDF, SVG) o PNG 300 DPI CMYK con entrega en 24–48h.";
+          "En Impresión Digital contamos con prensa Konica Minolta a todo color desde carta y tabloide rebasado (33 × 48 cm) hasta formato panorámico largo de 33 × 120 cm en couché 150–300g, sulfatada, opalina y papel adhesivo. Recibimos vectores (AI, PDF, SVG) o PNG 300 DPI CMYK con entrega en 24 horas hábiles.";
         suggestedAction = { label: "Ver Impresión Digital", targetSection: "/estados/impresion" };
       }
       break;

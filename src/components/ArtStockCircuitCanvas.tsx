@@ -64,6 +64,7 @@ export function ArtStockCircuitCanvas() {
     const build = () => {
       W = window.innerWidth;
       H = window.innerHeight;
+      if (W <= 0 || H <= 0) return;
       CX = Math.round(W / 2) + 0.5;
       CY = Math.round(H / 2) + 0.5;
       // DPR = 1 keeps GPU upload 4x lighter while thin 1px Tron lines stay razor-sharp
@@ -99,6 +100,7 @@ export function ArtStockCircuitCanvas() {
 
       pulses = [];
       nextSpawn = (window.performance ? performance.now() : 0) + 350;
+      if (W <= 0 || H <= 0 || base.width <= 0 || base.height <= 0) return;
       ctx.clearRect(0, 0, W, H);
       ctx.drawImage(base, 0, 0);
     };
@@ -166,6 +168,7 @@ export function ArtStockCircuitCanvas() {
       const dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
       last = now;
 
+      if (W <= 0 || H <= 0 || base.width <= 0 || base.height <= 0) return;
       ctx.clearRect(0, 0, W, H);
       ctx.drawImage(base, 0, 0);
 

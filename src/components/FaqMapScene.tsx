@@ -9,6 +9,7 @@ import {
   Phone,
 } from "lucide-react";
 import { LiveText } from "@/context/SiteContentProvider";
+import { AdbaStudioMap } from "@/components/AdbaStudioMap";
 import { FloatingStudioArtifact } from "@/components/editorial/FloatingStudioArtifact";
 import { ParallaxCard } from "@/components/editorial/ParallaxCard";
 
@@ -54,7 +55,7 @@ const ADBA_FAQS = [
     id: "faq-pagos",
     question: "¿Cuáles son los tiempos de entrega y forma de pago?",
     answer:
-      "La producción regular se entrega en 24 a 48 horas hábiles en nuestra planta de Col. Obrera, CDMX. Trabajamos con 50% de anticipo al autorizar tu diseño y 50% al entregar. Las cotizaciones tienen vigencia de 15 días naturales.",
+      "La producción regular se entrega en 24 horas hábiles en nuestra planta de Col. Obrera, CDMX. Trabajamos con 50% de anticipo al autorizar tu diseño y 50% al entregar. Las cotizaciones tienen vigencia de 15 días naturales.",
   },
 ];
 
@@ -256,63 +257,7 @@ export function FaqMapScene() {
 
           <ParallaxCard distance={14}>
           <div className="apple-glass w-full rounded-[24px] p-2.5">
-            <div className="relative h-[280px] w-full overflow-hidden rounded-[18px] border border-[#c8e0f8]/16 bg-[#0a1019] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] sm:h-[330px]">
-              <div
-                style={
-                  mapMode === "dark"
-                    ? {
-                        position: "absolute",
-                        inset: 0,
-                        width: "100%",
-                        height: "100%",
-                        filter:
-                          "invert(94%) hue-rotate(196deg) brightness(76%) contrast(108%) saturate(145%)",
-                      }
-                    : {
-                        position: "absolute",
-                        inset: 0,
-                        width: "100%",
-                        height: "100%",
-                        filter: "brightness(92%) contrast(106%) saturate(108%)",
-                      }
-                }
-              >
-                <iframe
-                  key={mapMode}
-                  title="Mapa de Arte Digital Impresión Digital y Pre-prensa Col. Obrera CDMX"
-                  src={
-                    mapMode === "dark"
-                      ? "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1881.47!2d-99.1418625!3d19.4149864!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1fedc7308c605%3A0x110c50c43fb7f163!2sArte%20Digital%20Impresi%C3%B3n%20Digital%20y%20Pre-prensa!5e0!3m2!1ses!2smx!4v1787556134761!5m2!1ses!2smx"
-                      : "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d940.735!2d-99.1418625!3d19.4149864!2m3!1f35!2f45!3f0!3m2!1i1024!2i768!4f35!3m3!1m2!1s0x85d1fedc7308c605%3A0x110c50c43fb7f163!2sArte%20Digital%20Impresi%C3%B3n%20Digital%20y%20Pre-prensa!5e1!3m2!1ses!2smx!4v1787556134761!5m2!1ses!2smx"
-                  }
-                  width="100%"
-                  height="100%"
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    width: "100%",
-                    height: "100%",
-                    border: 0,
-                    display: "block",
-                  }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                />
-              </div>
-              {/* Subtle Midnight-Slate & Glacier-Ice atmospheric frame blend */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 rounded-[18px]"
-                style={{
-                  background:
-                    mapMode === "dark"
-                      ? "radial-gradient(ellipse at center, transparent 58%, rgba(10, 16, 25, 0.52) 100%)"
-                      : "radial-gradient(ellipse at center, transparent 68%, rgba(10, 16, 25, 0.35) 100%)",
-                  boxShadow: "inset 0 0 0 1px rgba(125, 211, 252, 0.14)",
-                }}
-              />
-            </div>
+            <AdbaStudioMap mode={mapMode} heightClassName="h-[300px] sm:h-[360px]" />
 
             <div className="mt-2.5 grid gap-2 sm:grid-cols-3">
               <div className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#0a1019] px-3.5 py-2.5 text-xs text-[#f4f8fd]/85">

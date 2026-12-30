@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { trackAdbaEvent } from "@/lib/analytics-client";
+import { isSelfExcluded, trackAdbaEvent } from "@/lib/analytics-client";
 
 interface PublicAnalyticsConfig {
   enabled?: boolean;
@@ -70,6 +70,7 @@ export function AnalyticsTracker() {
   useEffect(() => {
     if (configLoadedRef.current) return;
     configLoadedRef.current = true;
+    if (isSelfExcluded()) return;
 
     fetch("/api/analytics?mode=config", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))

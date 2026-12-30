@@ -304,7 +304,7 @@ export function ArtStockDeckHero() {
       <div className="relative z-10 mx-auto mt-5 flex max-w-3xl flex-col items-center text-center">
         <p className="font-mono-tech inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-[10px] uppercase tracking-[0.14em] text-[#f4f8fd]">
           <span className="as-live-dot" aria-hidden="true" />
-          <span>Col. Obrera, CDMX · Taller propio · Entregas 24–48h</span>
+          <span>Col. Obrera, CDMX · Taller propio · Entregas 24 horas hábiles</span>
         </p>
 
         <h1 className="font-display mt-4 text-2xl font-extrabold uppercase leading-[1.02] tracking-[-0.03em] text-[#f4f8fd] sm:text-4xl lg:text-[2.95rem]">

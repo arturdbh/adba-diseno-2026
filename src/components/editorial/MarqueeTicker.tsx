@@ -14,7 +14,7 @@ const PRIMARY_ITEMS = [
 
 const SECONDARY_ITEMS = [
   "Col. Obrera · CDMX",
-  "Entregas 24–48h",
+  "Entregas 24 horas hábiles",
   "50% Anticipo · Factura CFDI",
   "Simuladores en Vivo",
   "5 Paquetes Web + IVA",

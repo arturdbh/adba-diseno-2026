@@ -23,7 +23,7 @@ const PILLARS = [
     desc: "Producimos directamente en Col. Obrera, CDMX con prensa digital Konica Minolta (hasta 33×120 cm), DTF UV 3D, DTF Textil HD y desarrollo web in-house.",
   },
   {
-    title: "Entregas regulares en 24–48 h",
+    title: "Entregas regulares en 24 horas hábiles",
     desc: "Sin filas ni esperas de placas de offset: imprimimos desde 1 prueba hasta tirajes completos con control de color y calidad profesional.",
   },
   {

@@ -37,7 +37,7 @@ export const DEFAULT_ASSISTANT_CONFIG: AssistantConfig = {
   hours: "Lunes a Viernes de 11:00 am a 6:30 pm.",
   address: "José T. Cuellar 79A Local H, Col. Obrera, 06800, CDMX.",
   depositPolicy: "50% de anticipo al autorizar tu diseño y 50% contra entrega.",
-  deliveryTime: "24 a 48 horas hábiles en producción regular.",
+  deliveryTime: "24 horas hábiles en producción regular.",
   fallbackMessage:
     "¡Con mucho gusto te ayudamos con ese proyecto! Como requiere revisar medidas o acabados especiales, dale clic aquí abajo y te atiendo personalmente en WhatsApp en unos minutos.",
   customRules: [
@@ -84,10 +84,280 @@ function formatMxn(amount: number): string {
 }
 
 /**
+ * Real Print-Shop Imposition / Nesting & Material Yield Calculator:
+ * Handles questions like:
+ * - "cuantas piezas de 5x5cm caben en 1 metro de dtf uv"
+ * - "cuantos stickers de 4x6 cm caben en medio metro de dtf uv"
+ * - "cuantas tarjetas de 9x5 caben en un tabloide"
+ * - "cuantos metros de dtf textil necesito para 120 logos de 10x10 cm"
+ */
+function tryImpositionCalculation(
+  message: string,
+  priceCatalog: PriceItem[],
+  config: AssistantConfig
+): SmartReplyResult | null {
+  const norm = normalize(message);
+
+  // Detect piece dimensions: e.g. "5x5cm", "5 x 5 cm", "50x50 mm", "9x5", "10.5 x 7.5 cm"
+  const dimMatch = norm.match(
+    /(\d+(?:\.\d+)?)\s*(cm|mm)?\s*[x×*]\s*(\d+(?:\.\d+)?)\s*(cm|mm)?/i
+  );
+  if (!dimMatch) return null;
+
+  const hasFitIntent =
+    /\b(caben|cabe|caber|entran|entra|piezas|pieza|stickers|sticker|etiquetas|etiqueta|logos|logo|tarjetas|tarjeta|volantes|volante|disenos|diseno|estampados|estampado|formacion|cabida|aprovechamiento|cuantos|cuantas|metro|metros|tabloide|tabloides|pliego|pliegos|hoja|hojas|carta|dtf|uv|textil|konica)\b/.test(
+      norm
+    );
+  if (!hasFitIntent) return null;
+
+  let pw = Number(dimMatch[1]);
+  let ph = Number(dimMatch[3]);
+  const unit = (dimMatch[4] || dimMatch[2] || "cm").toLowerCase();
+  if (!Number.isFinite(pw) || !Number.isFinite(ph) || pw <= 0 || ph <= 0) return null;
+
+  // Convert mm to cm when specified (or when someone writes e.g. 50x50 mm)
+  if (unit === "mm") {
+    pw = pw / 10;
+    ph = ph / 10;
+  }
+
+  // Ignore if the user literally typed the sheet/roll size itself ("33x48" or "33x120" or "58x100") without a piece size
+  if (
+    (Math.abs(pw - 33) < 0.5 && (Math.abs(ph - 48) < 0.5 || Math.abs(ph - 120) < 0.5)) ||
+    (Math.abs(pw - 58) < 1 && (Math.abs(ph - 100) < 1 || Math.abs(ph - 50) < 1))
+  ) {
+    return null;
+  }
+
+  interface SheetSpec {
+    label: string;
+    unitName: string;
+    unitPlural: string;
+    usableW: number;
+    usableH: number;
+    defaultGap: number;
+    category: PriceCategory;
+    priceKeyword: string;
+    isRoll: boolean;
+  }
+
+  let spec: SheetSpec;
+  if (/\b(dtf\s*uv|uv)\b/.test(norm)) {
+    spec = {
+      label: "DTF UV (rollo útil 58 × 100 cm por metro)",
+      unitName: "metro de DTF UV",
+      unitPlural: "metros de DTF UV",
+      usableW: 58,
+      usableH: 100,
+      defaultGap: 0.5,
+      category: "DTF UV",
+      priceKeyword: "metro",
+      isRoll: true,
+    };
+  } else if (/\b(dtf\s*textil|textil|dtf)\b/.test(norm)) {
+    spec = {
+      label: "DTF Textil (rollo útil 58 × 100 cm por metro)",
+      unitName: "metro de DTF Textil",
+      unitPlural: "metros de DTF Textil",
+      usableW: 58,
+      usableH: 100,
+      defaultGap: 1.0,
+      category: "DTF Textil",
+      priceKeyword: "metro",
+      isRoll: true,
+    };
+  } else if (/\b(120|panoramico|banner)\b/.test(norm)) {
+    spec = {
+      label: "Konica Minolta Panorámico 33 × 120 cm (área útil 31.5 × 118 cm)",
+      unitName: "pliego 33×120 cm",
+      unitPlural: "pliegos 33×120 cm",
+      usableW: 31.5,
+      usableH: 118,
+      defaultGap: 0.3,
+      category: "Impresión Digital",
+      priceKeyword: "120",
+      isRoll: false,
+    };
+  } else if (/\b(carta)\b/.test(norm)) {
+    spec = {
+      label: "Impresión Carta 21.5 × 28 cm (área útil 20 × 26.5 cm)",
+      unitName: "hoja carta",
+      unitPlural: "hojas carta",
+      usableW: 20,
+      usableH: 26.5,
+      defaultGap: 0.3,
+      category: "Impresión Digital",
+      priceKeyword: "carta",
+      isRoll: false,
+    };
+  } else {
+    spec = {
+      label: "Tabloide Rebasado Konica 33 × 48 cm (área útil 31.5 × 46.5 cm)",
+      unitName: "tabloide 33×48 cm",
+      unitPlural: "tabloides 33×48 cm",
+      usableW: 31.5,
+      usableH: 46.5,
+      defaultGap: 0.3,
+      category: "Impresión Digital",
+      priceKeyword: "tabloide",
+      isRoll: false,
+    };
+  }
+
+  // Helper to compute best orientation (normal vs rotated 90°)
+  const calcBestFit = (sheetW: number, sheetH: number, gap: number) => {
+    const c1 = Math.floor((sheetW + gap) / (pw + gap));
+    const r1 = Math.floor((sheetH + gap) / (ph + gap));
+    const n1 = Math.max(0, c1) * Math.max(0, r1);
+
+    const c2 = Math.floor((sheetW + gap) / (ph + gap));
+    const r2 = Math.floor((sheetH + gap) / (pw + gap));
+    const n2 = Math.max(0, c2) * Math.max(0, r2);
+
+    return n2 > n1
+      ? { total: n2, cols: Math.max(0, c2), rows: Math.max(0, r2), rotated: true }
+      : { total: n1, cols: Math.max(0, c1), rows: Math.max(0, r1), rotated: false };
+  };
+
+  // Detect reverse query: "cuantos metros/tabloides necesito para 500 piezas de 5x5 cm"
+  const wantsReverse =
+    /\b(cuantos\s+(?:metros|tabloides|pliegos|hojas)|necesito\s+para|ocupo\s+para)\b/.test(norm);
+
+  // Extract requested sheet/meter count OR target piece count
+  const withoutDim = norm.replace(dimMatch[0], " ");
+  const halfMeter = /\bmedio\s+metro\b/.test(withoutDim);
+  const meterMatch = withoutDim.match(/(\d+(?:\.\d+)?)\s*(?:metros|metro|m\b|tabloides|tabloide|pliegos|pliego|hojas|hoja)/);
+  const pieceCountMatch = withoutDim.match(/(\d+)\s*(?:piezas|pieza|pzas|pza|stickers|sticker|etiquetas|etiqueta|logos|logo|tarjetas|tarjeta|volantes|volante)/);
+
+  // Find matching catalog item price for accurate cost estimate
+  const catItem =
+    priceCatalog.find(
+      (i) =>
+        i.category === spec.category &&
+        normalize(i.name).includes(spec.priceKeyword)
+    ) ?? priceCatalog.find((i) => i.category === spec.category);
+  const unitPrice = catItem ? parseNumericPrice(catItem) : null;
+  const wantsIva = /\b(iva|factura)\b/.test(norm);
+
+  // Check if piece is larger than usable width/height
+  const oneUnitFit = calcBestFit(spec.usableW, spec.usableH, spec.defaultGap);
+  if (oneUnitFit.total === 0) {
+    return {
+      badge: "Cálculo de Cabida",
+      text: `Una pieza de ${pw} × ${ph} cm rebasa el área útil de ${spec.label} (${spec.usableW} × ${spec.usableH} cm).\n\nEscríbenos por WhatsApp y te cotizamos la medida o el material ideal para ese tamaño.`,
+      escalateToHuman: true,
+      whatsappCta: {
+        label: "Revisar medida en WhatsApp",
+        prefill: `Hola ADBA Diseño, quiero cotizar piezas de ${pw}×${ph} cm en ${spec.category}.`,
+      },
+    };
+  }
+
+  // REVERSE MODE: user asks how many meters/sheets they need for N pieces
+  if (wantsReverse && pieceCountMatch) {
+    const targetPieces = Number(pieceCountMatch[1]);
+    if (Number.isFinite(targetPieces) && targetPieces > 0) {
+      const unitsExact = targetPieces / oneUnitFit.total;
+      const unitsNeeded = spec.isRoll
+        ? Math.max(0.5, Math.ceil(unitsExact * 2) / 2) // round up to nearest 0.5m for rolls
+        : Math.max(1, Math.ceil(unitsExact));
+      const totalProduced = Math.floor(
+        calcBestFit(spec.usableW, spec.usableH * unitsNeeded, spec.defaultGap).total
+      );
+
+      const lines = [
+        `Para ${targetPieces.toLocaleString("es-MX")} piezas de ${pw} × ${ph} cm en ${spec.label}:`,
+        `• Cabida útil (con ${spec.defaultGap} cm de margen de corte): ${oneUnitFit.total} piezas por ${spec.unitName}`,
+        `• Material necesario: ${unitsNeeded} ${unitsNeeded === 1 ? spec.unitName : spec.unitPlural} (te rinde hasta ~${totalProduced.toLocaleString("es-MX")} piezas)`,
+      ];
+
+      if (unitPrice !== null && catItem) {
+        const sub = unitsNeeded * unitPrice;
+        const iva = wantsIva ? sub * 0.16 : 0;
+        const tot = sub + iva;
+        const perPiece = tot / targetPieces;
+        lines.push(
+          `• Estimado (${catItem.name} a ${formatMxn(unitPrice)}): ${formatMxn(sub)}${wantsIva ? ` + IVA = ${formatMxn(tot)}` : " (+ IVA si requieres factura)"}`,
+          `• Costo aproximado por pieza: ~${formatMxn(perPiece)} c/u`,
+          `• Anticipo 50%: ${formatMxn(tot * 0.5)} · Entrega en ${config.deliveryTime}`
+        );
+      }
+
+      return {
+        badge: "Cálculo de Cabida y Costo",
+        text: lines.join("\n"),
+        escalateToHuman: false,
+        whatsappCta: {
+          label: "Confirmar formación en WhatsApp",
+          prefill: `Hola ADBA Diseño, calculé ${unitsNeeded} ${unitsNeeded === 1 ? spec.unitName : spec.unitPlural} para ${targetPieces} piezas de ${pw}×${ph} cm. ¿Me ayudan a confirmar?`,
+        },
+      };
+    }
+  }
+
+  // FORWARD MODE: user asks how many pieces fit in N meters / sheets (default 1)
+  const units = halfMeter ? 0.5 : meterMatch ? Math.max(0.5, Number(meterMatch[1])) : 1;
+  const effectiveH = spec.isRoll ? spec.usableH * units : spec.usableH;
+  const fitSafe = spec.isRoll
+    ? calcBestFit(spec.usableW, effectiveH, spec.defaultGap)
+    : (() => {
+        const f = calcBestFit(spec.usableW, spec.usableH, spec.defaultGap);
+        return { ...f, total: f.total * Math.round(units) };
+      })();
+  const fitTight = spec.isRoll
+    ? calcBestFit(spec.usableW, effectiveH, 0)
+    : (() => {
+        const f = calcBestFit(spec.usableW, spec.usableH, 0);
+        return { ...f, total: f.total * Math.round(units) };
+      })();
+
+  const unitLabel = units === 1 ? `1 ${spec.unitName}` : `${units} ${spec.unitPlural}`;
+  const lines = [
+    `¡Con gusto! En ${unitLabel} (${spec.usableW} × ${effectiveH} cm de área útil) para piezas de ${pw} × ${ph} cm:`,
+    `• Caben ${fitSafe.total.toLocaleString("es-MX")} piezas con margen de corte recomendado (${spec.defaultGap} cm entre piezas · formación de ${fitSafe.cols} × ${fitSafe.rows}).`,
+    fitTight.total > fitSafe.total
+      ? `• Al corte pegado (sin separación): hasta ${fitTight.total.toLocaleString("es-MX")} piezas (${fitTight.cols} × ${fitTight.rows}).`
+      : null,
+  ].filter(Boolean) as string[];
+
+  if (unitPrice !== null && catItem) {
+    const sub = units * unitPrice;
+    const iva = wantsIva ? sub * 0.16 : 0;
+    const tot = sub + iva;
+    const perPiece = fitSafe.total > 0 ? tot / fitSafe.total : 0;
+    lines.push(
+      `• Precio estimado (${catItem.name}): ${formatMxn(sub)}${wantsIva ? ` + IVA = ${formatMxn(tot)}` : " (+ IVA si requieres factura)"} → te sale aprox. en ${formatMxn(perPiece)} por pieza.`,
+      `• Entrega en ${config.deliveryTime} (${config.depositPolicy})`
+    );
+  }
+
+  lines.push("Si quieres que te armemos la formación lista para imprimir, mándanos tu diseño por WhatsApp aquí abajo.");
+
+  return {
+    badge: "Cálculo de Cabida Exacto",
+    text: lines.join("\n"),
+    escalateToHuman: false,
+    whatsappCta: {
+      label: "Enviar diseño y pedir formación",
+      prefill: `Hola ADBA Diseño, quiero armar ${unitLabel} con piezas de ${pw}×${ph} cm (aprox. ${fitSafe.total} piezas).`,
+    },
+  };
+}
+
+/**
  * Safe arithmetic evaluator (no eval/Function!) supporting +, -, *, x, /
  * e.g. "cuanto es 25 * 180", "500 + 350 + 120"
  */
 function tryDirectArithmetic(message: string): string | null {
+  const norm = normalize(message);
+  // Never treat physical dimensions (cm/mm/caben/dtf/tabloide) as currency multiplication!
+  if (
+    /\b(cm|mm|caben|cabe|caber|entran|metro|metros|dtf|tabloide|pliego|carta)\b/.test(norm) &&
+    /\d+\s*[x×]\s*\d+/i.test(norm)
+  ) {
+    return null;
+  }
+
   const cleaned = message
     .replace(/,/g, "")
     .replace(/\bpor\b/gi, "*")
@@ -491,6 +761,12 @@ export function resolveSmartAssistantReply(
           "Hola ADBA Diseño, tengo un pedido por volumen y me gustaría cotizar un precio especial.",
       },
     };
+  }
+
+  // 2.5 Print-Shop Imposition & Material Yield Calculator ("cuantas piezas de 5x5cm caben en 1 metro de dtf uv")
+  const impositionReply = tryImpositionCalculation(message, priceCatalog, config);
+  if (impositionReply) {
+    return impositionReply;
   }
 
   // 3. Direct arithmetic calculation ("25 * 180", "450 + 200")

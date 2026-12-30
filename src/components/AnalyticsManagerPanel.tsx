@@ -10,18 +10,24 @@ import {
   RefreshCw,
   Save,
   Share2,
+  ShieldCheck,
   Trash2,
+  Users,
 } from "lucide-react";
+import { isSelfExcluded, setSelfExcluded } from "@/lib/analytics-client";
 
 interface AnalyticsConfig {
   enabled: boolean;
   ga4Id: string;
   metaPixelId: string;
+  excludedIpCount?: number;
+  currentIpExcluded?: boolean;
   updatedAt: string | null;
 }
 
 interface AnalyticsStats {
   totals: {
+    uniqueVisitors?: number;
     pageViews: number;
     whatsappClicks: number;
     socialClicks: number;
@@ -29,10 +35,11 @@ interface AnalyticsStats {
     demoViews: number;
     promoClicks: number;
   };
+  byDevice?: { mobile: number; desktop: number };
   bySource: Record<string, number>;
   bySocial: Record<string, number>;
   byPath: Record<string, number>;
-  byDay: Record<string, { views: number; whatsapp: number; social: number }>;
+  byDay: Record<string, { views: number; uniques?: number; whatsapp: number; social: number }>;
   recentEvents: Array<{
     ts: string;
     type: string;
@@ -61,7 +68,16 @@ export function AnalyticsManagerPanel() {
   const [enabled, setEnabled] = useState(true);
   const [ga4Id, setGa4Id] = useState("");
   const [metaPixelId, setMetaPixelId] = useState("");
+  const [excludedIpCount, setExcludedIpCount] = useState(0);
+  const [currentIpExcluded, setCurrentIpExcluded] = useState(false);
+  const [browserExcluded, setBrowserExcluded] = useState(true);
   const [stats, setStats] = useState<AnalyticsStats | null>(null);
+
+  // Automatically exclude this admin browser from inflating visitor stats
+  useEffect(() => {
+    setSelfExcluded(true);
+    setBrowserExcluded(isSelfExcluded());
+  }, []);
 
   const loadAnalytics = useCallback(async () => {
     setLoading(true);
@@ -80,6 +96,8 @@ export function AnalyticsManagerPanel() {
           setEnabled(cfg.enabled !== false);
           setGa4Id(cfg.ga4Id || "");
           setMetaPixelId(cfg.metaPixelId || "");
+          setExcludedIpCount(cfg.excludedIpCount ?? 0);
+          setCurrentIpExcluded(Boolean(cfg.currentIpExcluded));
         }
         if (data?.stats) {
           setStats(data.stats);
@@ -126,6 +144,34 @@ export function AnalyticsManagerPanel() {
     }
   };
 
+  const handleExcludeMyIp = async () => {
+    setSaving(true);
+    setError(null);
+    setNotice(null);
+    try {
+      setSelfExcluded(true);
+      setBrowserExcluded(true);
+      const res = await fetch("/api/analytics", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ action: "exclude_my_ip" }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setCurrentIpExcluded(true);
+        setExcludedIpCount(data?.config?.excludedIpCount ?? excludedIpCount + 1);
+        setNotice("Listo: tu red/IP actual y este navegador quedaron excluidos. Tus visitas nunca se contarán (ni en incógnito).");
+      } else {
+        setError(data?.error || "No se pudo excluir tu IP actual.");
+      }
+    } catch {
+      setError("Error de red al guardar la exclusión.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const handleReset = async () => {
     if (!window.confirm("¿Reiniciar los contadores acumulados de visitas y clics a cero?")) {
       return;
@@ -155,6 +201,7 @@ export function AnalyticsManagerPanel() {
   };
 
   const totals = stats?.totals ?? {
+    uniqueVisitors: 0,
     pageViews: 0,
     whatsappClicks: 0,
     socialClicks: 0,
@@ -162,6 +209,9 @@ export function AnalyticsManagerPanel() {
     demoViews: 0,
     promoClicks: 0,
   };
+  const uniqueVisitors = totals.uniqueVisitors ?? 0;
+  const mobileViews = stats?.byDevice?.mobile ?? 0;
+  const desktopViews = stats?.byDevice?.desktop ?? 0;
 
   const conversionRate =
     totals.pageViews > 0
@@ -226,11 +276,54 @@ export function AnalyticsManagerPanel() {
           </div>
         </div>
 
+        {/* Self-Exclusion & Bot-Filter Status Bar */}
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#7dd3fc]/25 bg-[#0a1019]/75 px-4 py-3 text-xs">
+          <div className="flex items-center gap-2.5 text-[#f4f8fd]">
+            <ShieldCheck className="h-4 w-4 shrink-0 text-[#7dd3fc]" />
+            <span>
+              <strong>Filtro activo (solo personas reales):</strong> ignora bots, tu sesión de admin
+              {browserExcluded ? ", este navegador" : ""}
+              {currentIpExcluded
+                ? " y tu red/IP actual (incluso en incógnito)."
+                : `. (${excludedIpCount} red/IP excluida${excludedIpCount === 1 ? "" : "s"}).`}
+            </span>
+          </div>
+
+          {!currentIpExcluded ? (
+            <button
+              type="button"
+              onClick={handleExcludeMyIp}
+              disabled={saving}
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#f1f7ff] px-3.5 py-1.5 text-[11px] font-bold text-[#0a1019] transition hover:bg-white disabled:opacity-60"
+            >
+              <span>Excluir mi red/IP actual</span>
+            </button>
+          ) : (
+            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/35 bg-emerald-400/10 px-3 py-1 text-[11px] font-semibold text-emerald-300">
+              <CheckCircle2 className="h-3.5 w-3.5" /> Tu red actual ya está excluida
+            </span>
+          )}
+        </div>
+
         {/* KPI Cards */}
-        <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-5">
+          <div className="rounded-2xl border border-[#7dd3fc]/35 bg-[#162233]/90 p-4">
+            <div className="flex items-center justify-between text-xs text-[#bae6fd]">
+              <span>Personas reales</span>
+              <Users className="h-4 w-4 text-[#7dd3fc]" />
+            </div>
+            <p className="mt-2 font-display text-3xl font-extrabold text-white">
+              {uniqueVisitors.toLocaleString("es-MX")}
+            </p>
+            <p className="mt-1 text-[11px] text-[#9aa9bc]">
+              Móvil: <strong className="text-[#f4f8fd]">{mobileViews}</strong> · PC:{" "}
+              <strong className="text-[#f4f8fd]">{desktopViews}</strong>
+            </p>
+          </div>
+
           <div className="rounded-2xl border border-white/10 bg-[#0a1019]/75 p-4">
             <div className="flex items-center justify-between text-xs text-[#9aa9bc]">
-              <span>Visitas totales</span>
+              <span>Páginas vistas</span>
               <Activity className="h-4 w-4 text-[#00e5ff]" />
             </div>
             <p className="mt-2 font-display text-3xl font-extrabold text-white">

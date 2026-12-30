@@ -17,6 +17,29 @@ export type TrafficSource =
   | "other";
 
 const SESSION_SOURCE_KEY = "adba_traffic_source_v1";
+const SELF_EXCLUDE_KEY = "adba_ignore_self_v1";
+
+export function isSelfExcluded(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return window.localStorage.getItem(SELF_EXCLUDE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function setSelfExcluded(excluded: boolean): void {
+  if (typeof window === "undefined") return;
+  try {
+    if (excluded) {
+      window.localStorage.setItem(SELF_EXCLUDE_KEY, "1");
+    } else {
+      window.localStorage.removeItem(SELF_EXCLUDE_KEY);
+    }
+  } catch {
+    // ignore private-mode storage restrictions
+  }
+}
 
 export function detectTrafficSource(): TrafficSource {
   if (typeof window === "undefined") return "direct";
@@ -78,11 +101,13 @@ export function trackAdbaEvent(
   customPath?: string
 ): void {
   if (typeof window === "undefined") return;
+  if (isSelfExcluded()) return;
   const path = customPath || window.location.pathname || "/";
   if (path.startsWith("/admin")) return;
 
   const source = detectTrafficSource();
-  const payload = JSON.stringify({ type, path, source, label });
+  const device = window.innerWidth < 768 ? "mobile" : "desktop";
+  const payload = JSON.stringify({ type, path, source, label, device });
 
   // 1. First-party Hostinger PHP telemetry (works with ad-blockers, cookie-free)
   try {

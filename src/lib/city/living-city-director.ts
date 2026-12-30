@@ -89,7 +89,7 @@ export const STATE_VISUAL_LAWS: Record<CityStateId, StateVisualLaw> = {
     surfaceTint: "rgba(225, 29, 116, 0.08)",
     accentPrimary: "#e11d74",
     accentSecondary: "#7c3aed",
-    localOfferTitle: "DTF UV 3D en Termos, Vasos y Tazas · Entrega 24–48h en Col. Obrera",
+    localOfferTitle: "DTF UV 3D en Termos, Vasos y Tazas · Entrega 24 horas hábiles en Col. Obrera",
     localOfferBadge: "DTF UV 3D",
     seasonalEventCopy: {
       normal: "Barniz brillante con relieve 3D resistente al agua y rasguños",
@@ -131,7 +131,7 @@ export const STATE_VISUAL_LAWS: Record<CityStateId, StateVisualLaw> = {
     localOfferBadge: "Promocionales",
     seasonalEventCopy: {
       normal: "Catálogo corporativo personalizado con grabado o DTF UV 3D",
-      navidad: "Regalos empresariales listos en 24–48h en Col. Obrera",
+      navidad: "Regalos empresariales listos en 24 horas hábiles en Col. Obrera",
       buen_fin: "Precios especiales de mayoreo en promocionales con logo",
       aniversario: "Asesoría gratuita para armar tus kits de regalo",
       lanzamiento_web: "Artículos promocionales alineados a tu identidad",
@@ -295,7 +295,7 @@ export function getPromotionPackage(params: {
   return {
     globalOffer:
       params.globalOfferTitle ||
-      "Producción en 24–48h en Col. Obrera · 50% anticipo",
+      "Producción en 24 horas hábiles en Col. Obrera · 50% anticipo",
     localOfferTitle: visualLaw.localOfferTitle,
     localOfferBadge: visualLaw.localOfferBadge,
     seasonalNote: visualLaw.seasonalEventCopy[params.activeEvent],

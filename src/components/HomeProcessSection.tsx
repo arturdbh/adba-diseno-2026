@@ -31,7 +31,7 @@ const STEPS = [
   },
   {
     num: "03",
-    title: "Entrega lista en 24–48h",
+    title: "Entrega lista en 24 horas hábiles",
     text: "Recoges directamente en nuestro local en Col. Obrera, CDMX o coordinamos entrega con el 50% restante al recibir tu trabajo terminado.",
   },
 ];
@@ -39,7 +39,7 @@ const STEPS = [
 const GUARANTEES = [
   {
     icon: Clock,
-    label: "Entregas 24–48h hábiles",
+    label: "Entregas 24 horas hábiles",
   },
   {
     icon: FileCheck2,

@@ -121,7 +121,7 @@ const STATE_STORIES_POOL: Record<
     badge: "Prensa Digital",
     stories: [
       {
-        headline: "Pliegos panorámicos 33×120 cm y papelería con color exacto en 24–48h",
+        headline: "Pliegos panorámicos 33×120 cm y papelería con color exacto en 24 horas hábiles",
         before: "Tirajes pequeños imposibles en offset o con colores apagados.",
         after: "Impresión Konica Minolta de alta definición en couché, sulfatada y adhesivo.",
       },
@@ -140,7 +140,7 @@ const STATE_STORIES_POOL: Record<
   },
   uv: {
     focus: "Termos, Vasos y Tazas DTF UV 3D",
-    badge: "Entrega 24–48h",
+    badge: "Entrega 24 horas hábiles",
     stories: [
       {
         headline: "Termos corporativos que los clientes conservan todo el año",

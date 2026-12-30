@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
 import { LiveText } from "@/context/SiteContentProvider";
+import { AdbaStudioMap } from "@/components/AdbaStudioMap";
 import { PwaInstallButton } from "@/components/MobileAppShell";
 import { trackAdbaEvent } from "@/lib/analytics-client";
 import { useScrolled } from "@/lib/editorial-hooks";
@@ -164,38 +165,9 @@ export function LeadFooter() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-[#111a27] p-2"
+              className="mt-6 overflow-hidden rounded-2xl border border-[#c8e0f8]/16 bg-[#111a27]/80 p-2 backdrop-blur-xl"
             >
-              <div className="relative h-[300px] w-full overflow-hidden rounded-xl">
-                <div
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    width: "100%",
-                    height: "100%",
-                    filter:
-                      "invert(92%) hue-rotate(180deg) brightness(94%) contrast(92%) saturate(85%)",
-                  }}
-                >
-                  <iframe
-                    title="Mapa de Arte Digital Impresión Digital y Pre-prensa Col. Obrera CDMX"
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.9402728005994!2d-99.14186252611522!3d19.414986441245766!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1fedc7308c605%3A0x110c50c43fb7f163!2sArte%20Digital%20Impresi%C3%B3n%20Digital%20y%20Pre-prensa!5e0!3m2!1ses!2smx!4v1787556134761!5m2!1ses!2smx"
-                    width="100%"
-                    height="100%"
-                    style={{
-                      position: "absolute",
-                      inset: 0,
-                      width: "100%",
-                      height: "100%",
-                      border: 0,
-                      display: "block",
-                    }}
-                    allowFullScreen
-                    loading="lazy"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                  />
-                </div>
-              </div>
+              <AdbaStudioMap mode="dark" heightClassName="h-[300px]" />
             </motion.div>
           ) : null}
         </AnimatePresence>

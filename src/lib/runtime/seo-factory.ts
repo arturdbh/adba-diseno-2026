@@ -73,7 +73,7 @@ const RAW_SEO_PAGES: SeoPage[] = [
       {
         question: "¿Hay tiraje mínimo de impresión digital?",
         answer:
-          "No. Imprimimos desde 1 prueba de color hasta cientos de pliegos con entrega regular en 24–48h en Col. Obrera, CDMX.",
+          "No. Imprimimos desde 1 prueba de color hasta cientos de pliegos con entrega regular en 24 horas hábiles en Col. Obrera, CDMX.",
       },
       {
         question: "¿En qué formato debo enviar mis archivos para impresión Konica?",
@@ -93,7 +93,7 @@ const RAW_SEO_PAGES: SeoPage[] = [
     slug: "dtf-uv-cdmx",
     title: "DTF UV 3D Col. Obrera CDMX | Termos y Tazas | ADBA Diseño",
     description:
-      "Impresión DTF UV en Col. Obrera, CDMX con barniz brillante en relieve 3D para termos metálicos, tazas, vidrio, plumas, madera y acrílico. Entregas 24–48h.",
+      "Impresión DTF UV en Col. Obrera, CDMX con barniz brillante en relieve 3D para termos metálicos, tazas, vidrio, plumas, madera y acrílico. Entregas 24 horas hábiles.",
     h1: "DTF UV en CDMX: personalización con relieve 3D para rígidos",
     city: "CDMX",
     keywords: [
@@ -116,7 +116,7 @@ const RAW_SEO_PAGES: SeoPage[] = [
       {
         question: "¿Entregan planillas o el producto ya terminado?",
         answer:
-          "Ambas opciones: planillas DTF UV listas para despegar y pegar sin calor ni plancha, o termos, tazas y plumas ya personalizados en 24–48h.",
+          "Ambas opciones: planillas DTF UV listas para despegar y pegar sin calor ni plancha, o termos, tazas y plumas ya personalizados en 24 horas hábiles.",
       },
       {
         question: "¿Cómo debo preparar mi archivo para DTF UV?",
@@ -159,7 +159,7 @@ const RAW_SEO_PAGES: SeoPage[] = [
       {
         question: "¿Venden DTF por metro lineal o también la prenda terminada?",
         answer:
-          "Ofrecemos ambos: metros de transfer DTF listos para planchar en tu taller o producción completa en playeras, sudaderas, gorras y mandiles en 24–48h.",
+          "Ofrecemos ambos: metros de transfer DTF listos para planchar en tu taller o producción completa en playeras, sudaderas, gorras y mandiles en 24 horas hábiles.",
       },
     ],
     generated: true,

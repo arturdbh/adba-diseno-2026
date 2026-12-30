@@ -79,7 +79,7 @@ export const HERO_VARIANTS: Record<HeroId, HeroVariantData> = {
         "Estampamos tu logo en termos de acero, vasos de cristal, tazas, madera y acrílico con barniz brillante en relieve 3D resistente al agua, alcohol y rasguños.",
       detailsStage: {
         technique: "DTF UV con barniz brillante de alto relieve 3D (sin calor)",
-        turnaround: "24 a 48 horas hábiles en Col. Obrera, CDMX",
+        turnaround: "24 horas hábiles en Col. Obrera, CDMX",
         minOrder: "Desde 12 piezas o planillas por metro",
         highlight: "Resistente al agua, alcohol y rasguños",
       },
@@ -109,7 +109,7 @@ export const HERO_VARIANTS: Record<HeroId, HeroVariantData> = {
         "Impresión digital sobre film transferible con poliamida elástica. Ideal para uniformes, marcas de ropa y eventos, disponible por metro lineal o pieza maquilada.",
       detailsStage: {
         technique: "DTF Textil elástico para prendas oscuras y claras",
-        turnaround: "24 a 48 horas hábiles en Col. Obrera, CDMX",
+        turnaround: "24 horas hábiles en Col. Obrera, CDMX",
         minOrder: "Venta por metro lineal o pieza maquilada",
         highlight: "No se agrieta al estirar ni con decenas de lavadas",
       },
@@ -169,7 +169,7 @@ export const HERO_VARIANTS: Record<HeroId, HeroVariantData> = {
         "Impresión plotter con tintas solventes y ecosolventes de alta resistencia UV que no se desvanecen con el sol o la lluvia, más tabloides y folletos.",
       detailsStage: {
         technique: "Lonas 13oz/18oz con bastilla y ojal + Vinil adhesivo y microperforado",
-        turnaround: "24 a 48 horas hábiles en Col. Obrera, CDMX",
+        turnaround: "24 horas hábiles en Col. Obrera, CDMX",
         minOrder: "Desde 1 m² o banner Roll-Up",
         highlight: "Tintas resistentes al sol y lluvia + suaje en vinil",
       },
@@ -341,7 +341,7 @@ export const UNIVERSES: UniverseData[] = [
         highlights: [
           "Lonas reforzadas de 13oz y 18oz con bastilla y ojal",
           "Tintas solventes y ecosolventes con alta resistencia UV",
-          "Entrega rápida en 24–48 horas hábiles en Col. Obrera",
+          "Entrega rápida en 24 horas hábiles en Col. Obrera",
         ],
         image: "/images/hero-printing.jpg",
         estimatedRange: "Por m²",
@@ -523,7 +523,7 @@ export const BUSINESS_BLUEPRINTS: Record<StoryId, BusinessBlueprint> = {
       "Playeras y gorras en DTF Textil duradero para todo tu equipo",
       "Página web con Dominio, Hosting, SSL y botón directo a WhatsApp",
     ],
-    timelineWeeks: "Producción 24–48h en impresos",
+    timelineWeeks: "Producción 24 horas hábiles en impresos",
     deliverables: [
       {
         id: "rest-brand",
@@ -701,7 +701,7 @@ export const BUSINESS_BLUEPRINTS: Record<StoryId, BusinessBlueprint> = {
       "Artículos promocionales ejecutivos (termos, libretas, plumas y USBs)",
       "Página web oficial con SEO + soporte técnico e instalación de programas PC",
     ],
-    timelineWeeks: "Producción express 24–48h",
+    timelineWeeks: "Producción express 24 horas hábiles",
     deliverables: [
       {
         id: "corp-brand",
@@ -787,10 +787,10 @@ export const BUSINESS_BLUEPRINTS: Record<StoryId, BusinessBlueprint> = {
     ],
     afterTransformation: [
       "Logotipo vectorial editable (AI, PDF, SVG, PNG) + artes para redes sociales",
-      "Tarjetas mate/brillo, volantes y lona publicitaria 13oz con entrega 24–48h",
+      "Tarjetas mate/brillo, volantes y lona publicitaria 13oz con entrega 24 horas hábiles",
       "Playeras DTF Textil o termos/tazas DTF UV + tu página web con WhatsApp",
     ],
-    timelineWeeks: "Impresos listos en 24–48h",
+    timelineWeeks: "Impresos listos en 24 horas hábiles",
     deliverables: [
       {
         id: "emp-logo",
@@ -918,7 +918,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     summary:
       "Impresión gran formato en lona reforzada de 13oz y 18oz con bastilla y ojal, vinil autoadhesivo con suaje, vinil microperforado para aparadores y banners desplegables Roll-Up.",
     deliverables: ["Lona 13oz / 18oz", "Vinil Microperforado", "Banner Roll-Up"],
-    impactMetric: "Tintas UV resistentes al sol y lluvia · 24–48h",
+    impactMetric: "Tintas UV resistentes al sol y lluvia · 24 horas hábiles",
   },
   {
     id: "proj-branding-papeleria",
@@ -970,7 +970,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     summary:
       "Producción ágil en taller propio de Col. Obrera: vinil autoadhesivo brillante o mate con suaje, impresión en tabloide Konica Minolta, folletos y volantes publicitarios.",
     deliverables: ["Vinil con Suaje", "Tabloides", "Volantes & Folletos"],
-    impactMetric: "Entrega express en 24–48 horas hábiles",
+    impactMetric: "Entrega express en 24 horas hábiles",
   },
 ];
 

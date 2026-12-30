@@ -48,7 +48,7 @@ export const ADBA_KNOWLEDGE_BASE: KnowledgeEntry[] = [
     category: "general",
     question: "¿Qué formatos de archivo aceptan para impresión y DTF?",
     answer:
-      "Aceptamos archivos vectoriales (AI, PDF, SVG, EPS) o imágenes PNG con fondo transparente a mínimo 300 DPI en CMYK. Los tiempos regulares son de 24 a 48 horas hábiles en nuestra planta de Col. Obrera, CDMX, con 50% de anticipo y 50% al entregar.",
+      "Aceptamos archivos vectoriales (AI, PDF, SVG, EPS) o imágenes PNG con fondo transparente a mínimo 300 DPI en CMYK. Los tiempos regulares son de 24 horas hábiles en nuestra planta de Col. Obrera, CDMX, con 50% de anticipo y 50% al entregar.",
     keywords: ["formato", "archivo", "vector", "pdf", "png", "dpi", "ai", "svg", "anticipo", "entrega", "tiempo", "tarda"],
   },
   {
@@ -56,7 +56,7 @@ export const ADBA_KNOWLEDGE_BASE: KnowledgeEntry[] = [
     category: "printing",
     question: "¿Qué ofrecen en Impresión Digital Konica Minolta?",
     answer:
-      "Imprimimos en prensa digital Konica Minolta a todo color desde carta y tabloide rebasado (33 × 48 cm) hasta formatos panorámicos largos de 33 × 120 cm en couché 150–300g, sulfatada, opalina y papel adhesivo. Ideal para tarjetas, volantes, folletos, trípticos largos, menús y catálogos en 24–48h.",
+      "Imprimimos en prensa digital Konica Minolta a todo color desde carta y tabloide rebasado (33 × 48 cm) hasta formatos panorámicos largos de 33 × 120 cm en couché 150–300g, sulfatada, opalina y papel adhesivo. Ideal para tarjetas, volantes, folletos, trípticos largos, menús y catálogos en 24 horas hábiles.",
     keywords: ["impresion", "impresión", "konica", "minolta", "33", "120", "tabloide", "folleto", "volante", "couche", "couché", "poster", "menu", "menú"],
   },
   {

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { AdbaStudioMap } from "@/components/AdbaStudioMap";
 import { ExperienceShell } from "@/components/ExperienceShell";
 import { ParallaxCard } from "@/components/editorial/ParallaxCard";
 
@@ -123,36 +124,7 @@ export default function ContactoPage() {
               <MapPin className="h-4 w-4 text-[#7dd3fc]" />
               José T. Cuellar 79A Local H, Col. Obrera, Cuauhtémoc, C.P. 06800, Ciudad de México
             </p>
-            <div className="relative h-[300px] w-full overflow-hidden rounded-xl border border-[#c8e0f8]/16">
-              <div
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  filter:
-                    "invert(94%) hue-rotate(196deg) brightness(76%) contrast(108%) saturate(145%)",
-                }}
-              >
-                <iframe
-                  title="Mapa de ADBA Diseño Col. Obrera CDMX"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.9402728005994!2d-99.14186252611522!3d19.414986441245766!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1fedc7308c605%3A0x110c50c43fb7f163!2sArte%20Digital%20Impresi%C3%B3n%20Digital%20y%20Pre-prensa!5e0!3m2!1ses!2smx!4v1787556134761!5m2!1ses!2smx"
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0, display: "block", width: "100%", height: "100%" }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                />
-              </div>
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 rounded-xl"
-                style={{
-                  background:
-                    "radial-gradient(ellipse at center, transparent 58%, rgba(10, 16, 25, 0.52) 100%)",
-                  boxShadow: "inset 0 0 0 1px rgba(125, 211, 252, 0.14)",
-                }}
-              />
-            </div>
+            <AdbaStudioMap mode="dark" heightClassName="h-[300px] sm:h-[340px]" />
           </div>
           </ParallaxCard>
 
