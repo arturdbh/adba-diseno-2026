@@ -64,7 +64,7 @@ const DIRECT_SERVICES: {
     href: "/estados/web",
     image: "/images/svc3d-web-1.jpg?v=3",
     wa: "Hola ADBA ad [Páginas Web] Quiero información sobre los 5 paquetes de páginas web.",
-    accentHex: "#b026ff",
+    accentHex: "#38bdf8",
   },
   {
     id: "impresion",
@@ -76,7 +76,7 @@ const DIRECT_SERVICES: {
     href: "/estados/impresion",
     image: "/images/svc3d-impresion-1.jpg?v=3",
     wa: "Hola ADBA ad [Impresión Digital] Quiero cotizar impresión Konica Minolta de 33 a 120 cm.",
-    accentHex: "#c864ff",
+    accentHex: "#7dd3fc",
   },
   {
     id: "uv",
@@ -100,7 +100,7 @@ const DIRECT_SERVICES: {
     href: "/estados/textil",
     image: "/images/svc3d-textil-1.jpg?v=3",
     wa: "Hola ADBA ad [DTF Textil] Quiero cotizar playeras, gorras, mandiles o metros DTF.",
-    accentHex: "#d896ff",
+    accentHex: "#bae6fd",
   },
   {
     id: "promocionales",
@@ -112,7 +112,7 @@ const DIRECT_SERVICES: {
     href: "/estados/promocionales",
     image: "/images/svc3d-promos-1.jpg?v=3",
     wa: "Hola ADBA ad [Promocionales] Quiero cotizar artículos promocionales con mi logo.",
-    accentHex: "#c864ff",
+    accentHex: "#7dd3fc",
   },
   {
     id: "soporte",
@@ -136,7 +136,7 @@ const DIRECT_SERVICES: {
     href: "/estados/asesor",
     image: "/images/svc3d-asesor-1.jpg?v=3",
     wa: "Hola ADBA ad [Asesoría] Quiero orientación y precios para mi proyecto.",
-    accentHex: "#d896ff",
+    accentHex: "#bae6fd",
   },
 ];
 
@@ -170,7 +170,7 @@ export function LivingHero() {
   return (
     <section
       id="top"
-      className="relative pb-14 pt-5 text-[#f3eff2] lg:pb-20 lg:pt-6"
+      className="relative pb-14 pt-5 text-[#f4f8fd] lg:pb-20 lg:pt-6"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* ARTSTOCK 5-CARD COLLECTIBLE 3D FAN DECK HERO */}
@@ -198,7 +198,7 @@ export function LivingHero() {
                 by="word"
                 each={0.045}
                 text="¿Qué necesitas hoy?"
-                className="font-display text-2xl font-extrabold uppercase tracking-[-0.03em] text-[#f3eff2] sm:text-3xl lg:text-[2.35rem]"
+                className="font-display text-2xl font-extrabold uppercase tracking-[-0.03em] text-[#f4f8fd] sm:text-3xl lg:text-[2.35rem]"
               />
             </div>
           </div>
@@ -219,8 +219,8 @@ export function LivingHero() {
                   onClick={() => setActiveGroup(group)}
                   className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                     active
-                      ? "border-[#c864ff] bg-[#b026ff]/20 text-[#f3eff2] shadow-[0_8px_22px_-8px_rgba(176,38,255,0.75)]"
-                      : "border-white/[0.1] bg-[#0d0b14] text-[#a9a2aa] hover:border-white/25 hover:text-[#f3eff2]"
+                      ? "border-[#7dd3fc] bg-[#38bdf8]/20 text-[#f4f8fd] shadow-[0_8px_22px_-8px_rgba(125,211,252,0.75)]"
+                      : "border-white/[0.1] bg-[#111a27] text-[#9aa9bc] hover:border-white/25 hover:text-[#f4f8fd]"
                   }`}
                 >
                   {group}
@@ -277,9 +277,9 @@ export function LivingHero() {
                       parallax={8}
                       tint="linear-gradient(180deg, rgba(9,8,11,0.06), rgba(14,14,20,0.32))"
                     >
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0c0c12]/80 via-transparent to-black/25" />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0d1522]/80 via-transparent to-black/25" />
 
-                      <span className="font-mono-tech absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full border border-white/14 bg-[#000000]/80 px-2.5 py-1 text-[10px] uppercase tracking-[0.1em] text-[#f3eff2] backdrop-blur-md">
+                      <span className="font-mono-tech absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full border border-white/14 bg-[#0a1019]/80 px-2.5 py-1 text-[10px] uppercase tracking-[0.1em] text-[#f4f8fd] backdrop-blur-md">
                         <span
                           className="h-1.5 w-1.5 rounded-full"
                           style={{ backgroundColor: svc.accentHex }}
@@ -289,7 +289,7 @@ export function LivingHero() {
 
                       <span
                         aria-hidden="true"
-                        className="absolute right-3.5 top-3.5 flex h-8 w-8 items-center justify-center rounded-full border border-[#b026ff]/60 bg-[#b026ff] text-white opacity-0 shadow-lg transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-0.5 group-hover:opacity-100"
+                        className="absolute right-3.5 top-3.5 flex h-8 w-8 items-center justify-center rounded-full border border-[#38bdf8]/60 bg-[#f1f7ff] text-[#0a1019] opacity-0 shadow-lg transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-0.5 group-hover:opacity-100"
                       >
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </span>
@@ -309,7 +309,7 @@ export function LivingHero() {
                       </div>
 
                       <Link href={svc.href} className="group/title mt-1.5 block">
-                        <h3 className="font-display text-lg font-bold tracking-[-0.02em] text-[#f3eff2] transition-colors group-hover/title:text-[#c864ff]">
+                        <h3 className="font-display text-lg font-bold tracking-[-0.02em] text-[#f4f8fd] transition-colors group-hover/title:text-[#7dd3fc]">
                           <LiveText
                             id={`home.card.${originalIdx}.title`}
                             fallback={svc.title}
@@ -318,7 +318,7 @@ export function LivingHero() {
                         </h3>
                       </Link>
 
-                      <p className="mt-2 text-[13px] leading-[1.55] text-[#a9a2aa]">
+                      <p className="mt-2 text-[13px] leading-[1.55] text-[#9aa9bc]">
                         <LiveText
                           id={`home.card.${originalIdx}.short`}
                           fallback={svc.short}
@@ -331,7 +331,7 @@ export function LivingHero() {
                     <div className="mt-5 flex items-center justify-between gap-2 border-t border-white/[0.08] pt-3.5">
                       <Link
                         href={svc.href}
-                        className="group/link inline-flex items-center gap-1.5 text-xs font-semibold text-[#c864ff] transition-colors hover:text-[#d896ff]"
+                        className="group/link inline-flex items-center gap-1.5 text-xs font-semibold text-[#7dd3fc] transition-colors hover:text-[#bae6fd]"
                       >
                         <span>Explorar</span>
                         <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/link:translate-x-1" />
@@ -344,7 +344,7 @@ export function LivingHero() {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={trackWhatsappClick}
-                        className="inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 text-[11px] font-semibold text-[#f3eff2] transition-all duration-300 hover:border-[#b026ff] hover:bg-[#b026ff] hover:text-white"
+                        className="inline-flex min-h-[30px] items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 text-[11px] font-semibold text-[#f4f8fd] transition-all duration-300 hover:border-[#38bdf8] hover:bg-[#f1f7ff] hover:text-[#0a1019]"
                       >
                         <MessageCircle className="h-3 w-3" />
                         <span>Cotizar</span>

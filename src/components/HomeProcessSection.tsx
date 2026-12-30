@@ -13,7 +13,7 @@ import { riseIn, stagger } from "@/lib/editorial-motion";
    MANIFIESTO SCROLL + CÓMO TRABAJAMOS EN 3 PASOS (ESTILO ARTSTOCK)
    - Frase de valor que se ilumina palabra por palabra al bajar.
    - 3 pasos con numeración gigante contorneada (01, 02, 03) y
-     borde superior animado en magenta #b026ff.
+     borde superior animado en magenta #38bdf8.
    - Mantiene 100% los IDs de LiveText editables desde /admin.
    ============================================================ */
 
@@ -74,7 +74,7 @@ export function HomeProcessSection() {
   return (
     <section
       id="proceso"
-      className="relative border-t border-white/[0.08] py-20 text-[#f3eff2]"
+      className="relative border-t border-white/[0.08] py-20 text-[#f4f8fd]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* ARTSTOCK SCROLL-ILLUMINATING EDITORIAL STATEMENT */}
@@ -112,7 +112,7 @@ export function HomeProcessSection() {
               by="word"
               each={0.045}
               text="De tu idea al producto terminado en 3 pasos."
-              className="font-display text-2xl font-extrabold uppercase tracking-[-0.03em] text-[#f3eff2] sm:text-3xl lg:text-[2.35rem]"
+              className="font-display text-2xl font-extrabold uppercase tracking-[-0.03em] text-[#f4f8fd] sm:text-3xl lg:text-[2.35rem]"
             />
           </div>
         </div>
@@ -139,18 +139,18 @@ export function HomeProcessSection() {
               {/* Solid subtle accent top hairline */}
               <div
                 aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-[1.5px] bg-[#b026ff]/50"
+                className="absolute inset-x-0 top-0 h-[1.5px] bg-[#38bdf8]/50"
               />
 
               <span className="as-step-num block">{step.num}</span>
-              <h3 className="font-display mt-4 text-xl font-bold tracking-[-0.02em] text-[#f3eff2]">
+              <h3 className="font-display mt-4 text-xl font-bold tracking-[-0.02em] text-[#f4f8fd]">
                 <LiveText
                   id={`home.process.step.${step.num}.title`}
                   fallback={step.title}
                   label={`Paso ${step.num} · Título`}
                 />
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#a9a2aa]">
+              <p className="mt-2.5 text-sm leading-relaxed text-[#9aa9bc]">
                 <LiveText
                   id={`home.process.step.${step.num}.text`}
                   fallback={step.text}
@@ -178,9 +178,9 @@ export function HomeProcessSection() {
             >
             <motion.div
               variants={riseIn(reduce, 18, 0.7)}
-              className="apple-glass flex h-full items-center gap-3 rounded-2xl px-4 py-3.5 text-xs font-semibold text-[#f3eff2]"
+              className="apple-glass flex h-full items-center gap-3 rounded-2xl px-4 py-3.5 text-xs font-semibold text-[#f4f8fd]"
             >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#b026ff]/30 bg-[#b026ff]/12 text-[#c864ff]">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#38bdf8]/30 bg-[#38bdf8]/12 text-[#7dd3fc]">
                 <Icon className="h-4 w-4" />
               </span>
               <span>{label}</span>

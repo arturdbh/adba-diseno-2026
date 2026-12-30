@@ -7,7 +7,7 @@ import { SiteContentProvider } from "@/context/SiteContentProvider";
 import "./globals.css";
 
 export const viewport: Viewport = {
-  themeColor: "#0d0b14",
+  themeColor: "#111a27",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -404,7 +404,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen bg-[#000000] text-[#f3eff2] antialiased selection:bg-[#b026ff] selection:text-white">
+      <body className="min-h-screen bg-[#0a1019] text-[#f4f8fd] antialiased selection:bg-[#f1f7ff] selection:text-[#0a1019]">
         <SiteContentProvider>
           <ExperienceProvider>
             <AnalyticsTracker />

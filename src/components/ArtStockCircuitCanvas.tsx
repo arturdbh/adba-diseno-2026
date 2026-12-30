@@ -42,8 +42,8 @@ export function ArtStockCircuitCanvas() {
     const G = 28;
     const M = G * 4;
     const T = 78;
-    // Paleta sólida sobria sobre negro profundo (púrpura sutil + plata)
-    const COLORS = ["176,38,255", "176,38,255", "255,255,255"];
+    // Paleta pizarra nocturna + azul glaciar sutil + plata
+    const COLORS = ["125,211,252", "147,197,253", "255,255,255"];
 
     let W = 0;
     let H = 0;
@@ -112,7 +112,7 @@ export function ArtStockCircuitCanvas() {
       bx.stroke();
 
       // Subtle crosshairs at intersections
-      bx.strokeStyle = "rgba(176,38,255,0.1)";
+      bx.strokeStyle = "rgba(125,211,252,0.11)";
       bx.beginPath();
       cols.forEach((c) => {
         rows.forEach((r) => drawCross(bx, c, r));
@@ -204,7 +204,7 @@ export function ArtStockCircuitCanvas() {
           for (let gy = y0; gy < my + r; gy += G) {
             const dd = Math.hypot(gx - mx, gy - my);
             if (dd < r) {
-              ctx.fillStyle = `rgba(176,38,255,${(0.55 * (1 - dd / r)).toFixed(3)})`;
+              ctx.fillStyle = `rgba(125,211,252,${(0.45 * (1 - dd / r)).toFixed(3)})`;
               ctx.fillRect(gx - 1.2, gy - 1.2, 2.4, 2.4);
             }
           }

@@ -510,11 +510,11 @@ export function ExperienceProvider({
       }
       root.style.setProperty(k, v);
     }
-    root.style.setProperty("--adba-base", "#000000");
-    root.style.setProperty("--adba-surface", "#0d0b14");
-    root.style.setProperty("--adba-accent", "#b026ff");
-    root.style.setProperty("--adba-accent-secondary", "#c864ff");
-    root.style.setProperty("--adba-glow", "rgba(176, 38, 255, 0.35)");
+    root.style.setProperty("--adba-base", "#0a1019");
+    root.style.setProperty("--adba-surface", "#111a27");
+    root.style.setProperty("--adba-accent", "#38bdf8");
+    root.style.setProperty("--adba-accent-secondary", "#7dd3fc");
+    root.style.setProperty("--adba-glow", "rgba(125,211,252, 0.35)");
   }, [profile.genome]);
 
   const toggleAudio = useCallback(() => {

@@ -32,10 +32,10 @@ const ACCENT_STYLES: Record<
   { bg: string; border: string; glow: string; iconColor: string }
 > = {
   spectrum: {
-    bg: "rgba(14, 14, 20, 0.72)",
-    border: "rgba(255, 255, 255, 0.14)",
-    glow: "rgba(176, 38, 255, 0.18)",
-    iconColor: "#c864ff",
+    bg: "rgba(18, 28, 42, 0.78)",
+    border: "rgba(200, 224, 248, 0.16)",
+    glow: "rgba(125,211,252, 0.16)",
+    iconColor: "#7dd3fc",
   },
   gold: {
     bg: "rgba(22, 18, 10, 0.76)",
@@ -243,7 +243,7 @@ export function LivePromoBanner() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={handlePromoClick}
-            className="inline-flex min-h-[28px] items-center rounded-full bg-[#b026ff] px-3.5 py-1 text-xs font-bold text-white transition hover:bg-[#bf40ff]"
+            className="inline-flex min-h-[28px] items-center rounded-full bg-[#f1f7ff] px-3.5 py-1 text-xs font-bold text-[#0a1019] transition hover:bg-white"
           >
             {ctaText}
           </a>
@@ -286,7 +286,7 @@ export function LivePromoBanner() {
           target="_blank"
           rel="noopener noreferrer"
           onClick={handlePromoClick}
-          className="inline-flex min-h-[28px] items-center rounded-full bg-[#b026ff] px-3.5 py-1 text-xs font-bold text-white transition hover:bg-[#bf40ff]"
+          className="inline-flex min-h-[28px] items-center rounded-full bg-[#f1f7ff] px-3.5 py-1 text-xs font-bold text-[#0a1019] transition hover:bg-white"
         >
           {ctaText}
         </a>

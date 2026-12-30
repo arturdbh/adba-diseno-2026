@@ -94,7 +94,7 @@ export default async function ProgrammaticSeoPage({
 
           <Link
             href={`/estados/${stateId}/`}
-            className="inline-flex items-center gap-2 rounded-full border border-[#b026ff]/45 bg-[#b026ff]/15 px-4 py-2 text-xs font-semibold text-[#d896ff] transition hover:bg-[#b026ff]/25 hover:text-white"
+            className="inline-flex items-center gap-2 rounded-full border border-[#38bdf8]/45 bg-[#f1f7ff]/15 px-4 py-2 text-xs font-semibold text-[#bae6fd] transition hover:bg-[#38bdf8]/25 hover:text-[#0a1019]"
           >
             <span>Ver galería y catálogo de {linkedState.name}</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -106,8 +106,8 @@ export default async function ProgrammaticSeoPage({
           image={page.ogImageAssetId}
           imageAlt={page.h1}
           badge={`Servicio en Col. Obrera, ${page.city}`}
-          accentHex="#b026ff"
-          glowRgba="rgba(176, 38, 255, 0.42)"
+          accentHex="#38bdf8"
+          glowRgba="rgba(125,211,252, 0.42)"
           title={page.h1}
           subtitle={page.description}
           actions={
@@ -139,7 +139,7 @@ export default async function ProgrammaticSeoPage({
           <h2 className="font-display text-2xl font-semibold text-white">
             Qué incluye nuestro servicio de {linkedState.name} en {page.city}
           </h2>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#a9a2aa]">
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#9aa9bc]">
             {linkedState.heroSubtitle} Atendemos pedidos locales en{" "}
             <strong className="text-white">
               Col. Obrera, Algarín, Doctores, Centro Histórico, Roma, Condesa y Alcaldía Cuauhtémoc
@@ -153,11 +153,11 @@ export default async function ProgrammaticSeoPage({
               <article
                 className="apple-glass h-full rounded-2xl p-5"
               >
-                <span className="font-mono-tech inline-block rounded-full border border-[#b026ff]/40 bg-[#b026ff]/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#d896ff]">
+                <span className="font-mono-tech inline-block rounded-full border border-[#38bdf8]/40 bg-[#38bdf8]/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#bae6fd]">
                   {item.highlight}
                 </span>
                 <h3 className="mt-3 text-base font-bold text-white">{item.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#a9a2aa]">{item.summary}</p>
+                <p className="mt-2 text-xs leading-relaxed text-[#9aa9bc]">{item.summary}</p>
               </article>
               </ParallaxCard>
             ))}
@@ -166,10 +166,10 @@ export default async function ProgrammaticSeoPage({
           {/* Local Workshop Trust Strip */}
           <div className="apple-glass mt-6 grid gap-4 rounded-2xl p-5 sm:grid-cols-3">
             <div className="flex items-start gap-2.5 text-xs">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#c864ff]" />
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#7dd3fc]" />
               <div>
                 <p className="font-bold text-white">Taller propio en Col. Obrera</p>
-                <p className="mt-0.5 text-[#a9a2aa]">
+                <p className="mt-0.5 text-[#9aa9bc]">
                   José T. Cuellar 79A Local H, Col. Obrera, Cuauhtémoc, 06800, CDMX.
                 </p>
               </div>
@@ -178,7 +178,7 @@ export default async function ProgrammaticSeoPage({
               <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#00e5ff]" />
               <div>
                 <p className="font-bold text-white">Entregas ágiles 24–48 h</p>
-                <p className="mt-0.5 text-[#a9a2aa]">
+                <p className="mt-0.5 text-[#9aa9bc]">
                   Atención directa Lun a Vie de 11:00 am a 6:30 pm · WhatsApp 55 8393 8608.
                 </p>
               </div>
@@ -187,7 +187,7 @@ export default async function ProgrammaticSeoPage({
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#ff6700]" />
               <div>
                 <p className="font-bold text-white">Pre-prensa y facturación MXN</p>
-                <p className="mt-0.5 text-[#a9a2aa]">
+                <p className="mt-0.5 text-[#9aa9bc]">
                   Revisamos tus archivos antes de producir; precios transparentes (+ IVA).
                 </p>
               </div>
@@ -206,13 +206,13 @@ export default async function ProgrammaticSeoPage({
               <div
                 style={
                   {
-                    "--card-glow": "rgba(176, 38, 255, 0.14)",
+                    "--card-glow": "rgba(125,211,252, 0.14)",
                   } as React.CSSProperties
                 }
                 className="apple-glass h-full rounded-2xl p-5"
               >
                 <h3 className="flex items-start gap-2.5 text-sm font-semibold text-white">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#c864ff]" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#7dd3fc]" />
                   <span>{faq.question}</span>
                 </h3>
                 <p className="mt-2.5 text-xs leading-relaxed text-white/75">
@@ -236,10 +236,10 @@ export default async function ProgrammaticSeoPage({
                 href={`/servicios/${sib.slug}/`}
                 className="apple-glass group rounded-2xl p-4"
               >
-                <p className="text-xs font-bold text-white group-hover:text-[#d896ff]">
+                <p className="text-xs font-bold text-white group-hover:text-[#bae6fd]">
                   {sib.title.replace(" | ADBA Diseño", "")}
                 </p>
-                <p className="mt-1.5 line-clamp-2 text-[11px] leading-relaxed text-[#a9a2aa]">
+                <p className="mt-1.5 line-clamp-2 text-[11px] leading-relaxed text-[#9aa9bc]">
                   {sib.description}
                 </p>
               </Link>

@@ -13,7 +13,7 @@ import { useScrolled } from "@/lib/editorial-hooks";
    ARTSTOCK FLOATING PILL NAVBAR — ALTA LEGIBILIDAD OSCURA (95%+)
    - Cápsula flotante centrada con borde fino y fondo #0e0d10 sólido
      (sin transparencias que se pierdan sobre el contenido).
-   - Acentos en #b026ff / #c864ff + acceso directo WhatsApp y Menú.
+   - Acentos en #38bdf8 / #7dd3fc + acceso directo WhatsApp y Menú.
    ============================================================ */
 
 const NAV_ITEMS = [
@@ -89,13 +89,13 @@ export function NavigationBar() {
         <div
           style={{
             backgroundColor: scrolled
-              ? "rgba(8, 6, 14, 0.98)"
-              : "rgba(8, 6, 14, 0.94)",
+              ? "rgba(18, 27, 40, 0.84)"
+              : "rgba(22, 32, 46, 0.72)",
           }}
-          className={`mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 rounded-full border px-4 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] sm:h-[60px] sm:pl-5 sm:pr-2.5 ${
+          className={`mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 rounded-full border px-4 backdrop-blur-2xl transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] sm:h-[60px] sm:pl-5 sm:pr-2.5 ${
             scrolled
-              ? "border-white/16 shadow-[0_18px_50px_rgba(0,0,0,0.9),0_0_0_1px_rgba(176,38,255,0.12)]"
-              : "border-white/10 shadow-[0_12px_36px_rgba(0,0,0,0.72)]"
+              ? "border-[#c8e0f8]/20 shadow-[0_18px_50px_rgba(3,8,16,0.78),inset_0_1px_0_rgba(255,255,255,0.14)]"
+              : "border-[#c8e0f8]/15 shadow-[0_12px_36px_rgba(3,8,16,0.6),inset_0_1px_0_rgba(255,255,255,0.12)]"
           }`}
         >
           <Link href="/" className="group flex shrink-0 items-center gap-2.5">
@@ -119,18 +119,12 @@ export function NavigationBar() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`link-underline relative inline-flex items-center gap-1.5 py-1 text-[13px] transition-colors ${
+                  className={`relative inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[13px] transition-all ${
                     active
-                      ? "font-semibold text-[#f3eff2]"
-                      : "font-medium text-[#a9a2aa] hover:text-[#f3eff2]"
+                      ? "bg-white/[0.12] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]"
+                      : "font-medium text-[#9aa9bc] hover:text-[#f4f8fd]"
                   }`}
                 >
-                  {active ? (
-                    <span
-                      aria-hidden="true"
-                      className="h-1.5 w-1.5 rounded-full bg-[#b026ff] shadow-[0_0_8px_#b026ff]"
-                    />
-                  ) : null}
                   <span>{item.label}</span>
                 </Link>
               );
@@ -145,10 +139,10 @@ export function NavigationBar() {
                 audioEnabled ? "Silenciar audio ambiental" : "Activar audio ambiental"
               }
               title={audioEnabled ? "Silenciar ambiente" : "Sonido ambiental"}
-              className="hidden h-9 w-9 items-center justify-center rounded-full text-[#a9a2aa] transition hover:bg-white/[0.08] hover:text-white sm:flex"
+              className="hidden h-9 w-9 items-center justify-center rounded-full text-[#9aa9bc] transition hover:bg-white/[0.08] hover:text-white sm:flex"
             >
               {audioEnabled ? (
-                <Volume2 className="h-4 w-4 text-[#c864ff]" />
+                <Volume2 className="h-4 w-4 text-[#7dd3fc]" />
               ) : (
                 <VolumeX className="h-4 w-4" />
               )}
@@ -157,7 +151,7 @@ export function NavigationBar() {
             <button
               type="button"
               onClick={() => openAgentModal()}
-              className="hidden h-9 items-center rounded-full border border-white/10 bg-white/[0.03] px-3.5 text-xs font-medium text-[#f3eff2] transition hover:border-white/30 hover:bg-white/[0.08] md:inline-flex"
+              className="hidden h-9 items-center rounded-full border border-[#c8e0f8]/16 bg-white/[0.05] px-3.5 text-xs font-medium text-[#f4f8fd] transition hover:border-[#7dd3fc]/40 hover:bg-white/[0.1] md:inline-flex"
             >
               Precios IA
             </button>
@@ -171,7 +165,7 @@ export function NavigationBar() {
                 rel="noopener noreferrer"
                 onClick={trackWhatsappClick}
                 title="Atención inmediata por WhatsApp (55 8393 8608)"
-                className="as-btn-primary inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-white"
+                className="as-btn-primary inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-[#0a1019]"
               >
                 <MessageCircle className="h-3.5 w-3.5 shrink-0" />
                 <span className="hidden sm:inline">{contextualWhatsApp.label}</span>
@@ -183,11 +177,11 @@ export function NavigationBar() {
               onClick={() => setMenuOpen(true)}
               aria-expanded={menuOpen}
               aria-label="Abrir menú con vista previa de servicios"
-              className="group inline-flex h-[38px] items-center gap-2 rounded-full border border-white/12 bg-[#141020] px-3.5 text-xs font-semibold text-[#f3eff2] transition hover:border-[#b026ff]/60 hover:bg-[#231d26]"
+              className="group inline-flex h-[38px] items-center gap-2 rounded-full border border-[#c8e0f8]/16 bg-white/[0.06] px-3.5 text-xs font-semibold text-[#f4f8fd] transition hover:border-[#7dd3fc]/45 hover:bg-white/[0.12]"
             >
               <span className="hidden sm:inline">Menú</span>
               <span aria-hidden="true" className="flex w-4 flex-col items-end gap-1">
-                <span className="block h-[1.5px] w-full bg-white transition-all duration-400 group-hover:w-1/2 group-hover:bg-[#c864ff]" />
+                <span className="block h-[1.5px] w-full bg-white transition-all duration-400 group-hover:w-1/2 group-hover:bg-[#7dd3fc]" />
                 <span className="block h-[1.5px] w-2/3 bg-white transition-all duration-400 group-hover:w-full" />
               </span>
             </button>

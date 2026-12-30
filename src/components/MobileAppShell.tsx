@@ -70,14 +70,14 @@ export function PwaInstallButton() {
       <button
         type="button"
         onClick={handleClick}
-        className="inline-flex items-center gap-1.5 rounded-full border border-[#00e5ff]/35 bg-[#0d0b14] px-3.5 py-2 text-xs font-medium text-[#f3eff2] transition hover:border-[#00e5ff] hover:bg-[#141020]"
+        className="inline-flex items-center gap-1.5 rounded-full border border-[#00e5ff]/35 bg-[#111a27] px-3.5 py-2 text-xs font-medium text-[#f4f8fd] transition hover:border-[#00e5ff] hover:bg-[#162233]"
       >
         <Download className="h-3.5 w-3.5 text-[#00e5ff]" />
         <span>Instalar App</span>
       </button>
 
       {showIosTip ? (
-        <div className="absolute bottom-full right-0 z-50 mb-2 w-60 rounded-2xl border border-[#00e5ff]/35 bg-[#0d0b14]/98 p-3 text-left text-[11px] leading-relaxed text-[#d4cee0] shadow-2xl backdrop-blur-xl">
+        <div className="absolute bottom-full right-0 z-50 mb-2 w-60 rounded-2xl border border-[#00e5ff]/35 bg-[#111a27]/98 p-3 text-left text-[11px] leading-relaxed text-[#d4cee0] shadow-2xl backdrop-blur-xl">
           <p className="mb-1 flex items-center gap-1.5 font-semibold text-[#00e5ff]">
             <Share className="h-3 w-3" />
             Instalar en iPhone:
@@ -122,7 +122,7 @@ export function MobileAppShell() {
         <Link
           href="/"
           className={`flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[10px] font-medium transition ${
-            isHome ? "text-[#c864ff]" : "text-[#a9a2aa] active:scale-95"
+            isHome ? "text-[#7dd3fc]" : "text-[#9aa9bc] active:scale-95"
           }`}
         >
           <Home className="h-4 w-4" />
@@ -132,7 +132,7 @@ export function MobileAppShell() {
         <Link
           href="/#servicios-directos"
           className={`flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[10px] font-medium transition ${
-            isService ? "text-[#c864ff]" : "text-[#a9a2aa] active:scale-95"
+            isService ? "text-[#7dd3fc]" : "text-[#9aa9bc] active:scale-95"
           }`}
         >
           <LayoutGrid className="h-4 w-4" />
@@ -142,7 +142,7 @@ export function MobileAppShell() {
         <Link
           href="/estados/web/"
           className={`flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[10px] font-medium transition ${
-            isWeb ? "text-[#00e5ff]" : "text-[#a9a2aa] active:scale-95"
+            isWeb ? "text-[#00e5ff]" : "text-[#9aa9bc] active:scale-95"
           }`}
         >
           <Globe className="h-4 w-4" />
@@ -152,9 +152,9 @@ export function MobileAppShell() {
         <button
           type="button"
           onClick={handleOpenAssistant}
-          className="flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[10px] font-medium text-[#f3eff2] transition active:scale-95"
+          className="flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[10px] font-medium text-[#f4f8fd] transition active:scale-95"
         >
-          <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#b026ff]/20 text-[#c864ff] ring-1 ring-[#b026ff]/45">
+          <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#38bdf8]/20 text-[#7dd3fc] ring-1 ring-[#38bdf8]/45">
             <Compass className="h-3.5 w-3.5" />
           </span>
           <span>Asesor</span>

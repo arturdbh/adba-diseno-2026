@@ -14,7 +14,7 @@ import { ParallaxCard } from "@/components/editorial/ParallaxCard";
 /* ============================================================
    PREGUNTAS Y RESPUESTAS (ESTILO ARTSTOCK + / ×) + MAPA OSCURO
    - Layout limpio de 2 columnas con acordeón de líneas finas y
-     botón circular + que gira y se llena de #b026ff al abrir.
+     botón circular + que gira y se llena de #38bdf8 al abrir.
    - Mapa Google 100% ancho en móvil con selector Oscuro / Satélite 3D.
    ============================================================ */
 
@@ -80,7 +80,7 @@ export function FaqMapScene() {
   return (
     <section
       id="faq"
-      className="relative border-t border-white/[0.08] py-20 text-[#f3eff2]"
+      className="relative border-t border-white/[0.08] py-20 text-[#f4f8fd]"
     >
       <script
         type="application/ld+json"
@@ -91,14 +91,14 @@ export function FaqMapScene() {
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:sticky lg:top-24 lg:col-span-5">
             <p className="as-kicker">Preguntas y Respuestas</p>
-            <h2 className="font-display mt-2.5 text-2xl font-extrabold uppercase leading-[1.02] tracking-[-0.03em] text-[#f3eff2] sm:text-3xl lg:text-[2.35rem]">
+            <h2 className="font-display mt-2.5 text-2xl font-extrabold uppercase leading-[1.02] tracking-[-0.03em] text-[#f4f8fd] sm:text-3xl lg:text-[2.35rem]">
               <LiveText
                 id="home.faq.title"
                 fallback="Resuelve tus dudas en segundos."
                 label="FAQ · Título"
               />
             </h2>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#a9a2aa]">
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#9aa9bc]">
               Todo lo esencial sobre tiempos de entrega, archivos, prensa Konica
               Minolta, DTF y pagos claros en nuestro taller de Col. Obrera.
             </p>
@@ -132,7 +132,7 @@ export function FaqMapScene() {
                       aria-controls={`panel-${item.id}`}
                       className="group flex w-full items-center justify-between gap-5 py-6 text-left"
                     >
-                      <span className="font-display text-base font-semibold tracking-[-0.015em] text-[#f3eff2] transition-colors group-hover:text-white sm:text-lg">
+                      <span className="font-display text-base font-semibold tracking-[-0.015em] text-[#f4f8fd] transition-colors group-hover:text-white sm:text-lg">
                         <LiveText
                           id={`faq.${item.id}.q`}
                           fallback={item.question}
@@ -145,8 +145,8 @@ export function FaqMapScene() {
                         aria-hidden="true"
                         className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                           isOpen
-                            ? "rotate-180 border-[#b026ff] bg-[#b026ff] text-white shadow-[0_0_12px_-4px_rgba(176,38,255,0.45)]"
-                            : "border-white/15 bg-transparent text-[#f3eff2] group-hover:border-white/35"
+                            ? "rotate-180 border-[#38bdf8] bg-[#f1f7ff] text-[#0a1019] shadow-[0_0_12px_-4px_rgba(125,211,252,0.45)]"
+                            : "border-white/15 bg-transparent text-[#f4f8fd] group-hover:border-white/35"
                         }`}
                       >
                         <span className="block h-[1.5px] w-3 bg-current" />
@@ -163,7 +163,7 @@ export function FaqMapScene() {
                       role="region"
                       aria-labelledby={`btn-${item.id}`}
                       hidden={!isOpen}
-                      className="pb-6 pr-8 text-sm leading-relaxed text-[#a9a2aa]"
+                      className="pb-6 pr-8 text-sm leading-relaxed text-[#9aa9bc]"
                     >
                       <LiveText
                         id={`faq.${item.id}.a`}
@@ -188,14 +188,14 @@ export function FaqMapScene() {
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="as-kicker">Visítanos en Col. Obrera, CDMX</p>
-              <h2 className="font-display mt-2 text-xl font-extrabold uppercase tracking-[-0.025em] text-[#f3eff2] sm:text-3xl">
+              <h2 className="font-display mt-2 text-xl font-extrabold uppercase tracking-[-0.025em] text-[#f4f8fd] sm:text-3xl">
                 <LiveText
                   id="map.company"
                   fallback="Arte Digital Impresión Digital y Pre-prensa"
                   label="Mapa · Nombre del taller"
                 />
               </h2>
-              <p className="mt-1.5 text-xs text-[#a9a2aa] sm:text-sm">
+              <p className="mt-1.5 text-xs text-[#9aa9bc] sm:text-sm">
                 <LiveText
                   id="map.address"
                   fallback="José T. Cuellar 79A Local H, Col. Obrera, 06800, Cuauhtémoc, CDMX"
@@ -205,14 +205,14 @@ export function FaqMapScene() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
-              <div className="inline-flex rounded-full border border-white/12 bg-[#0d0b14] p-1 text-[11px]">
+              <div className="inline-flex rounded-full border border-white/12 bg-[#111a27] p-1 text-[11px]">
                 <button
                   type="button"
                   onClick={() => setMapMode("dark")}
                   className={`rounded-full px-3.5 py-1.5 font-semibold transition ${
                     mapMode === "dark"
-                      ? "bg-[#b026ff] text-white"
-                      : "text-[#a9a2aa] hover:text-white"
+                      ? "bg-[#f1f7ff] text-[#0a1019]"
+                      : "text-[#9aa9bc] hover:text-white"
                   }`}
                 >
                   Mapa Oscuro
@@ -222,8 +222,8 @@ export function FaqMapScene() {
                   onClick={() => setMapMode("satellite")}
                   className={`rounded-full px-3.5 py-1.5 font-semibold transition ${
                     mapMode === "satellite"
-                      ? "bg-[#b026ff] text-white"
-                      : "text-[#a9a2aa] hover:text-white"
+                      ? "bg-[#f1f7ff] text-[#0a1019]"
+                      : "text-[#9aa9bc] hover:text-white"
                   }`}
                 >
                   Satélite 3D
@@ -244,7 +244,7 @@ export function FaqMapScene() {
 
           <ParallaxCard distance={14}>
           <div className="apple-glass w-full rounded-[24px] p-2.5">
-            <div className="relative h-[280px] w-full overflow-hidden rounded-[18px] border border-white/10 bg-[#000000] sm:h-[330px]">
+            <div className="relative h-[280px] w-full overflow-hidden rounded-[18px] border border-white/10 bg-[#0a1019] sm:h-[330px]">
               <div
                 style={
                   mapMode === "dark"
@@ -290,16 +290,16 @@ export function FaqMapScene() {
             </div>
 
             <div className="mt-2.5 grid gap-2 sm:grid-cols-3">
-              <div className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#000000] px-3.5 py-2.5 text-xs text-[#f3eff2]/85">
-                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#c864ff]" />
+              <div className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#0a1019] px-3.5 py-2.5 text-xs text-[#f4f8fd]/85">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#7dd3fc]" />
                 <span>José T. Cuellar 79A Local H, Col. Obrera</span>
               </div>
-              <div className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#000000] px-3.5 py-2.5 text-xs text-[#f3eff2]/85">
-                <Clock className="h-3.5 w-3.5 shrink-0 text-[#c864ff]" />
+              <div className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#0a1019] px-3.5 py-2.5 text-xs text-[#f4f8fd]/85">
+                <Clock className="h-3.5 w-3.5 shrink-0 text-[#7dd3fc]" />
                 <span>Lun a Vie · 11:00 am a 6:30 pm</span>
               </div>
-              <div className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#000000] px-3.5 py-2.5 text-xs text-[#f3eff2]/85">
-                <Phone className="h-3.5 w-3.5 shrink-0 text-[#c864ff]" />
+              <div className="flex items-center gap-2 rounded-xl border border-white/[0.08] bg-[#0a1019] px-3.5 py-2.5 text-xs text-[#f4f8fd]/85">
+                <Phone className="h-3.5 w-3.5 shrink-0 text-[#7dd3fc]" />
                 <span>Tel / WhatsApp: 55 8393 8608</span>
               </div>
             </div>

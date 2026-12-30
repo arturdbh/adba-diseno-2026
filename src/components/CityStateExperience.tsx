@@ -95,56 +95,56 @@ const SERVICE_CHARACTER_MAP: Record<
   marca: {
     image: "/images/char-diseno.png?v=4",
     alt: "Diseñador gráfico 3D de ADBA con tableta y lápiz digital",
-    tintRgb: "176 38 255",
+    tintRgb: "125 211 252",
     bubble: "Vectores · Pantone",
     chip: "Identidad y Branding",
   },
   web: {
     image: "/images/char-web.png?v=4",
     alt: "Diseñadora web 3D de ADBA con laptop e interfaces digitales",
-    tintRgb: "176 38 255",
+    tintRgb: "125 211 252",
     bubble: "5 Paquetes + IVA",
     chip: "Dominio y Hosting 1er Año",
   },
   impresion: {
     image: "/images/char-impresion.png?v=4",
     alt: "Especialista 3D de impresión sosteniendo pruebas a todo color y abanico Pantone CMYK",
-    tintRgb: "176 38 255",
+    tintRgb: "125 211 252",
     bubble: "Konica 33–120 cm",
     chip: "Prensa Digital CMYK",
   },
   uv: {
     image: "/images/char-uv.png?v=4",
     alt: "Especialista 3D sosteniendo un termo negro personalizado con DTF UV relieve 3D",
-    tintRgb: "176 38 255",
+    tintRgb: "125 211 252",
     bubble: "Relieve 3D UV",
     chip: "Termos · Tazas · Rígidos",
   },
   textil: {
     image: "/images/char-textil.png?v=4",
     alt: "Creadora 3D mostrando una playera negra con estampado DTF Textil HD",
-    tintRgb: "176 38 255",
+    tintRgb: "125 211 252",
     bubble: "DTF Textil HD",
     chip: "Playeras · Gorras · Mandiles",
   },
   promocionales: {
     image: "/images/char-promos.png?v=3",
     alt: "Especialista 3D sosteniendo taza y libreta promocional personalizada",
-    tintRgb: "176 38 255",
+    tintRgb: "125 211 252",
     bubble: "Con tu logotipo",
     chip: "Entregas 24–48h CDMX",
   },
   soporte: {
     image: "/images/char-soporte.png?v=3",
     alt: "Técnico 3D de soporte PC sosteniendo laptop y disco SSD NVMe",
-    tintRgb: "176 38 255",
+    tintRgb: "125 211 252",
     bubble: "SSD · RAM · Software",
     chip: "Diagnóstico en Taller",
   },
   asesor: {
     image: "/images/char-diseno.png?v=4",
     alt: "Asesor digital 3D de ADBA Diseño",
-    tintRgb: "176 38 255",
+    tintRgb: "125 211 252",
     bubble: "Precios al instante",
     chip: "Asesor ADBA 24/7",
   },
@@ -558,8 +558,8 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
           imageHeight={675}
           icon3D={iconMeta}
           badge={`${state.name} · ${promoPackage.localOfferBadge}`}
-          accentHex="#c864ff"
-          glowRgba="rgba(176, 38, 255, 0.36)"
+          accentHex="#7dd3fc"
+          glowRgba="rgba(125,211,252, 0.36)"
           characterImage={SERVICE_CHARACTER_MAP[stateId].image}
           characterAlt={SERVICE_CHARACTER_MAP[stateId].alt}
           characterTintRgb={SERVICE_CHARACTER_MAP[stateId].tintRgb}
@@ -607,7 +607,7 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                 label={`Resumen ${state.name} · Etiqueta`}
               />
             </p>
-            <h2 className="font-display mt-2.5 text-xl font-bold text-[#f3eff2] sm:text-3xl">
+            <h2 className="font-display mt-2.5 text-xl font-bold text-[#f4f8fd] sm:text-3xl">
               <LiveText
                 id={`state.${stateId}.summaryHeadline`}
                 fallback={summary.headline}
@@ -713,12 +713,12 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                   style={
                     {
                       "--card-glow": pkg.featured
-                        ? "rgba(176, 38, 255, 0.16)"
-                        : "rgba(176, 38, 255, 0.09)",
+                        ? "rgba(125,211,252, 0.16)"
+                        : "rgba(125,211,252, 0.09)",
                     } as React.CSSProperties
                   }
                   className={`apple-glass flex h-full flex-col justify-between rounded-[26px] p-6 ${
-                    pkg.featured ? "border-[#b026ff]/50 ring-1 ring-[#b026ff]/30" : ""
+                    pkg.featured ? "border-[#38bdf8]/50 ring-1 ring-[#38bdf8]/30" : ""
                   }`}
                 >
                   <div>
@@ -727,7 +727,7 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                         className={`font-mono-tech inline-flex items-center gap-1 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider ${
                           pkg.featured
                             ? "as-btn-primary text-white"
-                            : "border border-[#b026ff]/35 bg-[#b026ff]/12 text-[#d896ff]"
+                            : "border border-[#38bdf8]/35 bg-[#38bdf8]/12 text-[#bae6fd]"
                         }`}
                       >
                         {pkg.featured ? <Star className="h-3 w-3" /> : null}
@@ -739,7 +739,7 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                       </span>
                     </div>
 
-                    <h3 className="font-display mt-4 text-xl font-bold text-[#f3eff2]">
+                    <h3 className="font-display mt-4 text-xl font-bold text-[#f4f8fd]">
                       <LiveText
                         id={`web.pkg.${pIdx}.name`}
                         fallback={pkg.name}
@@ -748,14 +748,14 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                     </h3>
 
                     <div className="mt-3 flex items-baseline gap-1.5">
-                      <span className="font-display text-3xl font-bold text-[#f3eff2]">
+                      <span className="font-display text-3xl font-bold text-[#f4f8fd]">
                         <LiveText
                           id={`web.pkg.${pIdx}.price`}
                           fallback={pkg.price}
                           label={`Paquete Web #${pIdx + 1} · Precio`}
                         />
                       </span>
-                      <span className="text-xs font-semibold text-[#c864ff]">
+                      <span className="text-xs font-semibold text-[#7dd3fc]">
                         <LiveText
                           id={`web.pkg.${pIdx}.currency`}
                           fallback={pkg.currency}
@@ -764,7 +764,7 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                       </span>
                     </div>
 
-                    <p className="mt-2 text-xs text-[#a9a2aa]">
+                    <p className="mt-2 text-xs text-[#9aa9bc]">
                       <LiveText
                         id={`web.pkg.${pIdx}.idealFor`}
                         fallback={pkg.idealFor}
@@ -773,10 +773,10 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                       />
                     </p>
 
-                    <ul className="mt-4 space-y-2 border-t border-white/10 pt-4 text-xs text-[#f3eff2]/85">
+                    <ul className="mt-4 space-y-2 border-t border-white/10 pt-4 text-xs text-[#f4f8fd]/85">
                       {pkg.features.map((feat) => (
                         <li key={feat} className="flex items-start gap-2">
-                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#c864ff]" />
+                          <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#7dd3fc]" />
                           <span>{feat}</span>
                         </li>
                       ))}
@@ -791,7 +791,7 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                     className={`mt-6 flex w-full items-center justify-center gap-2 rounded-full py-3 text-xs font-semibold transition ${
                       pkg.featured
                         ? "as-btn-primary text-white"
-                        : "border border-[#b026ff]/50 bg-[#b026ff]/15 text-[#f3eff2] hover:bg-[#b026ff] hover:text-white"
+                        : "border border-[#38bdf8]/50 bg-[#f1f7ff]/15 text-[#f4f8fd] hover:bg-[#38bdf8] hover:text-[#0a1019]"
                     }`}
                   >
                     <MessageCircle className="h-3.5 w-3.5" />
@@ -804,16 +804,16 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
 
             {/* TRANSPARENT COMMERCIAL TERMS FOR WEB PACKAGES */}
             <ParallaxCard distance={12}>
-            <div className="apple-glass mt-6 grid gap-3 rounded-[24px] p-5 text-xs text-[#a9a2aa] md:grid-cols-3">
+            <div className="apple-glass mt-6 grid gap-3 rounded-[24px] p-5 text-xs text-[#9aa9bc] md:grid-cols-3">
               <div>
-                <p className="font-semibold text-[#f3eff2]">Precios + IVA y pagos</p>
+                <p className="font-semibold text-[#f4f8fd]">Precios + IVA y pagos</p>
                 <p className="mt-1 leading-relaxed">
                   Todos los paquetes son más IVA (facturación CFDI disponible).
                   Trabajamos con 50% de anticipo al iniciar y 50% al entregar.
                 </p>
               </div>
               <div>
-                <p className="font-semibold text-[#f3eff2]">
+                <p className="font-semibold text-[#f4f8fd]">
                   Renovación a partir del 2.º año
                 </p>
                 <p className="mt-1 leading-relaxed">
@@ -824,7 +824,7 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                 </p>
               </div>
               <div>
-                <p className="font-semibold text-[#f3eff2]">
+                <p className="font-semibold text-[#f4f8fd]">
                   Suscripciones de terceros
                 </p>
                 <p className="mt-1 leading-relaxed">
@@ -843,11 +843,11 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                   <p className="as-kicker">
                     Pólizas Opcionales · Continuidad y Seguridad
                   </p>
-                  <h3 className="font-display mt-2 text-2xl font-bold text-[#f3eff2]">
+                  <h3 className="font-display mt-2 text-2xl font-bold text-[#f4f8fd]">
                     Mantenimiento y Soporte Web.
                   </h3>
                 </div>
-                <span className="text-xs text-[#a9a2aa]">
+                <span className="text-xs text-[#9aa9bc]">
                   Precios + IVA · Renovación de hosting y dominio del 2.º año se cotiza aparte
                 </span>
               </div>
@@ -863,12 +863,12 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                     style={
                       {
                         "--card-glow": plan.featured
-                          ? "rgba(176, 38, 255, 0.16)"
-                          : "rgba(176, 38, 255, 0.09)",
+                          ? "rgba(125,211,252, 0.16)"
+                          : "rgba(125,211,252, 0.09)",
                       } as React.CSSProperties
                     }
                     className={`apple-glass flex h-full flex-col justify-between rounded-[26px] p-6 ${
-                      plan.featured ? "border-[#b026ff]/50 ring-1 ring-[#b026ff]/30" : ""
+                      plan.featured ? "border-[#38bdf8]/50 ring-1 ring-[#38bdf8]/30" : ""
                     }`}
                   >
                     <div>
@@ -876,14 +876,14 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                         className={`font-mono-tech inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider ${
                           plan.featured
                             ? "as-btn-primary text-white"
-                            : "border border-[#b026ff]/35 bg-[#b026ff]/12 text-[#d896ff]"
+                            : "border border-[#38bdf8]/35 bg-[#38bdf8]/12 text-[#bae6fd]"
                         }`}
                       >
                         <ShieldCheck className="h-3 w-3" />
                         {plan.tag}
                       </span>
 
-                      <h4 className="font-display mt-4 text-lg font-bold text-[#f3eff2]">
+                      <h4 className="font-display mt-4 text-lg font-bold text-[#f4f8fd]">
                         <LiveText
                           id={`web.maint.${mIdx}.name`}
                           fallback={plan.name}
@@ -892,26 +892,26 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                       </h4>
 
                       <div className="mt-2.5 flex items-baseline gap-1.5">
-                        <span className="font-display text-3xl font-bold text-[#f3eff2]">
+                        <span className="font-display text-3xl font-bold text-[#f4f8fd]">
                           <LiveText
                             id={`web.maint.${mIdx}.price`}
                             fallback={plan.price}
                             label={`Mantenimiento #${mIdx + 1} · Precio`}
                           />
                         </span>
-                        <span className="text-xs font-semibold text-[#c864ff]">
+                        <span className="text-xs font-semibold text-[#7dd3fc]">
                           {plan.period}
                         </span>
                       </div>
-                      <p className="mt-1 text-[11px] font-medium text-[#d896ff]">
+                      <p className="mt-1 text-[11px] font-medium text-[#bae6fd]">
                         {plan.annualNote}
                       </p>
-                      <p className="mt-2 text-xs text-[#a9a2aa]">{plan.idealFor}</p>
+                      <p className="mt-2 text-xs text-[#9aa9bc]">{plan.idealFor}</p>
 
-                      <ul className="mt-4 space-y-2 border-t border-white/10 pt-4 text-xs text-[#f3eff2]/85">
+                      <ul className="mt-4 space-y-2 border-t border-white/10 pt-4 text-xs text-[#f4f8fd]/85">
                         {plan.highlights.map((h) => (
                           <li key={h} className="flex items-start gap-2">
-                            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#c864ff]" />
+                            <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#7dd3fc]" />
                             <span>{h}</span>
                           </li>
                         ))}
@@ -926,7 +926,7 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                       className={`mt-5 flex w-full items-center justify-center gap-2 rounded-full py-2.5 text-xs font-semibold transition ${
                         plan.featured
                           ? "as-btn-primary text-white"
-                          : "border border-[#b026ff]/50 bg-[#b026ff]/15 text-[#f3eff2] hover:bg-[#b026ff] hover:text-white"
+                          : "border border-[#38bdf8]/50 bg-[#f1f7ff]/15 text-[#f4f8fd] hover:bg-[#38bdf8] hover:text-[#0a1019]"
                       }`}
                     >
                       <MessageCircle className="h-3.5 w-3.5" />
@@ -940,15 +940,15 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
               {/* CLEAR SCOPE: WHAT IS INCLUDED VS NOT INCLUDED (UNIFIED ARTSTOCK PALETTE) */}
               <div className="mt-5 grid gap-5 md:grid-cols-2">
                 <ParallaxCard distance={14} className="h-full">
-                <div className="apple-glass h-full rounded-[24px] border-[#b026ff]/25 p-5">
-                  <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#d896ff]">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#b026ff]" />
+                <div className="apple-glass h-full rounded-[24px] border-[#38bdf8]/25 p-5">
+                  <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#bae6fd]">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#38bdf8]" />
                     <span>Qué SÍ incluye el mantenimiento</span>
                   </p>
-                  <ul className="mt-3.5 space-y-2.5 text-xs leading-relaxed text-[#f3eff2]/85">
+                  <ul className="mt-3.5 space-y-2.5 text-xs leading-relaxed text-[#f4f8fd]/85">
                     {MAINTENANCE_INCLUDED.map((item) => (
                       <li key={item} className="flex items-start gap-2">
-                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#c864ff]" />
+                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#7dd3fc]" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -958,11 +958,11 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
 
                 <ParallaxCard distance={-12} className="h-full">
                 <div className="apple-glass h-full rounded-[24px] p-5">
-                  <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#a9a2aa]">
-                    <XCircle className="h-4 w-4 shrink-0 text-[#a9a2aa]" />
+                  <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#9aa9bc]">
+                    <XCircle className="h-4 w-4 shrink-0 text-[#9aa9bc]" />
                     <span>Qué NO incluye (se cotiza aparte)</span>
                   </p>
-                  <ul className="mt-3.5 space-y-2.5 text-xs leading-relaxed text-[#a9a2aa]">
+                  <ul className="mt-3.5 space-y-2.5 text-xs leading-relaxed text-[#9aa9bc]">
                     {MAINTENANCE_EXCLUDED.map((item) => (
                       <li key={item} className="flex items-start gap-2">
                         <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-white/40" />
@@ -1102,7 +1102,7 @@ export function CityStateExperience({ stateId }: { stateId: CityStateId }) {
                 <button
                   type="button"
                   onClick={() => handleStateWhatsApp(item.title)}
-                  className="mt-6 flex w-full items-center justify-center gap-2 rounded-full border border-[#b026ff]/45 bg-[#b026ff]/12 px-4 py-2.5 text-xs font-semibold text-[#f3eff2] transition hover:border-[#b026ff] hover:bg-[#b026ff] hover:text-white"
+                  className="mt-6 flex w-full items-center justify-center gap-2 rounded-full border border-[#38bdf8]/45 bg-[#f1f7ff]/12 px-4 py-2.5 text-xs font-semibold text-[#f4f8fd] transition hover:border-[#38bdf8] hover:bg-[#38bdf8] hover:text-[#0a1019]"
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
                   <span>Cotizar esta opción</span>

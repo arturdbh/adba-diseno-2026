@@ -44,15 +44,15 @@ export function ParallaxHeroBanner({
   badge,
   title,
   subtitle,
-  accentHex = "#c864ff",
-  glowRgba = "rgba(176, 38, 255, 0.12)",
+  accentHex = "#7dd3fc",
+  glowRgba = "rgba(125,211,252, 0.12)",
   icon3D,
   showLogo = false,
   actions,
   compact = false,
   characterImage,
   characterAlt,
-  characterTintRgb = "176 38 255",
+  characterTintRgb = "125 211 252",
   characterBubble,
   characterChip,
 }: ParallaxHeroBannerProps) {
@@ -94,7 +94,7 @@ export function ParallaxHeroBanner({
           "--tinte": characterTintRgb,
         } as React.CSSProperties
       }
-      className={`relative overflow-hidden rounded-[30px] border border-white/[0.1] bg-[#000000]/82 shadow-[0_32px_90px_-30px_rgba(0,0,0,0.95)] ${
+      className={`relative overflow-hidden rounded-[30px] border border-white/[0.1] bg-[#0a1019]/82 shadow-[0_32px_90px_-30px_rgba(0,0,0,0.95)] ${
         compact
           ? "min-h-[300px] sm:min-h-[340px]"
           : "min-h-[400px] sm:min-h-[450px]"
@@ -130,7 +130,7 @@ export function ParallaxHeroBanner({
       {/* Atmospheric Scrims */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#000000]/96 via-[#000000]/78 to-[#000000]/60"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0a1019]/96 via-[#0a1019]/78 to-[#0a1019]/60"
       />
       <div
         aria-hidden="true"
@@ -168,7 +168,7 @@ export function ParallaxHeroBanner({
 
             {badge ? (
               <span
-                className="as-kicker rounded-full border border-white/12 bg-[#0d0b14]/90 px-3.5 py-1.5"
+                className="as-kicker rounded-full border border-white/12 bg-[#111a27]/90 px-3.5 py-1.5"
                 style={{ color: accentHex }}
               >
                 {badge}
@@ -177,7 +177,7 @@ export function ParallaxHeroBanner({
           </div>
 
           <h1
-            className={`font-display mt-4 font-extrabold uppercase leading-[1.03] tracking-[-0.03em] text-[#f3eff2] ${
+            className={`font-display mt-4 font-extrabold uppercase leading-[1.03] tracking-[-0.03em] text-[#f4f8fd] ${
               compact
                 ? "text-2xl sm:text-3xl lg:text-[2.45rem]"
                 : "text-2xl sm:text-4xl lg:text-[2.75rem]"
@@ -187,7 +187,7 @@ export function ParallaxHeroBanner({
           </h1>
 
           {subtitle ? (
-            <p className="mt-3.5 max-w-xl text-xs leading-relaxed text-[#a9a2aa] sm:text-sm">
+            <p className="mt-3.5 max-w-xl text-xs leading-relaxed text-[#9aa9bc] sm:text-sm">
               {subtitle}
             </p>
           ) : null}
@@ -238,7 +238,7 @@ export function ParallaxHeroBanner({
               <div className="relative z-10 mt-3.5 flex w-full max-w-[300px] justify-center">
                 <span className="as-svc-chip-clean">
                   <span
-                    className="h-2 w-2 rounded-full bg-[#c864ff] shadow-[0_0_8px_#c864ff]"
+                    className="h-2 w-2 rounded-full bg-[#7dd3fc] shadow-[0_0_8px_#7dd3fc]"
                     aria-hidden="true"
                   />
                   <span>{characterChip}</span>

@@ -44,7 +44,7 @@ export const EDITORIAL_NAV_ITEMS: EditorialNavItem[] = [
     category: "Estudio",
     tagline: "Portada principal, proceso de trabajo y ubicación en Col. Obrera.",
     preview: "/images/svc3d-asesor-1.jpg?v=3",
-    accent: "#b026ff",
+    accent: "#38bdf8",
     waText: "Hola ADBA ad Quiero información general sobre sus servicios.",
   },
   {
@@ -53,7 +53,7 @@ export const EDITORIAL_NAV_ITEMS: EditorialNavItem[] = [
     category: "Identidad",
     tagline: "Logotipos vectoriales, Manual Pantone, tarjetas mate/brillo y papelería.",
     preview: "/images/svc3d-marca-1.jpg?v=3",
-    accent: "#b026ff",
+    accent: "#38bdf8",
     waText: "Hola ADBA ad [Diseño Gráfico] Quiero cotizar logotipo o identidad visual.",
   },
   {
@@ -80,7 +80,7 @@ export const EDITORIAL_NAV_ITEMS: EditorialNavItem[] = [
     category: "Rígidos",
     tagline: "Barniz brillante en relieve 3D para termos, tazas, vidrio y acrílico.",
     preview: "/images/svc3d-uv-1.jpg?v=3",
-    accent: "#b026ff",
+    accent: "#38bdf8",
     waText: "Hola ADBA ad [DTF UV] Quiero cotizar estampado DTF UV en rígidos.",
   },
   {
@@ -98,7 +98,7 @@ export const EDITORIAL_NAV_ITEMS: EditorialNavItem[] = [
     category: "Con tu logo",
     tagline: "Termos insulados, tazas cerámicas/mágicas, libretas curpiel y USBs.",
     preview: "/images/svc3d-promos-1.jpg?v=3",
-    accent: "#c864ff",
+    accent: "#7dd3fc",
     waText: "Hola ADBA ad [Promocionales] Quiero cotizar artículos promocionales.",
   },
   {
@@ -181,7 +181,7 @@ export function EditorialMenuOverlay({
                   className="h-8 w-auto object-contain"
                 />
                 <span className="hidden h-4 w-px bg-white/15 sm:block" />
-                <span className="font-mono-tech hidden text-[11px] uppercase tracking-[0.14em] text-[#a9a2aa] sm:inline">
+                <span className="font-mono-tech hidden text-[11px] uppercase tracking-[0.14em] text-[#9aa9bc] sm:inline">
                   Directorio de Servicios · CDMX
                 </span>
               </div>
@@ -190,7 +190,7 @@ export function EditorialMenuOverlay({
                 type="button"
                 onClick={onClose}
                 aria-label="Cerrar menú"
-                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-[#141020] px-3.5 text-xs font-semibold text-white transition hover:border-[#b026ff] hover:bg-[#b026ff]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/15 bg-[#162233] px-3.5 text-xs font-semibold text-white transition hover:border-[#38bdf8] hover:bg-[#38bdf8]"
               >
                 <span>Cerrar</span>
                 <X className="h-3.5 w-3.5" />
@@ -213,33 +213,33 @@ export function EditorialMenuOverlay({
                       onFocus={() => setActiveItem(item)}
                       className={`group relative flex flex-col justify-between rounded-2xl border p-4 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                         isSelected
-                          ? "border-[#b026ff]/55 bg-[#141020]"
-                          : "border-white/[0.08] bg-[#0d0b14] hover:border-[#b026ff]/40 hover:bg-[#141020]"
+                          ? "border-[#38bdf8]/55 bg-[#162233]"
+                          : "border-white/[0.08] bg-[#111a27] hover:border-[#38bdf8]/40 hover:bg-[#162233]"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
                           <span
-                            className="h-2 w-2 rounded-full bg-[#b026ff]"
+                            className="h-2 w-2 rounded-full bg-[#38bdf8]"
                           />
-                          <span className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.14em] text-[#a9a2aa]">
+                          <span className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.14em] text-[#9aa9bc]">
                             {String(idx + 1).padStart(2, "0")} · {item.category}
                           </span>
                         </div>
 
-                        <ArrowUpRight className="h-3.5 w-3.5 text-white/35 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#c864ff]" />
+                        <ArrowUpRight className="h-3.5 w-3.5 text-white/35 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#7dd3fc]" />
                       </div>
 
                       <div className="mt-3">
-                        <p className="font-display text-base font-bold tracking-tight text-[#f3eff2]">
+                        <p className="font-display text-base font-bold tracking-tight text-[#f4f8fd]">
                           {item.label}
                           {isCurrent ? (
-                            <span className="ml-2 rounded-full bg-[#b026ff]/20 px-2 py-0.5 text-[10px] font-semibold text-[#d896ff]">
+                            <span className="ml-2 rounded-full bg-[#38bdf8]/20 px-2 py-0.5 text-[10px] font-semibold text-[#bae6fd]">
                               Actual
                             </span>
                           ) : null}
                         </p>
-                        <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-[#a9a2aa] group-hover:text-[#f3eff2]/80">
+                        <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-[#9aa9bc] group-hover:text-[#f4f8fd]/80">
                           {item.tagline}
                         </p>
                       </div>
@@ -249,7 +249,7 @@ export function EditorialMenuOverlay({
               </div>
 
               {/* Right 5 Cols (Desktop): Fixed Live Preview Panel */}
-              <div className="hidden flex-col justify-between border-l border-white/10 bg-[#000000] p-6 lg:col-span-5 lg:flex">
+              <div className="hidden flex-col justify-between border-l border-white/10 bg-[#0a1019] p-6 lg:col-span-5 lg:flex">
                 <div className="flex flex-1 flex-col">
                   <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/12 bg-black">
                     <AnimatePresence mode="wait">
@@ -268,16 +268,16 @@ export function EditorialMenuOverlay({
                       />
                     </AnimatePresence>
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-                    <span className="font-mono-tech absolute bottom-3 left-3 rounded-full border border-[#b026ff]/40 bg-[#000000]/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#d896ff] backdrop-blur-md">
+                    <span className="font-mono-tech absolute bottom-3 left-3 rounded-full border border-[#38bdf8]/40 bg-[#0a1019]/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#bae6fd] backdrop-blur-md">
                       {activeItem.category}
                     </span>
                   </div>
 
                   <div className="mt-5">
-                    <h3 className="font-display text-xl font-bold text-[#f3eff2]">
+                    <h3 className="font-display text-xl font-bold text-[#f4f8fd]">
                       {activeItem.label}
                     </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-[#a9a2aa]">
+                    <p className="mt-2 text-xs leading-relaxed text-[#9aa9bc]">
                       {activeItem.tagline}
                     </p>
                   </div>
@@ -303,9 +303,9 @@ export function EditorialMenuOverlay({
                       onWhatsApp?.();
                       onClose();
                     }}
-                    className="flex w-full items-center justify-center gap-2 rounded-full border border-white/12 bg-[#0d0b14] py-2.5 text-xs font-semibold text-[#f3eff2] transition hover:border-[#b026ff] hover:bg-[#141020]"
+                    className="flex w-full items-center justify-center gap-2 rounded-full border border-white/12 bg-[#111a27] py-2.5 text-xs font-semibold text-[#f4f8fd] transition hover:border-[#38bdf8] hover:bg-[#162233]"
                   >
-                    <MessageCircle className="h-3.5 w-3.5 text-[#c864ff]" />
+                    <MessageCircle className="h-3.5 w-3.5 text-[#7dd3fc]" />
                     <span>Cotizar {activeItem.label} por WhatsApp</span>
                   </a>
                 </div>
@@ -313,9 +313,9 @@ export function EditorialMenuOverlay({
             </div>
 
             {/* Compact Footer */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#000000] px-5 py-3 text-[11px] text-[#a9a2aa] sm:px-7">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#0a1019] px-5 py-3 text-[11px] text-[#9aa9bc] sm:px-7">
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 text-[#c864ff]" />
+                <MapPin className="h-3.5 w-3.5 text-[#7dd3fc]" />
                 José T. Cuellar 79A Local H · Col. Obrera, CDMX
               </span>
               <div className="flex flex-wrap items-center gap-3">
@@ -324,7 +324,7 @@ export function EditorialMenuOverlay({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackAdbaEvent("social_click", "facebook")}
-                  className="inline-flex items-center gap-1 font-medium text-[#f3eff2] transition hover:text-[#00e5ff]"
+                  className="inline-flex items-center gap-1 font-medium text-[#f4f8fd] transition hover:text-[#00e5ff]"
                 >
                   <span>Facebook</span>
                   <ArrowUpRight className="h-3 w-3 text-[#00e5ff]" />
@@ -334,7 +334,7 @@ export function EditorialMenuOverlay({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackAdbaEvent("social_click", "instagram")}
-                  className="inline-flex items-center gap-1 font-medium text-[#f3eff2] transition hover:text-[#ff6700]"
+                  className="inline-flex items-center gap-1 font-medium text-[#f4f8fd] transition hover:text-[#ff6700]"
                 >
                   <span>Instagram</span>
                   <ArrowUpRight className="h-3 w-3 text-[#ff6700]" />
@@ -344,13 +344,13 @@ export function EditorialMenuOverlay({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackAdbaEvent("social_click", "tiktok")}
-                  className="inline-flex items-center gap-1 font-medium text-[#f3eff2] transition hover:text-[#c864ff]"
+                  className="inline-flex items-center gap-1 font-medium text-[#f4f8fd] transition hover:text-[#7dd3fc]"
                 >
                   <span>TikTok</span>
-                  <ArrowUpRight className="h-3 w-3 text-[#c864ff]" />
+                  <ArrowUpRight className="h-3 w-3 text-[#7dd3fc]" />
                 </a>
                 <span className="hidden items-center gap-1.5 sm:inline-flex">
-                  <Clock className="h-3.5 w-3.5 text-[#c864ff]" />
+                  <Clock className="h-3.5 w-3.5 text-[#7dd3fc]" />
                   Lun a Vie 11:00 am – 6:30 pm
                 </span>
               </div>

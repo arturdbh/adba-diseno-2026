@@ -91,7 +91,7 @@ const UV_PRODUCTS: Record<UvProductId, RigidProductSpec> = {
 };
 
 /**
- * Generates a high-DPI dark studio beveled acrylic plaque image on pure #000000
+ * Generates a high-DPI dark studio beveled acrylic plaque image on pure #0a1019
  * so the compositor has realistic lighting, reflection, and glass edge bevels.
  */
 function createAcrylicPlaqueImage(): Promise<HTMLImageElement> {
@@ -100,7 +100,7 @@ function createAcrylicPlaqueImage(): Promise<HTMLImageElement> {
   c.height = 720;
   const ctx = c.getContext("2d")!;
 
-  ctx.fillStyle = "#000000";
+  ctx.fillStyle = "#0a1019";
   ctx.fillRect(0, 0, 1280, 720);
 
   // Subtle ambient rim glow behind plaque
@@ -456,7 +456,7 @@ export function DtfUvUploaderStudio({
             </button>
 
             {detectedWhiteBg && removeWhiteBg ? (
-              <span className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1 rounded-full border border-[#b026ff]/45 bg-[#000000]/85 px-2.5 py-1 text-[10px] font-semibold text-[#d896ff] backdrop-blur-md">
+              <span className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1 rounded-full border border-[#38bdf8]/45 bg-[#0a1019]/85 px-2.5 py-1 text-[10px] font-semibold text-[#bae6fd] backdrop-blur-md">
                 <CheckCircle2 className="h-3 w-3" />
                 Fondo blanco removido
               </span>
@@ -623,7 +623,7 @@ export function DtfUvUploaderStudio({
 
           <div className="space-y-2">
             {downloadedNotice ? (
-              <div className="flex items-center gap-2 rounded-2xl border border-[#b026ff]/40 bg-[#b026ff]/12 px-3.5 py-2 text-[11px] font-medium text-[#f3eff2]">
+              <div className="flex items-center gap-2 rounded-2xl border border-[#38bdf8]/40 bg-[#38bdf8]/12 px-3.5 py-2 text-[11px] font-medium text-[#f4f8fd]">
                 <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
                 <span>
                   Vista previa PNG descargada. ¡Adjúntala en tu WhatsApp para cotizar exacto!

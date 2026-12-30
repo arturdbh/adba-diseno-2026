@@ -19,13 +19,13 @@ export default function ContactoPage() {
       <main className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
         <ParallaxCard distance={14}>
         <div className="apple-glass rounded-3xl p-7 sm:p-12">
-          <p className="font-mono-tech text-xs font-semibold uppercase tracking-[0.2em] text-[#c864ff]">
+          <p className="font-mono-tech text-xs font-semibold uppercase tracking-[0.2em] text-[#7dd3fc]">
             Contacto Directo · Col. Obrera, CDMX
           </p>
           <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
             Cotiza tu proyecto hoy mismo
           </h1>
-          <p className="mt-3 max-w-2xl text-sm text-[#a9a2aa] sm:text-base">
+          <p className="mt-3 max-w-2xl text-sm text-[#9aa9bc] sm:text-base">
             Atención directa sin bots eternos: escríbenos por WhatsApp, llámanos o pásate directo
             por nuestro taller en Ciudad de México.
           </p>
@@ -36,41 +36,41 @@ export default function ContactoPage() {
               href="https://www.adbadiseno.com/w/"
               target="_blank"
               rel="noopener noreferrer"
-              className="apple-glass block h-full rounded-2xl border-[#b026ff]/40 p-5 transition hover:border-[#b026ff]"
+              className="apple-glass block h-full rounded-2xl border-[#38bdf8]/40 p-5 transition hover:border-[#38bdf8]"
             >
-              <MessageCircle className="h-5 w-5 text-[#c864ff]" />
+              <MessageCircle className="h-5 w-5 text-[#7dd3fc]" />
               <p className="mt-3 text-sm font-bold text-white">WhatsApp Directo</p>
-              <p className="mt-1 font-mono-tech text-xs text-[#d896ff]">55 8393 8608</p>
+              <p className="mt-1 font-mono-tech text-xs text-[#bae6fd]">55 8393 8608</p>
             </a>
             </ParallaxCard>
 
             <ParallaxCard distance={-10}>
             <a
               href="tel:+525583938608"
-              className="apple-glass block h-full rounded-2xl p-5 transition hover:border-[#b026ff]"
+              className="apple-glass block h-full rounded-2xl p-5 transition hover:border-[#38bdf8]"
             >
-              <Phone className="h-5 w-5 text-[#c864ff]" />
+              <Phone className="h-5 w-5 text-[#7dd3fc]" />
               <p className="mt-3 text-sm font-bold text-white">Teléfono</p>
-              <p className="mt-1 font-mono-tech text-xs text-[#a9a2aa]">+52 55 8393 8608</p>
+              <p className="mt-1 font-mono-tech text-xs text-[#9aa9bc]">+52 55 8393 8608</p>
             </a>
             </ParallaxCard>
 
             <ParallaxCard distance={12}>
             <a
               href="mailto:artur@adbadiseno.com"
-              className="apple-glass block h-full rounded-2xl p-5 transition hover:border-[#b026ff]"
+              className="apple-glass block h-full rounded-2xl p-5 transition hover:border-[#38bdf8]"
             >
-              <Mail className="h-5 w-5 text-[#c864ff]" />
+              <Mail className="h-5 w-5 text-[#7dd3fc]" />
               <p className="mt-3 text-sm font-bold text-white">Correo Oficial</p>
-              <p className="mt-1 font-mono-tech text-xs text-[#a9a2aa]">artur@adbadiseno.com</p>
+              <p className="mt-1 font-mono-tech text-xs text-[#9aa9bc]">artur@adbadiseno.com</p>
             </a>
             </ParallaxCard>
 
             <ParallaxCard distance={-10}>
             <div className="apple-glass h-full rounded-2xl p-5">
-              <Clock className="h-5 w-5 text-[#c864ff]" />
+              <Clock className="h-5 w-5 text-[#7dd3fc]" />
               <p className="mt-3 text-sm font-bold text-white">Horario</p>
-              <p className="mt-1 text-xs text-[#a9a2aa]">Lun a Vie · 11:00 am a 6:30 pm</p>
+              <p className="mt-1 text-xs text-[#9aa9bc]">Lun a Vie · 11:00 am a 6:30 pm</p>
             </div>
             </ParallaxCard>
           </div>
@@ -90,7 +90,7 @@ export default function ContactoPage() {
             <h2 className="font-display text-lg font-bold text-white">
               Cotizador rápido directo a WhatsApp
             </h2>
-            <p className="mt-1 text-xs text-[#a9a2aa]">
+            <p className="mt-1 text-xs text-[#9aa9bc]">
               Cuéntanos qué necesitas (medidas, cantidad o paquete web) y abre el chat listo para
               cotizar.
             </p>
@@ -104,11 +104,11 @@ export default function ContactoPage() {
                 type="text"
                 required
                 placeholder="Ej. Quiero cotizar 2 metros de DTF Textil o Paquete Web Pyme Pro..."
-                className="flex-1 rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-xs text-white placeholder:text-white/35 focus:border-[#b026ff] focus:outline-none"
+                className="flex-1 rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-xs text-white placeholder:text-white/35 focus:border-[#38bdf8] focus:outline-none"
               />
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#b026ff] px-6 py-3 text-xs font-bold text-white transition hover:bg-[#bf40ff]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#f1f7ff] px-6 py-3 text-xs font-bold text-[#0a1019] transition hover:bg-white"
               >
                 <span>Enviar por WhatsApp</span>
               </button>
@@ -119,8 +119,8 @@ export default function ContactoPage() {
           {/* Address + Dark Map */}
           <ParallaxCard distance={12}>
           <div className="apple-glass mt-8 rounded-2xl p-4">
-            <p className="mb-3 flex items-center gap-2 text-xs font-semibold text-[#f3eff2]">
-              <MapPin className="h-4 w-4 text-[#c864ff]" />
+            <p className="mb-3 flex items-center gap-2 text-xs font-semibold text-[#f4f8fd]">
+              <MapPin className="h-4 w-4 text-[#7dd3fc]" />
               José T. Cuellar 79A Local H, Col. Obrera, Cuauhtémoc, C.P. 06800, Ciudad de México
             </p>
             <div className="relative h-[300px] w-full overflow-hidden rounded-xl">
@@ -147,7 +147,7 @@ export default function ContactoPage() {
           </div>
           </ParallaxCard>
 
-          <div className="mt-6 flex flex-wrap items-center gap-4 text-xs text-[#a9a2aa]">
+          <div className="mt-6 flex flex-wrap items-center gap-4 text-xs text-[#9aa9bc]">
             <Link href="/acerca/" className="hover:text-white hover:underline">
               Acerca de ADBA Diseño
             </Link>
@@ -160,7 +160,7 @@ export default function ContactoPage() {
               href="https://www.facebook.com/adbadiseno"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#c864ff]"
+              className="hover:text-[#7dd3fc]"
             >
               Facebook
             </a>
@@ -169,7 +169,7 @@ export default function ContactoPage() {
               href="https://www.instagram.com/arturdbh/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#c864ff]"
+              className="hover:text-[#7dd3fc]"
             >
               Instagram
             </a>
@@ -178,7 +178,7 @@ export default function ContactoPage() {
               href="https://www.tiktok.com/@arturodbh"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#c864ff]"
+              className="hover:text-[#7dd3fc]"
             >
               TikTok
             </a>

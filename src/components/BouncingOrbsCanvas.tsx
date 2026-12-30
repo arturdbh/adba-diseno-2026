@@ -4,8 +4,8 @@ import React, { useEffect, useRef } from "react";
 
 /* ============================================================
    BOUNCING LUMINOUS ORBS CANVAS — PALETA ARTSTOCK ARMONIZADA
-   - Orbes tenues en tonos carmesí/vino/magenta/coral (#b026ff,
-     #3d0f66, #c2306f, #c864ff, #d64fd0) que armonizan con #000000
+   - Orbes tenues en tonos carmesí/vino/magenta/coral (#38bdf8,
+     #3d0f66, #c2306f, #7dd3fc, #d64fd0) que armonizan con #0a1019
      sin competir con la lectura ni las cartas 3D.
    ============================================================ */
 
@@ -20,10 +20,10 @@ interface Orb {
 }
 
 const ARTSTOCK_ORB_SPECS = [
-  { color: "176, 38, 255", radius: 240, alpha: 0.22, vx: 1.35, vy: 1.05 },
+  { color: "125, 211, 252", radius: 240, alpha: 0.22, vx: 1.35, vy: 1.05 },
   { color: "110, 30, 46", radius: 270, alpha: 0.26, vx: -1.2, vy: 1.15 },
   { color: "194, 48, 111", radius: 230, alpha: 0.2, vx: 1.3, vy: -1.1 },
-  { color: "176, 38, 255", radius: 205, alpha: 0.16, vx: -1.15, vy: -1.0 },
+  { color: "125, 211, 252", radius: 205, alpha: 0.16, vx: -1.15, vy: -1.0 },
   { color: "214, 79, 208", radius: 215, alpha: 0.14, vx: 1.1, vy: 1.2 },
 ];
 

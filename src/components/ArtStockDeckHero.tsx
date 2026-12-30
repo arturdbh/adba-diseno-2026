@@ -49,7 +49,7 @@ const DECK_CARDS: DeckCardItem[] = [
     href: "/estados/impresion",
     image: "/images/char-impresion.png?v=4",
     alt: "Especialista 3D de impresión sosteniendo pruebas a todo color y abanico Pantone CMYK",
-    tinteRgb: "176 38 255",
+    tinteRgb: "125 211 252",
   },
   {
     id: "diseno",
@@ -60,7 +60,7 @@ const DECK_CARDS: DeckCardItem[] = [
     href: "/estados/marca",
     image: "/images/char-diseno.png?v=4",
     alt: "Diseñador gráfico 3D de ADBA Diseño con tableta digital y lápiz óptico neón",
-    tinteRgb: "176 38 255",
+    tinteRgb: "125 211 252",
   },
   {
     id: "web",
@@ -71,7 +71,7 @@ const DECK_CARDS: DeckCardItem[] = [
     href: "/estados/web",
     image: "/images/char-web.png?v=4",
     alt: "Diseñadora web 3D con lentes y laptop mostrando interfaces digitales modernas",
-    tinteRgb: "176 38 255",
+    tinteRgb: "125 211 252",
   },
   {
     id: "uv",
@@ -82,7 +82,7 @@ const DECK_CARDS: DeckCardItem[] = [
     href: "/estados/uv",
     image: "/images/char-uv.png?v=4",
     alt: "Especialista 3D con barba sosteniendo un termo negro con logotipo DTF UV en relieve 3D",
-    tinteRgb: "176 38 255",
+    tinteRgb: "125 211 252",
   },
   {
     id: "textil",
@@ -93,7 +93,7 @@ const DECK_CARDS: DeckCardItem[] = [
     href: "/estados/textil",
     image: "/images/char-textil.png?v=4",
     alt: "Creadora 3D urbana sosteniendo una playera negra con estampado DTF Textil fénix a todo color",
-    tinteRgb: "176 38 255",
+    tinteRgb: "125 211 252",
   },
 ];
 
@@ -181,7 +181,7 @@ export function ArtStockDeckHero() {
   };
 
   return (
-    <div className="as-hero rounded-[30px] border border-white/[0.1] bg-[#000000]/70 px-4 backdrop-blur-xl sm:px-6">
+    <div className="as-hero rounded-[30px] border border-[#c8e0f8]/[0.14] bg-[#0e1724]/65 px-4 backdrop-blur-xl sm:px-6">
       {/* 100% ArtStock Layered Background (SIN silueta ADBA): Particles + Grid + Perspective Floor + Viewfinder + Crimson Glow */}
       <div className="as-particulas" aria-hidden="true" />
       <div className="as-hero-grid" aria-hidden="true" />
@@ -234,7 +234,7 @@ export function ArtStockDeckHero() {
                             ? `${card.name}: ${card.tagline}. Abrir sección`
                             : `Traer al frente ${card.name}: ${card.tagline}`
                         }
-                        className="as-card as-pj block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c864ff]"
+                        className="as-card as-pj block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7dd3fc]"
                       >
                         <span className="as-pj-panel" aria-hidden="true" />
                         <span className="as-pj-img">
@@ -266,9 +266,9 @@ export function ArtStockDeckHero() {
       <div className="relative z-10 mt-2 flex flex-wrap items-center justify-center gap-2">
         <Link
           href={activeCard.href}
-          className="inline-flex items-center gap-2 rounded-full border border-[#b026ff]/45 bg-[#0d0b14]/95 px-4 py-1.5 text-xs font-semibold text-[#f3eff2] shadow-[0_8px_24px_-8px_rgba(176,38,255,0.6)] transition hover:border-[#c864ff] hover:bg-[#b026ff]"
+          className="inline-flex items-center gap-2 rounded-full border border-[#c8e0f8]/20 bg-[#142030]/80 px-4 py-1.5 text-xs font-semibold text-[#f4f8fd] backdrop-blur-xl shadow-[0_8px_24px_-10px_rgba(125,211,252,0.3)] transition hover:border-[#7dd3fc]/55 hover:bg-[#f1f7ff] hover:text-[#0a1019]"
         >
-          <span className="font-mono-tech text-[10px] text-[#d896ff]">
+          <span className="font-mono-tech text-[10px] text-[#7dd3fc]">
             {activeCard.num}
           </span>
           <span>{activeCard.ctaLabel}</span>
@@ -279,7 +279,7 @@ export function ArtStockDeckHero() {
           type="button"
           onClick={() => setPaused((v) => !v)}
           aria-pressed={paused}
-          className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#0d0b14]/85 px-3 py-1.5 text-[10px] uppercase tracking-[0.12em] text-[#a9a2aa] transition hover:border-white/30 hover:text-white"
+          className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-[#c8e0f8]/15 bg-[#142030]/65 px-3 py-1.5 text-[10px] uppercase tracking-[0.12em] text-[#9aa9bc] backdrop-blur-xl transition hover:border-[#c8e0f8]/35 hover:text-white"
         >
           {paused ? (
             <>
@@ -297,12 +297,12 @@ export function ArtStockDeckHero() {
 
       {/* HERO COPY — BALANCED PROPORTIONED TITLE (NOT OVERSIZED) */}
       <div className="relative z-10 mx-auto mt-5 flex max-w-3xl flex-col items-center text-center">
-        <p className="font-mono-tech inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-[10px] uppercase tracking-[0.14em] text-[#f3eff2]">
+        <p className="font-mono-tech inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-[10px] uppercase tracking-[0.14em] text-[#f4f8fd]">
           <span className="as-live-dot" aria-hidden="true" />
           <span>Col. Obrera, CDMX · Taller propio · Entregas 24–48h</span>
         </p>
 
-        <h1 className="font-display mt-4 text-2xl font-extrabold uppercase leading-[1.02] tracking-[-0.03em] text-[#f3eff2] sm:text-4xl lg:text-[2.95rem]">
+        <h1 className="font-display mt-4 text-2xl font-extrabold uppercase leading-[1.02] tracking-[-0.03em] text-[#f4f8fd] sm:text-4xl lg:text-[2.95rem]">
           <LiveText
             id="home.hero.title1"
             fallback="Tu marca, tus productos y tu web."
@@ -317,7 +317,7 @@ export function ArtStockDeckHero() {
           </span>
         </h1>
 
-        <p className="mt-3 max-w-[54ch] text-xs leading-relaxed text-[#a9a2aa] sm:text-sm">
+        <p className="mt-3 max-w-[54ch] text-xs leading-relaxed text-[#9aa9bc] sm:text-sm">
           <LiveText
             id="home.hero.subtitle"
             fallback="Diseño Gráfico, Impresión Digital Konica Minolta 33–120 cm, DTF UV 3D, DTF Textil, Promocionales, Soporte PC y Páginas Web MX."
@@ -333,7 +333,7 @@ export function ArtStockDeckHero() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={trackWhatsappClick}
-              className="as-btn-primary inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 py-2.5 text-xs font-semibold text-white sm:text-sm"
+              className="as-btn-primary inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 py-2.5 text-xs font-semibold text-[#0a1019] sm:text-sm"
             >
               <MessageCircle className="h-4 w-4" />
               <span>Atención por WhatsApp</span>
@@ -344,15 +344,15 @@ export function ArtStockDeckHero() {
           <Magnetic strength={0.18}>
             <a
               href="#servicios-directos"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.03] px-5 py-2.5 text-xs font-semibold text-[#f3eff2] transition hover:border-white/35 hover:bg-white/[0.08] sm:text-sm"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#c8e0f8]/18 bg-white/[0.05] px-5 py-2.5 text-xs font-semibold text-[#f4f8fd] backdrop-blur-xl transition hover:border-[#7dd3fc]/45 hover:bg-white/[0.1] sm:text-sm"
             >
               <span>Ver los 7 servicios</span>
-              <ChevronRight className="h-4 w-4 text-[#c864ff]" />
+              <ChevronRight className="h-4 w-4 text-[#7dd3fc]" />
             </a>
           </Magnetic>
         </div>
 
-        <div className="font-mono-tech mt-7 flex w-full flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-4 text-[10px] uppercase tracking-[0.14em] text-[#a9a2aa]">
+        <div className="font-mono-tech mt-7 flex w-full flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-4 text-[10px] uppercase tracking-[0.14em] text-[#9aa9bc]">
           <span className="inline-flex items-center gap-2">
             <span className="as-live-dot" aria-hidden="true" />
             Haz clic en cualquier carta para traerla al frente

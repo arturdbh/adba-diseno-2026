@@ -18,7 +18,7 @@ export function ScrollProgressBar() {
       className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[2px] origin-left"
       style={{
         scaleX: reduce ? scrollYProgress : smooth,
-        background: "#b026ff",
+        background: "#38bdf8",
       }}
     />
   );

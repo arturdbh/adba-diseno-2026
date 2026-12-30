@@ -13,7 +13,7 @@ import { ParallaxCard } from "@/components/editorial/ParallaxCard";
 
 /* ============================================================
    PORTAFOLIO INTERACTIVO DE PÁGINAS WEB — 5 SITIOS DEMO COMPLETOS
-   Integrado al lenguaje visual ArtStock (Obsidiana #0d0b14 + Carmesí #b026ff).
+   Integrado al lenguaje visual ArtStock (Obsidiana #111a27 + Carmesí #38bdf8).
    Sin texto encimado sobre imágenes, sin acentos arcoíris ni botones verdes.
    ============================================================ */
 
@@ -124,14 +124,14 @@ export function WebPortfolioShowcase() {
     <section className="mt-16">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
         <div>
-          <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.2em] text-[#c864ff]">
+          <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.2em] text-[#7dd3fc]">
             Portafolio Funcional · 5 Sitios Demo Reales
           </p>
-          <h2 className="font-display mt-1.5 text-2xl font-extrabold tracking-tight text-[#f3eff2] sm:text-3xl">
+          <h2 className="font-display mt-1.5 text-2xl font-extrabold tracking-tight text-[#f4f8fd] sm:text-3xl">
             Abre y navega un sitio completo por cada paquete.
           </h2>
         </div>
-        <span className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#a9a2aa]">
+        <span className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#9aa9bc]">
           100% interactivos · Agenda, carrito, IA y cotizador
         </span>
       </div>
@@ -145,20 +145,20 @@ export function WebPortfolioShowcase() {
           >
           <div
             onPointerMove={handlePointerMove}
-            className="as-spotlight-card group flex h-full flex-col justify-between overflow-hidden rounded-[22px] transition duration-300 hover:-translate-y-1 hover:border-[#b026ff]/35"
+            className="as-spotlight-card group flex h-full flex-col justify-between overflow-hidden rounded-[22px] transition duration-300 hover:-translate-y-1 hover:border-[#38bdf8]/35"
           >
             <div>
               {/* Top Meta Strip (clean monospace, zero fake browser traffic lights) */}
               <div className="flex items-center justify-between gap-2 border-b border-white/[0.07] bg-black/35 px-4 py-2.5">
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="font-mono-tech text-[10px] font-bold tracking-[0.14em] text-[#c864ff]">
+                  <span className="font-mono-tech text-[10px] font-bold tracking-[0.14em] text-[#7dd3fc]">
                     {demo.num}
                   </span>
-                  <span className="truncate font-mono-tech text-[10px] text-[#a9a2aa]">
+                  <span className="truncate font-mono-tech text-[10px] text-[#9aa9bc]">
                     {demo.domain}
                   </span>
                 </div>
-                <span className="shrink-0 rounded-full border border-[#b026ff]/40 bg-[#b026ff]/15 px-2.5 py-0.5 font-mono-tech text-[10px] font-bold text-[#d896ff]">
+                <span className="shrink-0 rounded-full border border-[#38bdf8]/40 bg-[#38bdf8]/15 px-2.5 py-0.5 font-mono-tech text-[10px] font-bold text-[#bae6fd]">
                   {demo.price}
                 </span>
               </div>
@@ -166,7 +166,7 @@ export function WebPortfolioShowcase() {
               {/* Clean 16:10 3D Preview — ZERO text overlapped on top */}
               <Link
                 href={demo.href}
-                className="relative block aspect-[16/10] w-full overflow-hidden bg-[#000000]"
+                className="relative block aspect-[16/10] w-full overflow-hidden bg-[#0a1019]"
               >
                 <img
                   src={demo.coverImage}
@@ -177,28 +177,28 @@ export function WebPortfolioShowcase() {
                   decoding="async"
                   className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
                 />
-                <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#000000]/80 text-[#f3eff2] backdrop-blur-md transition group-hover:border-[#b026ff] group-hover:bg-[#b026ff] group-hover:text-white">
+                <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#0a1019]/80 text-[#f4f8fd] backdrop-blur-md transition group-hover:border-[#38bdf8] group-hover:bg-[#f1f7ff] group-hover:text-[#0a1019]">
                   <ArrowUpRight className="h-4 w-4" />
                 </span>
               </Link>
 
               {/* Dedicated Editorial Card Body below image */}
               <div className="p-5 pb-4">
-                <p className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.14em] text-[#c864ff]">
+                <p className="font-mono-tech text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7dd3fc]">
                   {demo.packageName}
                 </p>
                 <Link href={demo.href} className="mt-1 block">
-                  <h3 className="font-display text-lg font-bold tracking-tight text-[#f3eff2] transition group-hover:text-white">
+                  <h3 className="font-display text-lg font-bold tracking-tight text-[#f4f8fd] transition group-hover:text-white">
                     {demo.clientName}
                   </h3>
                 </Link>
 
-                <p className="mt-2 text-xs leading-relaxed text-[#a9a2aa]">
+                <p className="mt-2 text-xs leading-relaxed text-[#9aa9bc]">
                   {demo.summary}
                 </p>
 
-                <p className="mt-3 flex items-center gap-1.5 text-[11px] font-medium text-[#f3eff2]/90">
-                  <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#c864ff]" />
+                <p className="mt-3 flex items-center gap-1.5 text-[11px] font-medium text-[#f4f8fd]/90">
+                  <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#7dd3fc]" />
                   <span>{demo.interactiveTip}</span>
                 </p>
 
@@ -206,9 +206,9 @@ export function WebPortfolioShowcase() {
                   {demo.highlights.map((h) => (
                     <span
                       key={h}
-                      className="inline-flex items-center gap-1 rounded-full border border-white/[0.09] bg-[#141020] px-2.5 py-0.5 text-[10px] font-medium text-[#f3eff2]/85"
+                      className="inline-flex items-center gap-1 rounded-full border border-white/[0.09] bg-[#162233] px-2.5 py-0.5 text-[10px] font-medium text-[#f4f8fd]/85"
                     >
-                      <Check className="h-2.5 w-2.5 text-[#c864ff]" />
+                      <Check className="h-2.5 w-2.5 text-[#7dd3fc]" />
                       {h}
                     </span>
                   ))}
@@ -229,10 +229,10 @@ export function WebPortfolioShowcase() {
               <button
                 type="button"
                 onClick={() => handleQuoteDemo(demo)}
-                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/14 bg-white/[0.05] px-3.5 py-2.5 text-xs font-semibold text-[#f3eff2] transition hover:border-[#b026ff] hover:bg-[#b026ff]/15 hover:text-white"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/14 bg-white/[0.05] px-3.5 py-2.5 text-xs font-semibold text-[#f4f8fd] transition hover:border-[#38bdf8] hover:bg-[#f1f7ff]/15 hover:text-[#0a1019]"
                 title="Cotizar un sitio como este por WhatsApp"
               >
-                <MessageCircle className="h-3.5 w-3.5 text-[#c864ff]" />
+                <MessageCircle className="h-3.5 w-3.5 text-[#7dd3fc]" />
                 <span>Cotizar</span>
               </button>
             </div>

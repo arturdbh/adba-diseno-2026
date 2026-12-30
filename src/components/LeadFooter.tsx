@@ -21,13 +21,13 @@ export function LeadFooter() {
   return (
     <footer
       id="faq-map"
-      className="relative border-t border-white/[0.09] bg-[#000000] text-[#f3eff2]"
+      className="relative border-t border-[#c8e0f8]/[0.1] bg-[#0a1019]/90 text-[#f4f8fd] backdrop-blur-xl"
     >
       <button
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         aria-label="Volver al inicio"
-        className={`fixed bottom-[86px] left-4 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#0d0b14] text-white shadow-lg transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#b026ff] hover:bg-[#b026ff] md:bottom-5 md:left-5 ${
+        className={`fixed bottom-[86px] left-4 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#c8e0f8]/18 bg-[#131e2e]/85 text-white shadow-lg backdrop-blur-xl transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#7dd3fc]/60 hover:bg-[#f1f7ff] hover:text-[#0a1019] md:bottom-5 md:left-5 ${
           showBackToTop
             ? "translate-y-0 opacity-100"
             : "pointer-events-none translate-y-4 opacity-0"
@@ -47,15 +47,15 @@ export function LeadFooter() {
               className="h-9 w-auto self-start object-contain sm:self-auto"
             />
             <div>
-              <p className="font-display text-base font-bold text-[#f3eff2]">
+              <p className="font-display text-base font-bold text-[#f4f8fd]">
                 <LiveText
                   id="footer.company"
                   fallback="Arte Digital Impresión Digital y Pre-prensa"
                   label="Pie de Página · Nombre del taller"
                 />
               </p>
-              <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-[#a9a2aa]">
-                <MapPin className="h-3.5 w-3.5 text-[#c864ff]" />
+              <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-[#9aa9bc]">
+                <MapPin className="h-3.5 w-3.5 text-[#7dd3fc]" />
                 <LiveText
                   id="footer.address"
                   fallback="José T. Cuellar 79A Local H, Col. Obrera, 06800, CDMX · Lun a Vie 11:00 am – 6:30 pm"
@@ -65,7 +65,7 @@ export function LeadFooter() {
                   type="button"
                   onClick={() => setMapOpen((v) => !v)}
                   aria-expanded={mapOpen}
-                  className="ml-1 inline-flex min-h-[30px] items-center rounded-full px-2 py-1 font-semibold text-[#c864ff] hover:bg-white/10 hover:underline"
+                  className="ml-1 inline-flex min-h-[30px] items-center rounded-full px-2 py-1 font-semibold text-[#7dd3fc] hover:bg-white/10 hover:underline"
                 >
                   {mapOpen ? "Ocultar mapa" : "Ver mapa ›"}
                 </button>
@@ -76,17 +76,17 @@ export function LeadFooter() {
           <div className="flex flex-wrap items-center gap-2.5">
             <a
               href="tel:+525583938608"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-xs font-medium text-[#f3eff2] backdrop-blur-xl transition hover:border-[#b026ff]/60 hover:bg-white/[0.08]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-xs font-medium text-[#f4f8fd] backdrop-blur-xl transition hover:border-[#38bdf8]/60 hover:bg-white/[0.08]"
             >
-              <Phone className="h-3.5 w-3.5 text-[#c864ff]" />
+              <Phone className="h-3.5 w-3.5 text-[#7dd3fc]" />
               <span>55 8393 8608</span>
             </a>
 
             <a
               href="mailto:artur@adbadiseno.com"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-xs font-medium text-[#f3eff2] backdrop-blur-xl transition hover:border-[#b026ff]/60 hover:bg-white/[0.08]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-xs font-medium text-[#f4f8fd] backdrop-blur-xl transition hover:border-[#38bdf8]/60 hover:bg-white/[0.08]"
             >
-              <Mail className="h-3.5 w-3.5 text-[#c864ff]" />
+              <Mail className="h-3.5 w-3.5 text-[#7dd3fc]" />
               <span>artur@adbadiseno.com</span>
             </a>
 
@@ -96,13 +96,13 @@ export function LeadFooter() {
               rel="noopener noreferrer"
               onClick={() => trackAdbaEvent("social_click", "facebook")}
               aria-label="Facebook de ADBA Diseño"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-xs font-medium text-[#f3eff2] backdrop-blur-xl transition hover:border-[#b026ff]/60 hover:bg-white/[0.08]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-xs font-medium text-[#f4f8fd] backdrop-blur-xl transition hover:border-[#38bdf8]/60 hover:bg-white/[0.08]"
             >
               <svg
                 aria-hidden="true"
                 viewBox="0 0 24 24"
                 fill="currentColor"
-                className="h-3.5 w-3.5 text-[#c864ff]"
+                className="h-3.5 w-3.5 text-[#7dd3fc]"
               >
                 <path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.1H7.6v3h2.6V21h3.3z" />
               </svg>
@@ -115,7 +115,7 @@ export function LeadFooter() {
               rel="noopener noreferrer"
               onClick={() => trackAdbaEvent("social_click", "instagram")}
               aria-label="Instagram de ADBA Diseño"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-xs font-medium text-[#f3eff2] backdrop-blur-xl transition hover:border-[#b026ff]/60 hover:bg-white/[0.08]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-xs font-medium text-[#f4f8fd] backdrop-blur-xl transition hover:border-[#38bdf8]/60 hover:bg-white/[0.08]"
             >
               <svg
                 aria-hidden="true"
@@ -125,7 +125,7 @@ export function LeadFooter() {
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="h-3.5 w-3.5 text-[#c864ff]"
+                className="h-3.5 w-3.5 text-[#7dd3fc]"
               >
                 <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
@@ -140,13 +140,13 @@ export function LeadFooter() {
               rel="noopener noreferrer"
               onClick={() => trackAdbaEvent("social_click", "tiktok")}
               aria-label="TikTok de ADBA Diseño"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-xs font-medium text-[#f3eff2] backdrop-blur-xl transition hover:border-[#b026ff]/60 hover:bg-white/[0.08]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-xs font-medium text-[#f4f8fd] backdrop-blur-xl transition hover:border-[#38bdf8]/60 hover:bg-white/[0.08]"
             >
               <svg
                 aria-hidden="true"
                 viewBox="0 0 24 24"
                 fill="currentColor"
-                className="h-3.5 w-3.5 text-[#c864ff]"
+                className="h-3.5 w-3.5 text-[#7dd3fc]"
               >
                 <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V8.89a6.33 6.33 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.8a8.28 8.28 0 0 0 4.84 1.56V6.91a4.85 4.85 0 0 1-1.08-.22z" />
               </svg>
@@ -164,7 +164,7 @@ export function LeadFooter() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-[#0d0b14] p-2"
+              className="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-[#111a27] p-2"
             >
               <div className="relative h-[300px] w-full overflow-hidden rounded-xl">
                 <div
@@ -201,10 +201,10 @@ export function LeadFooter() {
         </AnimatePresence>
 
         {/* Institutional Links & Bottom Copyright Line */}
-        <div className="mt-8 border-t border-white/[0.08] pb-20 pt-6 text-center text-xs text-[#a9a2aa] md:pb-0">
+        <div className="mt-8 border-t border-white/[0.08] pb-20 pt-6 text-center text-xs text-[#9aa9bc] md:pb-0">
           <nav
             aria-label="Enlaces institucionales y legales"
-            className="mb-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-[#a9a2aa]"
+            className="mb-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-[#9aa9bc]"
           >
             <Link href="/about/" className="transition hover:text-white hover:underline">
               Acerca de
