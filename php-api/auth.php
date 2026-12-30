@@ -11,7 +11,6 @@ if ($method === 'GET') {
         'configured' => adba_is_configured(),
         'isCustomPassword' => $stored !== null,
         'updatedAt' => $stored['updatedAt'] ?? null,
-        'storageScope' => (strpos(adba_data_dir(), dirname(__DIR__)) === 0) ? 'webroot_data' : 'outside_webroot',
     ]);
 }
 

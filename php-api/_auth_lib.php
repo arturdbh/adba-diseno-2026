@@ -34,44 +34,15 @@ function adba_data_dir(): string {
 
     $webRoot = dirname(__DIR__);
     $legacyDir = $webRoot . DIRECTORY_SEPARATOR . 'data';
+    $parentDir = dirname($webRoot);
+    $persistentDir = $parentDir . DIRECTORY_SEPARATOR . 'adba-private-data';
 
-    // Probe writable directories strictly OUTSIDE public_html (Hostinger account home & domain parent)
-    $candidates = [];
-    $envDir = getenv('ADBA_DATA_DIR');
-    if (is_string($envDir) && trim($envDir) !== '') {
-        $candidates[] = rtrim(trim($envDir), "/\\");
-    }
-    $domainParent = dirname($webRoot);
-    if ($domainParent !== $webRoot) {
-        $candidates[] = $domainParent . DIRECTORY_SEPARATOR . 'adba-private-data';
-    }
-    $accountHome = dirname($webRoot, 3);
-    if ($accountHome !== $webRoot && $accountHome !== $domainParent && $accountHome !== DIRECTORY_SEPARATOR) {
-        $candidates[] = $accountHome . DIRECTORY_SEPARATOR . 'adba-private-data';
-    }
-    $serverHome = getenv('HOME') ?: ($_SERVER['HOME'] ?? '');
-    if (is_string($serverHome) && trim($serverHome) !== '') {
-        $candidates[] = rtrim(trim($serverHome), "/\\") . DIRECTORY_SEPARATOR . 'adba-private-data';
-    }
-
-    $persistentDir = '';
     $usePersistent = false;
-    foreach (array_unique($candidates) as $cand) {
-        if ($cand === '' || strpos($cand, $webRoot) === 0) {
-            continue;
-        }
-        if (@is_dir($cand) && @is_writable($cand)) {
-            $persistentDir = $cand;
-            $usePersistent = true;
-            break;
-        }
-        $candParent = dirname($cand);
-        if (@is_dir($candParent) && @is_writable($candParent)) {
-            if ((@mkdir($cand, 0750, true) || @is_dir($cand)) && @is_writable($cand)) {
-                $persistentDir = $cand;
-                $usePersistent = true;
-                break;
-            }
+    if (is_dir($persistentDir) && is_writable($persistentDir)) {
+        $usePersistent = true;
+    } elseif ($parentDir !== $webRoot && is_writable($parentDir)) {
+        if (@mkdir($persistentDir, 0750, true) || is_dir($persistentDir)) {
+            $usePersistent = is_writable($persistentDir);
         }
     }
 
