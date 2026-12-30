@@ -1,0 +1,3 @@
+# Preserve runtime admin credentials, prices, cintillo, texts & analytics across Hostinger Git deploys
+data/
+*.log
