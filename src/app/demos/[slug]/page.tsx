@@ -49,7 +49,7 @@ export async function generateMetadata({
   return {
     title: meta.title,
     description: meta.description,
-    robots: { index: false, follow: false },
+    robots: { index: false, follow: true },
   };
 }
 

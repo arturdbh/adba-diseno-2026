@@ -6,8 +6,6 @@ export const dynamic = "force-static";
 
 const BASE_URL = "https://www.adbadiseno.com";
 
-const DEMO_SLUGS = ["inicial", "wordpress", "pyme_ia", "tienda", "medida"];
-
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
@@ -19,13 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: id === "web" ? 0.95 : 0.9,
     })
   );
-
-  const demoUrls: MetadataRoute.Sitemap = DEMO_SLUGS.map((slug) => ({
-    url: `${BASE_URL}/demos/${slug}/`,
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: 0.8,
-  }));
 
   const seoUrls: MetadataRoute.Sitemap = SEO_PAGES.map((p) => ({
     url: `${BASE_URL}/servicios/${p.slug}/`,
@@ -66,7 +57,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.4,
     },
     ...stateUrls,
-    ...demoUrls,
     ...seoUrls,
   ];
 }
